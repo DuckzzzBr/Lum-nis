@@ -25,6 +25,8 @@ export interface Progress {
   done: boolean[];
   /** Level index Newton stands on in the map. */
   cur: number;
+  /** Best stars (0-3) per level. Added within v1: missing means none yet. */
+  stars: number[];
 }
 
 export interface SaveData {
@@ -53,7 +55,7 @@ export const DEFAULT_SETTINGS: Readonly<Settings> = {
 export const freshSave = (): SaveData => ({
   version: SAVE_VERSION,
   settings: { ...DEFAULT_SETTINGS },
-  progress: { unlocked: 0, done: [], cur: 0 },
+  progress: { unlocked: 0, done: [], cur: 0, stars: [] },
 });
 
 /** Minimal storage interface so tests can pass a Map-backed fake. */
@@ -82,12 +84,13 @@ export function sanitizeSettings(raw: unknown): Settings {
 }
 
 export function sanitizeProgress(raw: unknown, levelCount: number): Progress {
-  const p: Progress = { unlocked: 0, done: [], cur: 0 };
+  const p: Progress = { unlocked: 0, done: [], cur: 0, stars: [] };
   if (!isObj(raw)) return p;
   const last = Math.max(0, levelCount - 1);
   if (Array.isArray(raw.done)) p.done = raw.done.slice(0, levelCount).map((d) => d === true);
   p.unlocked = clampInt(raw.unlocked, 0, last, 0);
   p.cur = clampInt(raw.cur, 0, p.unlocked, 0);
+  if (Array.isArray(raw.stars)) p.stars = raw.stars.slice(0, levelCount).map((v) => clampInt(v, 0, 3, 0));
   return p;
 }
 

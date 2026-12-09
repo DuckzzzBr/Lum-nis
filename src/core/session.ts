@@ -28,7 +28,21 @@ export class PuzzleSession {
   /** "x,y" of cells holding pieces the player placed (only these can be removed). */
   readonly placed = new Set<string>();
   tool: Tool = null;
-  moves = 0;
+  /** Applied moves, oldest first (undo pops from here). */
+  private readonly history: Move[] = [];
+  /** Undone moves, most recent last (redo pops from here). */
+  private readonly future: Move[] = [];
+
+  /** Net number of actions: undo takes one back, redo adds it again. */
+  get moves(): number {
+    return this.history.length;
+  }
+  get canUndo(): boolean {
+    return this.history.length > 0;
+  }
+  get canRedo(): boolean {
+    return this.future.length > 0;
+  }
 
   constructor(readonly level: Level) {
     this.grid = toCells(level.grid);
@@ -71,8 +85,56 @@ export class PuzzleSession {
     return null;
   }
 
+  /** Take back the last move. Returns it, or null if there is nothing to undo. */
+  undo(): Move | null {
+    const m = this.history.pop();
+    if (!m) return null;
+    this.revert(m);
+    this.future.push(m);
+    return m;
+  }
+
+  /** Re-apply the last undone move. */
+  redo(): Move | null {
+    const m = this.future.pop();
+    if (!m) return null;
+    this.apply(m);
+    this.history.push(m);
+    return m;
+  }
+
+  private apply(m: Move): void {
+    const k = `${m.x},${m.y}`;
+    this.grid[m.y]![m.x] = m.after;
+    if (m.kind === 'place') {
+      this.placed.add(k);
+      this.spend(inventoryKeyOf(m.after), -1);
+    } else if (m.kind === 'remove') {
+      this.placed.delete(k);
+      this.spend(inventoryKeyOf(m.before), 1);
+    }
+  }
+
+  private revert(m: Move): void {
+    const k = `${m.x},${m.y}`;
+    this.grid[m.y]![m.x] = m.before;
+    if (m.kind === 'place') {
+      this.placed.delete(k);
+      this.spend(inventoryKeyOf(m.after), 1);
+    } else if (m.kind === 'remove') {
+      this.placed.add(k);
+      this.spend(inventoryKeyOf(m.before), -1);
+    }
+  }
+
+  private spend(key: string, delta: number): void {
+    this.inv[key] = (this.inv[key] ?? 0) + delta;
+    if (this.tool === key && this.inv[key]! < 1) this.tool = null;
+  }
+
   private record(m: Move): Move {
-    this.moves++;
+    this.history.push(m);
+    this.future.length = 0;
     return m;
   }
 }

@@ -26,7 +26,7 @@ describe('save', () => {
     const s = loadSave(memoryStore(), 30);
     expect(s.version).toBe(SAVE_VERSION);
     expect(s.settings).toEqual(DEFAULT_SETTINGS);
-    expect(s.progress).toEqual({ unlocked: 0, done: [], cur: 0 });
+    expect(s.progress).toEqual({ unlocked: 0, done: [], cur: 0, stars: [] });
   });
 
   it('migrates the prototype keys and writes a v1 save', () => {
@@ -38,7 +38,7 @@ describe('save', () => {
     expect(s.settings.music).toBe(false);
     expect(s.settings.sfxVol).toBe(30);
     expect(s.settings.cb).toBe(true);
-    expect(s.progress).toEqual({ unlocked: 4, done: [true, true, true, true], cur: 3 });
+    expect(s.progress).toEqual({ unlocked: 4, done: [true, true, true, true], cur: 3, stars: [] });
     expect(JSON.parse(store.data.get(SAVE_KEY)!)).toEqual(s);
   });
 
@@ -56,7 +56,7 @@ describe('save', () => {
     expect(s.settings.musicVol).toBe(DEFAULT_SETTINGS.musicVol);
     expect(s.settings.bright).toBe(130);
     expect(s.settings.music).toBe(true);
-    expect(s.progress).toEqual({ unlocked: 0, done: [], cur: 0 });
+    expect(s.progress).toEqual({ unlocked: 0, done: [], cur: 0, stars: [] });
   });
 
   it('clamps progress to the number of levels', () => {

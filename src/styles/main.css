@@ -77,3 +77,5 @@ input:focus-visible+.sw,input[type=range]:focus-visible{outline:2px solid var(--
 .hintline{text-align:center;font-style:italic;color:var(--mute);font-size:15.5px;margin:12px 0 0}
 .logo{margin:0}
 .logo img{display:block;width:100%;height:auto}
+.sub.hint{border-left-color:#7fe6ff;background:linear-gradient(90deg,rgba(127,230,255,.08),transparent);font-style:normal}
+.btn:disabled{opacity:.4;cursor:default;transform:none}

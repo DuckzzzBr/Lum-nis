@@ -26,8 +26,9 @@ export function startApp(): void {
     settings,
     progress,
     sfx,
-    onComplete(i) {
+    onComplete(i, stars) {
       progress.done[i] = true;
+      progress.stars[i] = Math.max(progress.stars[i] ?? 0, stars);
       if (i + 1 < levels.length && progress.unlocked < i + 1) progress.unlocked = i + 1;
       progress.cur = i;
       persist();

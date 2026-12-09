@@ -57,7 +57,7 @@ test('menu → map → level 1 → victory → back on the map with level 2 unlo
   await expect(page.locator('#lvlname')).toHaveText(level(0).name);
 
   await playSolution(page, level(0));
-  await expect(page.locator('#msg')).toContainText('Fase completa');
+  await expect(page.locator('#msg')).toContainText('Fase completa! ★★★');
 
   await expect(page.locator('#map')).toBeVisible({ timeout: 5000 });
   await expect(page.locator('#mapChip')).toHaveText('1 / 30');
@@ -109,4 +109,40 @@ test('settings persist across reloads', async ({ page }) => {
   await page.reload();
   const save = await page.evaluate(() => JSON.parse(localStorage.getItem('luminis-save') ?? '{}'));
   expect(save.settings.cb).toBe(true);
+});
+
+test('undo, redo, hint and stars', async ({ page }) => {
+  await page.getByRole('button', { name: 'Jogar' }).click();
+  await page.locator('#mcGo').click();
+  const lv = level(0);
+  await expect(page.locator('#undo')).toBeDisabled();
+
+  // A placement, undone with the button and redone with the keyboard.
+  const board = page.locator('#c');
+  const box = (await board.boundingBox())!;
+  const [x, y, ch] = lv.solution[0]!;
+  await page.locator(`.tool[data-k="${pieceKey(ch)}"]`).click();
+  const tapFirst = () => board.click({ position: { x: ((x + 0.5) * box.width) / 10, y: ((y + 0.5) * box.height) / 7 } });
+  const before = await page.locator('#mv').textContent();
+  await tapFirst();
+  await expect(page.locator('#mv')).not.toHaveText(before!);
+  await page.locator('#undo').click();
+  await expect(page.locator('#mv')).toHaveText(before!);
+  await page.keyboard.press('Control+y');
+  await expect(page.locator('#mv')).toContainText('Ações 1');
+  await page.keyboard.press('Control+z');
+
+  // Hint: text first, then the board highlight.
+  await page.locator('#hint').click();
+  await expect(page.locator('#hintText')).toBeVisible();
+  await expect(page.locator('#hintText')).toContainText('Dica');
+  await page.locator('#hint').click();
+  await expect(page.locator('#hintText')).toContainText('casa destacada');
+
+  // Solving after the solution hint caps the result at two stars.
+  await playSolution(page, lv);
+  await expect(page.locator('#msg')).toContainText('★★☆');
+  await expect(page.locator('#map')).toBeVisible({ timeout: 5000 });
+  const save = await page.evaluate(() => JSON.parse(localStorage.getItem('luminis-save') ?? '{}'));
+  expect(save.progress.stars[0]).toBe(2);
 });

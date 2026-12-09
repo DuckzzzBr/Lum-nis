@@ -25,6 +25,12 @@ export interface BoardView {
   segments: readonly Segment[];
   lit: ReadonlySet<string>;
   hitCrystals: ReadonlySet<string>;
+  /** Cell suggested by the hint, with the piece it should hold. */
+  hint?: { x: number; y: number; ch: string } | null;
+  /** Selected piece shown under the pointer before placing it. */
+  ghost?: { x: number; y: number; ch: string } | null;
+  /** Beams as they would be with the ghost piece placed, drawn faintly. */
+  previewSegments?: readonly Segment[] | null;
 }
 
 export interface DrawSettings {
@@ -61,6 +67,24 @@ export function drawBoard(ctx: CanvasRenderingContext2D, v: BoardView, s: DrawSe
       ctx.stroke();
     }
 
+  // Preview beams (if a piece is being previewed), under the real ones.
+  if (v.previewSegments) {
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.lineCap = 'round';
+    ctx.setLineDash([6, 8]);
+    ctx.globalAlpha = 0.45;
+    ctx.lineWidth = 2;
+    for (const seg of v.previewSegments) {
+      ctx.strokeStyle = color(seg.color);
+      ctx.beginPath();
+      ctx.moveTo(seg.x1 * S, seg.y1 * S);
+      ctx.lineTo(seg.x2 * S, seg.y2 * S);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
   // Beams
   ctx.save();
   ctx.globalCompositeOperation = 'lighter';
@@ -79,12 +103,12 @@ export function drawBoard(ctx: CanvasRenderingContext2D, v: BoardView, s: DrawSe
   }
   ctx.restore();
 
-  for (let y = 0; y < ROWS; y++)
-    for (let x = 0; x < COLS; x++) {
-      const ch = v.grid[y]![x]!;
+  const drawCell = (ch: string, x: number, y: number, placed: boolean) => {
+    {
+
       const cx = x * S + S / 2;
       const cy = y * S + S / 2;
-      const placed = v.placed.has(`${x},${y}`);
+
 
       if (ch === '#') {
         const g = ctx.createLinearGradient(0, y * S, 0, y * S + S);
@@ -318,6 +342,37 @@ export function drawBoard(ctx: CanvasRenderingContext2D, v: BoardView, s: DrawSe
         }
       }
     }
+  };
+
+  for (let y = 0; y < ROWS; y++)
+    for (let x = 0; x < COLS; x++) drawCell(v.grid[y]![x]!, x, y, v.placed.has(`${x},${y}`));
+
+  // Hint: pulsing outline on the cell to change, with a faint image of the piece.
+  if (v.hint) {
+    const { x, y, ch } = v.hint;
+    const pulse = s.calm ? 1 : 0.65 + 0.35 * Math.sin(now / 220);
+    ctx.save();
+    ctx.globalAlpha = 0.4 * pulse;
+    drawCell(ch, x, y, true);
+    ctx.restore();
+    ctx.save();
+    ctx.strokeStyle = '#e8c872';
+    ctx.shadowColor = '#e8c872';
+    ctx.shadowBlur = 12;
+    ctx.lineWidth = 2.5;
+    ctx.globalAlpha = pulse;
+    rr(x * S + 3, y * S + 3, S - 6, S - 6, 9);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  // Preview of the selected piece under the pointer.
+  if (v.ghost) {
+    ctx.save();
+    ctx.globalAlpha = 0.5;
+    drawCell(v.ghost.ch, v.ghost.x, v.ghost.y, true);
+    ctx.restore();
+  }
 }
 
 /** Board cell under a client-space point, or null outside the board. */
