@@ -6,5 +6,6 @@ import '@fontsource/eb-garamond/latin-400.css';
 import '@fontsource/eb-garamond/latin-500.css';
 import '@fontsource/eb-garamond/latin-400-italic.css';
 import './styles/main.css';
-// The prototype still runs as one legacy module while it is split up.
-import './legacy/game.js';
+import { startApp } from './app.ts';
+
+startApp();

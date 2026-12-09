@@ -81,3 +81,19 @@ Harness em `analysis/verify-levels.html`, com o motor copiado do jogo e rodado n
 - **Trajan Pro 3** (Adobe): o uso em logotipo convertido em curvas costuma ser permitido tanto pelo Adobe Fonts quanto pela EULA de desktop da Adobe. **Isso depende de como a fonte foi obtida** (assinatura Creative Cloud, licença comprada ou outra fonte) e precisa ser confirmado por você nos termos vigentes; não é parecer jurídico. Alternativa sem risco: a Cinzel (OFL), inspirada nas mesmas capitulares romanas, que o jogo já usa.
 - **Cinzel e EB Garamond**: SIL OFL 1.1; podem ser hospedadas junto com o jogo, mantendo o arquivo de licença.
 - **Licença do projeto**: ainda não definida (ver o plano).
+
+## 5. Estrutura atual (após a etapa A6)
+```
+src/
+  core/        regras puras, sem DOM: constants, trace, evaluate (portas), level, session (cliques), solver
+  data/        levels/<id>.json, campaign.json (ordem), index.ts (carrega), schema.ts (zod, só testes/ferramentas)
+  render/      puzzle-canvas.ts: desenho do tabuleiro em Canvas 2D
+  ui/          puzzle-screen.ts (tela da fase), settings-panel.ts, dom.ts
+  world/       world.js: mapa 3D (motor WebGL do protótipo, intacto; dependências injetadas)
+  audio/       music.ts (trilha provisória sintetizada), sfx.ts
+  storage/     save.ts: save versionado (v1) com migração das chaves do protótipo
+  app.ts       liga os módulos e alterna menu, mapa e fase
+tools/         solve.ts, format-levels.ts, level-files.ts, gen.cjs/run1.cjs (gerador original)
+tests/         engine, levels (30 soluções + schema), session, save
+```
+Itens da §3 já resolvidos: 1, 2, 3, 4, 5 (um único motor; teto explícito), 7 (oscilação reportada), 8, 10 (o laço do puzzle pausa fora da tela), 17 (bandeja sem `onclick` inline; o foco ainda se perde, o que fica para a Fase D) e 22 (save versionado; exportar e importar ficam para a Fase F).
