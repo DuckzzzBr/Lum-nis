@@ -1,5 +1,5 @@
-import { COLS, EMPTY, isRotatable, rotated } from './constants.ts';
-import { evaluate } from './evaluate.ts';
+import { COLS, EMPTY, TARGET_MASK, isRotatable, rotated } from './constants.ts';
+import { evaluate, targetsOf } from './evaluate.ts';
 import type { Level, SolutionStep } from './level.ts';
 import { toCells } from './level.ts';
 import { traceBeams, type TraceOptions } from './trace.ts';
@@ -7,7 +7,7 @@ import { traceBeams, type TraceOptions } from './trace.ts';
 export interface SolveOptions extends TraceOptions {
   /** Stop after this many distinct winning boards. */
   maxSolutions?: number;
-  /** Stop after visiting this many search nodes. */
+  /** Stop after expanding this many search states. */
   maxNodes?: number;
 }
 
@@ -20,11 +20,62 @@ export interface SolveReport {
 
 const placeVariants = (key: string): string[] => (key === 'm' ? ['/', 'x'] : key === 's' ? ['q', 'z'] : [key]);
 
+interface State {
+  g: string[][];
+  rest: string[];
+  score: number;
+}
+
+/** Binary max-heap on score (ties: fewer pieces placed first). */
+class Heap {
+  private a: State[] = [];
+  get size() {
+    return this.a.length;
+  }
+  private better(i: number, j: number) {
+    const x = this.a[i]!;
+    const y = this.a[j]!;
+    return x.score > y.score || (x.score === y.score && x.rest.length > y.rest.length);
+  }
+  push(s: State) {
+    const a = this.a;
+    a.push(s);
+    let i = a.length - 1;
+    while (i > 0) {
+      const p = (i - 1) >> 1;
+      if (!this.better(i, p)) break;
+      [a[i], a[p]] = [a[p]!, a[i]!];
+      i = p;
+    }
+  }
+  pop(): State | undefined {
+    const a = this.a;
+    const top = a[0];
+    const last = a.pop();
+    if (a.length && last) {
+      a[0] = last;
+      let i = 0;
+      for (;;) {
+        const l = 2 * i + 1;
+        const r = l + 1;
+        let m = i;
+        if (l < a.length && this.better(l, m)) m = l;
+        if (r < a.length && this.better(r, m)) m = r;
+        if (m === i) break;
+        [a[i], a[m]] = [a[m]!, a[i]!];
+        i = m;
+      }
+    }
+    return top;
+  }
+}
+
 /**
- * Depth-first search over (a) orientations of pre-placed mirrors/splitters and (b) inventory
- * placements on empty cells that some beam reaches (with every door treated as open).
- * Expanded states are memoised, so different orders of the same placements cost one visit.
- * A board counts as a solution as soon as it wins, even if inventory is left over.
+ * Best-first search over (a) orientations of pre-placed mirrors/splitters and (b) inventory
+ * placements on empty cells that some beam reaches (every door treated as open).
+ * States closer to winning (targets lit, or receiving part of their colour, no crystal hit)
+ * are expanded first. Visited states are memoised, so placement order does not matter.
+ * A board counts as a solution as soon as it wins, even with inventory left over.
  */
 export function solveLevel(level: Level, opts: SolveOptions = {}): SolveReport {
   const maxSolutions = opts.maxSolutions ?? 1;
@@ -32,6 +83,7 @@ export function solveLevel(level: Level, opts: SolveOptions = {}): SolveReport {
   const doors = level.doors ?? {};
   const allOpen = Object.fromEntries(Object.keys(doors).map((d) => [d, true]));
   const base = toCells(level.grid);
+  const targets = targetsOf(base);
 
   const rotatable: [number, number][] = [];
   base.forEach((row, y) => row.forEach((ch, x) => isRotatable(ch) && rotatable.push([x, y])));
@@ -39,40 +91,52 @@ export function solveLevel(level: Level, opts: SolveOptions = {}): SolveReport {
     .flatMap(([k, n]) => Array<string>(n).fill(k))
     .sort();
 
-  const seen = new Set<string>();
   const solutions: SolutionStep[][] = [];
+  const seen = new Set<string>();
+  const sig = (g: string[][], rest: readonly string[]) => g.map((r) => r.join('')).join('|') + '#' + rest.join('');
+  const heap = new Heap();
   let nodes = 0;
-  let exhausted = false;
 
-  const record = (g: string[][]) => {
-    const sig = g.map((r) => r.join('')).join('|');
-    if (seen.has(sig)) return;
-    seen.add(sig);
-    const steps: SolutionStep[] = [];
-    g.forEach((row, y) => row.forEach((ch, x) => ch !== base[y]![x] && steps.push([x, y, ch])));
-    solutions.push(steps);
-  };
+  /** Returns null for a winning board, else a closeness score (higher is closer). */
+  function score(g: string[][]): number | null {
+    const e = evaluate(g, doors, opts);
+    if (e.won) return null;
+    let s = -10 * e.hitCrystals.size;
+    for (const t of targets) {
+      const got = e.trace.arrivals.get(`${t.x},${t.y}`) ?? 0;
+      const want = TARGET_MASK[t.ch]!;
+      if (got === want) s += 4;
+      else if (got && (got & ~want) === 0) s += 1 + bits(got);
+    }
+    return s;
+  }
 
-  const done = () => exhausted || solutions.length >= maxSolutions;
-
-  // Boards already expanded (with the inventory left), so permutations are explored once.
-  const visited = new Set<string>();
-
-  function dfs(g: string[][], rest: readonly string[]) {
-    if (done()) return;
-    const state = g.map((r) => r.join('')).join('|') + '#' + rest.join('');
-    if (visited.has(state)) return;
-    visited.add(state);
-    if (++nodes > maxNodes) {
-      exhausted = true;
+  function offer(g: string[][], rest: string[]) {
+    const k = sig(g, rest);
+    if (seen.has(k)) return;
+    seen.add(k);
+    const s = score(g);
+    if (s === null) {
+      const steps: SolutionStep[] = [];
+      g.forEach((row, y) => row.forEach((ch, x) => ch !== base[y]![x] && steps.push([x, y, ch])));
+      solutions.push(steps);
       return;
     }
-    if (evaluate(g, doors, opts).won) {
-      record(g);
-      return;
-    }
-    if (!rest.length) return;
-    // Cells reachable now; a piece may only go where light can arrive.
+    heap.push({ g: g.map((r) => r.slice()), rest, score: s });
+  }
+
+  for (let mask = 0; mask < 1 << rotatable.length && solutions.length < maxSolutions; mask++) {
+    const g = base.map((r) => r.slice());
+    rotatable.forEach(([x, y], i) => {
+      if ((mask >> i) & 1) g[y]![x] = rotated(g[y]![x]!);
+    });
+    offer(g, items);
+  }
+
+  while (heap.size && solutions.length < maxSolutions && nodes < maxNodes) {
+    const { g, rest } = heap.pop()!;
+    nodes++;
+    if (!rest.length) continue;
     const reach = new Set<number>();
     for (const c of traceBeams(g, doors, allOpen, opts).cells)
       if (g[c.y]![c.x] === EMPTY) reach.add(c.y * COLS + c.x);
@@ -84,20 +148,19 @@ export function solveLevel(level: Level, opts: SolveOptions = {}): SolveReport {
         const y = (idx - x) / COLS;
         for (const ch of placeVariants(kind)) {
           g[y]![x] = ch;
-          dfs(g, tail);
+          offer(g, tail);
           g[y]![x] = EMPTY;
-          if (done()) return;
+          if (solutions.length >= maxSolutions) break;
         }
       }
     }
   }
+  solutions.length = Math.min(solutions.length, maxSolutions);
+  return { solutions, nodes, exhausted: solutions.length < maxSolutions && heap.size > 0 };
+}
 
-  for (let mask = 0; mask < 1 << rotatable.length && !done(); mask++) {
-    const g = base.map((r) => r.slice());
-    rotatable.forEach(([x, y], i) => {
-      if ((mask >> i) & 1) g[y]![x] = rotated(g[y]![x]!);
-    });
-    dfs(g, items);
-  }
-  return { solutions, nodes, exhausted };
+function bits(n: number): number {
+  let c = 0;
+  for (let v = n; v; v &= v - 1) c++;
+  return c;
 }
