@@ -1,6 +1,6 @@
 # Lumínis: plano em etapas
 
-**Andamento (09/12/2026):** etapa 0 ✅, A1 ✅, A2 ✅, A3 ✅. Próxima: A4 (schema das fases). Pendência conhecida: o resolvedor não fecha a fase 6 dentro do limite (peça sobrando gera muitas combinações); será melhorado na A7.
+**Andamento (09/12/2026):** etapa 0 ✅, A1 ✅, A2 ✅, A3 ✅, A4 ✅, A5 ✅. Próxima: A6 (separar UI, render, 3D, áudio e save em módulos). Pendência conhecida: o resolvedor não fecha a fase 6 dentro do limite (peça sobrando gera muitas combinações); será melhorado na A7.
 
 Regra fixa em todas as etapas: **as 30 soluções conhecidas rodam como teste a cada commit** (as 20 de `levels_11_30.json` mais 10 que vou registrar para as fases 1–10). Um commit por etapa, e um resumo curto ao fim de cada uma.
 Legenda: 🛑 = preciso da sua aprovação antes de começar.

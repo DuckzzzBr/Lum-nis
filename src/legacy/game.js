@@ -2,7 +2,7 @@ import {DX,DY,SOURCE_DIR as SRC,TARGET_MASK as TGM,FILTER_MASK as FM,evaluate} f
 import {levels} from '../data/index.ts';
 // Legacy prototype code, moved verbatim from Luminis.html. Being split into modules step by step.
 // @ts-nocheck
-const BGM_URL=import.meta.env.BASE_URL+'audio/bgm.mp3';
+import {createPlaceholderMusic} from '../audio/music.ts';
 const cv=document.getElementById('c'),ctx=cv.getContext('2d');
 const COLS=10,ROWS=7,S=60;
 const COL={1:'#ff4d4d',2:'#4dff88',4:'#4da6ff',3:'#ffe14d',6:'#4de8ff',5:'#ff4de8',7:'#ffffff'};
@@ -152,17 +152,8 @@ function draw(){
 document.getElementById('reset').onclick=()=>{load(li);draw()};
 document.getElementById('prev').onclick=()=>{load(Math.max(0,li-1));draw()};
 document.getElementById('next').onclick=()=>{if(li+1<=Prog.unlocked){load(li+1);draw()}else msg('Fase bloqueada: conclua esta primeiro.')};
-const Music=(()=>{
- const a=document.getElementById('bgm');let on=false,fade,vol=.55;
- a.loop=true;a.volume=0;
- function ramp(to,ms,done){clearInterval(fade);const from=a.volume,t0=performance.now();fade=setInterval(()=>{const k=Math.min(1,(performance.now()-t0)/ms);a.volume=from+(to-from)*k;if(k>=1){clearInterval(fade);if(done)done()}},50)}
- function go(){if(!a.src)a.src=BGM_URL;const p=a.play();if(p&&p.catch)p.catch(()=>{})}
- function start(){if(on)return;on=true;go();ramp(vol,1800)}
- function stop(){if(!on)return;on=false;ramp(0,500,()=>a.pause())}
- document.addEventListener('visibilitychange',()=>{if(document.hidden)a.pause();else if(on)go()});
- function setVol(v){vol=v;if(on){clearInterval(fade);a.volume=v}}
- return {start,stop,setVol,get on(){return on},get el(){return a}};
-})();
+// Placeholder soundtrack (synthesised). The prototype's recording is not licensed: see CREDITS.md.
+const Music=(()=>{const m=createPlaceholderMusic();return {start:m.start,stop:m.stop,setVol:m.setVolume,get on(){return m.playing}}})();
 const DEF={music:true,musicVol:55,sfx:true,sfxVol:70,bright:100,glow:100,calm:false,cb:false,vib:true};
 let ST=Object.assign({},DEF);
 try{Object.assign(ST,JSON.parse(localStorage.getItem('luminis-settings')||'{}'))}catch(e){}

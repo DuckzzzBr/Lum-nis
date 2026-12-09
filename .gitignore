@@ -3,5 +3,6 @@ dist/
 coverage/
 playwright-report/
 test-results/
-# Prototype music: third-party recording, NOT licensed for distribution. Never commit.
-public/audio/bgm.mp3
+# Local-only files. local/ holds the prototype music: a third-party recording,
+# NOT licensed for distribution. Never commit, never ship.
+local/
