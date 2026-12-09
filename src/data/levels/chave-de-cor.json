@@ -18,5 +18,9 @@
     [4,1,"x"],
     [4,3,"x"],
     [1,5,"M"]
+  ],
+  "hints": [
+    "A porta da fonte de baixo só abre quando o alvo ciano acender. Resolva a fonte de cima primeiro.",
+    "Filtro C na fonte de cima e gire os dois espelhos para levar o ciano até o alvo; depois, filtro M na fonte de baixo. O filtro Y não é usado."
   ]
 }

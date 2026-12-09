@@ -15,5 +15,9 @@
   "solution": [
     [2,2,"/"],
     [6,2,"x"]
+  ],
+  "hints": [
+    "O alvo é amarelo: precisa de vermelho e verde chegando juntos. O verde já segue reto até ele.",
+    "Traga o vermelho de volta: logo acima do prisma, um espelho o manda para a direita; outro, logo acima do alvo, o faz descer até ele. Sobra um espelho."
   ]
 }

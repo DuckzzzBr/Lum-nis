@@ -16,5 +16,9 @@
     [1,1,"C"],
     [4,1,"x"],
     [1,5,"Y"]
+  ],
+  "hints": [
+    "Cada filtro deixa passar só duas cores da luz branca. O filtro C combina com o alvo ciano; o Y, com o amarelo.",
+    "Filtro C na frente da fonte de cima e gire o espelho para mandar a luz para baixo; o filtro Y vai na frente da fonte de baixo."
   ]
 }

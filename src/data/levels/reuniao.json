@@ -21,5 +21,9 @@
     [2,2,"/"],
     [1,3,"/"],
     [5,3,"x"]
+  ],
+  "hints": [
+    "O alvo branco aceita a luz branca inteira. Às vezes o caminho mais simples é não deixar a luz chegar ao prisma.",
+    "Desvie a luz para cima antes do prisma e suba em escada, alternando espelhos, até passar por cima da parede; depois desça até o alvo."
   ]
 }

@@ -1,43 +1,83 @@
 {
   "primeiros-espelhos": {
     "name": "First Mirrors",
-    "info": "Pick Mirror from the inventory and tap an empty cell to place it. Tap a mirror to turn it. Bring the light to the white target."
+    "info": "Pick Mirror from the inventory and tap an empty cell to place it. Tap a mirror to turn it. Bring the light to the white target.",
+    "hints": [
+      "Light travels in a straight line until it meets something. A mirror turns it by 90°.",
+      "Put a mirror right in front of the source to send the light up, and another on the target’s row to turn it right."
+    ]
   },
   "divisao": {
     "name": "Division",
-    "info": "The prism splits light: red bends left, green goes straight, blue bends right. Each colour goes to the target of the same colour."
+    "info": "The prism splits light: red bends left, green goes straight, blue bends right. Each colour goes to the target of the same colour.",
+    "hints": [
+      "Place the prism in the path of the white light, close to the source. Then follow each colour.",
+      "With the prism right in front of the source, red goes up and blue goes down: one mirror at the top and one at the bottom, in the same column, send each to its target."
+    ]
   },
   "mistura": {
     "name": "Mixing",
-    "info": "Two colours reaching the same target mix: red + green = yellow."
+    "info": "Two colours reaching the same target mix: red + green = yellow.",
+    "hints": [
+      "The target is yellow: it needs red and green arriving together. Green already goes straight to it.",
+      "Bring the red back: right above the prism, a mirror sends it right; another, right above the target, sends it down into it. One mirror is spare."
+    ]
   },
   "filtros": {
     "name": "Filters",
-    "info": "A filter only lets its own colours through. Filter C keeps green and blue (cyan); filter Y keeps red and green (yellow)."
+    "info": "A filter only lets its own colours through. Filter C keeps green and blue (cyan); filter Y keeps red and green (yellow).",
+    "hints": [
+      "Each filter lets only two colours of white light through. Filter C matches the cyan target; Y matches the yellow one.",
+      "Filter C in front of the top source, and turn the mirror to send the light down; filter Y goes in front of the bottom source."
+    ]
   },
   "magenta": {
     "name": "Magenta",
-    "info": "Red + blue = magenta. Green must not reach the target: the wall takes care of that."
+    "info": "Red + blue = magenta. Green must not reach the target: the wall takes care of that.",
+    "hints": [
+      "Red goes up and blue goes down from the prism. Both must go around the wall and meet at the target.",
+      "Turn the two mirrors in the prism’s column so they send the colours right; in the target’s column, one mirror above and one below bring them back to the middle."
+    ]
   },
   "duas-fontes": {
     "name": "Two Sources",
-    "info": "Each source needs to pass through a filter of a different colour. Both colours mix at the target."
+    "info": "Each source needs to pass through a filter of a different colour. Both colours mix at the target.",
+    "hints": [
+      "Yellow = red + green. One source should come out red and the other green; the blue filter is spare.",
+      "Filter R in front of one source and G in front of the other; in the target’s column, a mirror turns each beam toward the middle."
+    ]
   },
   "engrenagem-ii": {
     "name": "Gearwork II",
-    "info": "Each door has the colour of the target that opens it. Yellow (red + green) opens one source; blue opens the other."
+    "info": "Each door has the colour of the target that opens it. Yellow (red + green) opens one source; blue opens the other.",
+    "hints": [
+      "Start with the prism: yellow and blue must light up first, because they open the doors of the other two sources.",
+      "Red and green meet at the yellow target from different sides; blue goes down and turns right. Then turn the lower mirrors to lead the right-hand sources to the white targets."
+    ]
   },
   "reuniao": {
     "name": "Reunion",
-    "info": "Red, green and blue together make white. The wall blocks the green: steer it around. You have mirrors to spare."
+    "info": "Red, green and blue together make white. The wall blocks the green: steer it around. You have mirrors to spare.",
+    "hints": [
+      "The white target accepts the whole white beam. Sometimes the simplest path is to keep the light away from the prism.",
+      "Turn the light upward before the prism and climb in a staircase of mirrors until you are past the wall; then come down to the target."
+    ]
   },
   "chave-de-cor": {
     "name": "Colour Key",
-    "info": "The cyan target opens the door of the second source, which needs a magenta filter. One of the filters is a decoy."
+    "info": "The cyan target opens the door of the second source, which needs a magenta filter. One of the filters is a decoy.",
+    "hints": [
+      "The bottom source’s door only opens when the cyan target lights up. Solve the top source first.",
+      "Filter C on the top source and turn both mirrors to lead cyan to its target; then filter M on the bottom source. The Y filter is not used."
+    ]
   },
   "cadeia-final": {
     "name": "Final Chain",
-    "info": "Magenta opens the green's door; the lit green opens the door of the last source. Solve them in order."
+    "info": "Magenta opens the green's door; the lit green opens the door of the last source. Solve them in order.",
+    "hints": [
+      "It is a chain: magenta opens the green’s door, and the lit green opens the right-hand source’s door. Start with magenta.",
+      "Turn the top mirror to send red to the magenta target. For blue, place a mirror right below the prism and another below the target, so it climbs up to it."
+    ]
   },
   "cruzamento": {
     "name": "Crossing",
@@ -47,7 +87,10 @@
     "name": "Two Paths",
     "info": "Combine everything you have learned. There is a single solution."
   },
-  "trio": { "name": "Trio", "info": "Combine everything you have learned. There is a single solution." },
+  "trio": {
+    "name": "Trio",
+    "info": "Combine everything you have learned. There is a single solution."
+  },
   "luz-dividida": {
     "name": "Divided Light",
     "info": "Combine everything you have learned. There is a single solution."
@@ -68,7 +111,10 @@
     "name": "Fine Filter",
     "info": "Combine everything you have learned. There is a single solution."
   },
-  "aurora": { "name": "Aurora", "info": "Combine everything you have learned. There is a single solution." },
+  "aurora": {
+    "name": "Aurora",
+    "info": "Combine everything you have learned. There is a single solution."
+  },
   "espectro-cheio": {
     "name": "Full Spectrum",
     "info": "Hard level: several sources, doors and crystals. Plan the order."
@@ -77,7 +123,10 @@
     "name": "First Key",
     "info": "Hard level: several sources, doors and crystals. Plan the order."
   },
-  "fechadura": { "name": "Lock", "info": "Hard level: several sources, doors and crystals. Plan the order." },
+  "fechadura": {
+    "name": "Lock",
+    "info": "Hard level: several sources, doors and crystals. Plan the order."
+  },
   "duas-portas": {
     "name": "Two Doors",
     "info": "Hard level: several sources, doors and crystals. Plan the order."

@@ -24,9 +24,9 @@ Situação em 09/12/2026. ✅ = pronto e testado; 🟡 = funciona, mas há melho
 
 ## Recomendado antes ou logo depois do beta
 - 🟡👤 **Trilha sonora.** A música gerada por código é aceitável para um beta. Para o lançamento, o ideal é uma trilha própria ou licenciada. Aqui você decide se mantém ou não.
-- 🟡👤 **Revisão da curva de dificuldade (C2).** As fases 2, 4, 7, 12, 17 e 30 são candidatas a reescrita. Pelo combinado, mostro as mudanças antes de aplicar.
-- 🟡 **Dicas escritas à mão.** Hoje a primeira dica é gerada automaticamente ("o alvo verde na coluna 5 ainda não recebe luz"). Textos didáticos por fase podem ser adicionados no campo `hints` de cada fase.
-- 🟡 **Inglês (en-US).** A interface está só em pt-BR. A internacionalização estava na prioridade P4.
+- 🟡👤 **Revisão da curva de dificuldade (C2).** As fases 2, 4, 7, 12, 17 e 30 são candidatas a reescrita. A fase 8 ("Reunião") também: o texto pede para contornar a parede com o verde, mas a solução gravada leva a luz branca por cima da parede sem usar o prisma. Pelo combinado, mostro as mudanças antes de aplicar.
+- 🟡 **Dicas escritas à mão:** prontas nas fases 1–10, em pt-BR e en-US. Nas fases 11–30, a primeira dica é gerada automaticamente ("o alvo verde na coluna 5 ainda não recebe luz").
+- ✅ **Inglês (en-US):** interface, nomes e textos das fases traduzidos; o idioma segue o navegador e pode ser trocado em Configurações.
 - 🟡 **Mais conteúdo** (mundos temáticos, 60+ fases, desafio diário, editor): o gerador `tools/generate.ts` já produz fases verificadas. A parte visual dos mundos precisa da sua aprovação.
 - 🟡 **Telemetria anônima:** não existe; ligar exige decidir o destino dos dados.
 

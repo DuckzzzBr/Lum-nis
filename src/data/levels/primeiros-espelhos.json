@@ -15,5 +15,9 @@
   "solution": [
     [1,1,"/"],
     [1,3,"/"]
+  ],
+  "hints": [
+    "A luz anda em linha reta até encontrar algo. Um espelho a desvia em 90°.",
+    "Ponha um espelho logo à frente da fonte para mandar a luz para cima, e outro na linha do alvo para virá-la para a direita."
   ]
 }

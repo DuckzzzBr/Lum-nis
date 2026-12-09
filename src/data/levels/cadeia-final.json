@@ -17,5 +17,9 @@
     [2,1,"/"],
     [2,4,"x"],
     [7,4,"/"]
+  ],
+  "hints": [
+    "É uma corrente: o magenta abre a porta do verde, e o verde aceso abre a porta da fonte da direita. Comece pelo magenta.",
+    "Gire o espelho de cima para levar o vermelho ao alvo magenta. Para o azul, ponha um espelho logo abaixo do prisma e outro embaixo do alvo, para ele subir até lá."
   ]
 }

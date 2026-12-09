@@ -18,5 +18,9 @@
     [4,4,"x"],
     [2,5,"x"],
     [3,6,"x"]
+  ],
+  "hints": [
+    "Comece pelo prisma: o amarelo e o azul precisam acender primeiro, porque são eles que abrem as portas das outras duas fontes.",
+    "Vermelho e verde se encontram no alvo amarelo vindo de lados diferentes; o azul desce e vira à direita. Depois, gire os espelhos de baixo para levar as fontes da direita até os alvos brancos."
   ]
 }

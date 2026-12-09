@@ -16,5 +16,9 @@
     [1,0,"/"],
     [1,3,"P"],
     [1,6,"x"]
+  ],
+  "hints": [
+    "Ponha o prisma no caminho da luz branca, perto da fonte. Depois siga cada cor.",
+    "Com o prisma logo à frente da fonte, o vermelho sobe e o azul desce: um espelho no alto e outro embaixo, na mesma coluna, levam cada um ao seu alvo."
   ]
 }

@@ -32,6 +32,16 @@ describe('i18n', () => {
     }
   });
 
+  it('the ten tutorial levels have hand-written hints in both languages', () => {
+    for (const lv of levels.slice(0, 10)) {
+      expect(lv.hints, lv.id).toHaveLength(2);
+      setLocale('en-US');
+      expect(levelText(lv).hints, lv.id).toHaveLength(2);
+      expect(levelText(lv).hints![0]).not.toBe(lv.hints![0]);
+      setLocale('pt-BR');
+    }
+  });
+
   it('every level has an English name and description', () => {
     expect(
       missingLevelTexts(

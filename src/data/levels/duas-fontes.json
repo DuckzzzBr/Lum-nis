@@ -17,5 +17,9 @@
     [7,1,"x"],
     [1,5,"G"],
     [7,5,"/"]
+  ],
+  "hints": [
+    "Amarelo = vermelho + verde. Uma fonte deve sair vermelha e a outra verde; o filtro azul sobra.",
+    "Filtro R na frente de uma fonte e G na frente da outra; na coluna do alvo, um espelho desvia cada feixe para o centro."
   ]
 }
