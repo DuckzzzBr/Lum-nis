@@ -27,7 +27,9 @@ const arg = (name: string) => {
 };
 const specArg = arg('--spec');
 if (!specArg) {
-  console.error('uso: node tools/generate.ts --spec <arquivo.json | JSON> [--seed N] [--count N] [--write --id x --name y]');
+  console.error(
+    'uso: node tools/generate.ts --spec <arquivo.json | JSON> [--seed N] [--count N] [--write --id x --name y]',
+  );
   process.exit(1);
 }
 const spec = JSON.parse(existsSync(specArg) ? readFileSync(specArg, 'utf8') : specArg) as GenSpec;

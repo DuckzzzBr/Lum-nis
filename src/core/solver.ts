@@ -18,7 +18,8 @@ export interface SolveReport {
   exhausted: boolean;
 }
 
-const placeVariants = (key: string): string[] => (key === 'm' ? ['/', 'x'] : key === 's' ? ['q', 'z'] : [key]);
+const placeVariants = (key: string): string[] =>
+  key === 'm' ? ['/', 'x'] : key === 's' ? ['q', 'z'] : [key];
 
 interface State {
   g: string[][];
@@ -93,7 +94,8 @@ export function solveLevel(level: Level, opts: SolveOptions = {}): SolveReport {
 
   const solutions: SolutionStep[][] = [];
   const seen = new Set<string>();
-  const sig = (g: string[][], rest: readonly string[]) => g.map((r) => r.join('')).join('|') + '#' + rest.join('');
+  const sig = (g: string[][], rest: readonly string[]) =>
+    g.map((r) => r.join('')).join('|') + '#' + rest.join('');
   const heap = new Heap();
   let nodes = 0;
 

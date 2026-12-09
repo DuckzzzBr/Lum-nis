@@ -23,7 +23,8 @@ export function listLevelIds(): string[] {
 
 /** Write a level with grid rows and solution steps one per line, for readable diffs. */
 export function formatLevel(level: LevelData): string {
-  const lines = (arr: readonly unknown[]) => `[\n${arr.map((r) => `    ${JSON.stringify(r)}`).join(',\n')}\n  ]`;
+  const lines = (arr: readonly unknown[]) =>
+    `[\n${arr.map((r) => `    ${JSON.stringify(r)}`).join(',\n')}\n  ]`;
   const parts: string[] = [];
   for (const [k, v] of Object.entries(level)) {
     if (v === undefined) continue;

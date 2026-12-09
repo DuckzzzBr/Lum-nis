@@ -9,14 +9,17 @@ import { toLevelData } from '../src/core/generator.ts';
 describe('generator', () => {
   const generated = levels.filter((l) => l.origin?.tool === 'gen.js');
 
-  it.each(generated.map((l) => [l.id, l] as const))('reproduces %s from its seed (gen.cjs parity)', (_id, level) => {
-    const L = makeLevel(level.origin!.spec as unknown as GenSpec, level.origin!.seed, { maxBeams: 150 });
-    expect(L).not.toBeNull();
-    expect(L!.grid).toEqual(level.grid);
-    expect(L!.inv).toEqual(level.inv ?? {});
-    expect(L!.doors).toEqual(level.doors ?? {});
-    expect(L!.solution).toEqual(level.solution);
-  });
+  it.each(generated.map((l) => [l.id, l] as const))(
+    'reproduces %s from its seed (gen.cjs parity)',
+    (_id, level) => {
+      const L = makeLevel(level.origin!.spec as unknown as GenSpec, level.origin!.seed, { maxBeams: 150 });
+      expect(L).not.toBeNull();
+      expect(L!.grid).toEqual(level.grid);
+      expect(L!.inv).toEqual(level.inv ?? {});
+      expect(L!.doors).toEqual(level.doors ?? {});
+      expect(L!.solution).toEqual(level.solution);
+    },
+  );
 
   it('produces valid, solvable, non-trivial levels with the game budget', () => {
     const spec: GenSpec = { src: 2, walls: 3, pm: 2, im: 2, is: 1, crystals: 2, targets: 3, mix: 1 };

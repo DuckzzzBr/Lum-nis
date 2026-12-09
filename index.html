@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Lumínis</title>
+<meta name="description" content="Um puzzle de luz, prismas e cores inspirado em Newton. Guie feixes, misture cores e abra portas em 30 fases.">
+<meta name="theme-color" content="#0b1026">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<link rel="manifest" href="./manifest.webmanifest">
 </head>
 <body>
 <main>
@@ -18,15 +24,15 @@
 </section>
 <div id="map" hidden>
 <header class="top"><button id="mapHome" class="btn small">‹ Menu</button><div class="ttl"><span>Woolsthorpe</span><h2>Mapa</h2></div><span id="mapChip" class="chip"></span></header>
-<div class="board world"><canvas id="world"></canvas><canvas id="worldUI"></canvas><div id="mapcard" class="mapcard" hidden><div><span id="mcNum"></span><b id="mcName"></b></div><button id="mcGo" class="btn primary small">Entrar</button></div><div id="mapToast" class="toast"></div></div>
+<div class="board world"><canvas id="world"></canvas><canvas id="worldUI"></canvas><div id="mapcard" class="mapcard" hidden><div><span id="mcNum"></span><b id="mcName"></b></div><button id="mcGo" class="btn primary small">Entrar</button></div><div id="mapToast" class="toast" role="status" aria-live="polite"></div></div>
 <p class="hintline">Toque numa fase para caminhar até ela. Arraste para girar a câmera.</p>
 </div>
 <div id="game" hidden>
 <header class="top"><button id="home" class="btn small">‹ Mapa</button><div class="ttl"><span id="lvlnum"></span><h2 id="lvlname"></h2></div><span id="mv" class="chip"></span></header>
 <div class="dots" id="dots"></div>
 <p class="sub" id="info"></p>
-<p class="sub hint" id="hintText" hidden></p>
-<div class="board"><canvas id="c" width="1200" height="840"></canvas><div id="msg" class="toast"></div></div>
+<p class="sub hint" id="hintText" hidden aria-live="polite"></p>
+<div class="board"><canvas id="c" width="1200" height="840" tabindex="0" role="application" aria-roledescription="tabuleiro" aria-label="Tabuleiro da fase. Use as setas para mover o cursor e Enter para agir."></canvas><div id="msg" class="toast" role="status" aria-live="polite"></div></div>
 <div class="tray" id="tools"></div>
 <div class="row"><button id="undo" class="btn small" title="Desfazer (Ctrl+Z)">↶ Desfazer</button><button id="hint" class="btn small" title="Dica (H)">Dica</button><button id="redo" class="btn small" title="Refazer (Ctrl+Y)">Refazer ↷</button></div>
 <div class="row"><button id="prev" class="btn small">‹ Fase</button><button id="reset" class="btn">Reiniciar</button><button id="next" class="btn small">Fase ›</button></div>
@@ -50,7 +56,11 @@
 <label class="set" id="row-cb"><span>Modo daltônico<small>Mostra a letra da cor em alvos e portas</small></span><input type="checkbox" id="s-cb"><i class="sw"></i></label>
 <label class="set" id="row-vib"><span>Vibração<small>Ao girar peças e completar fases</small></span><input type="checkbox" id="s-vib"><i class="sw"></i></label>
 </div>
-<details class="how"><summary>Como jogar</summary><p>Escolha uma peça no inventário e toque numa casa vazia. Toque num espelho para girá-lo. Leve cada cor ao alvo da mesma cor: cores que chegam juntas se misturam (vermelho + verde = amarelo). Filtros só deixam passar as cores da letra deles. Portas abrem quando o alvo da cor delas acende.</p></details>
+<div class="grp"><h4>Progresso</h4>
+<div class="row"><button id="s-export" class="btn small">Exportar</button><button id="s-import" class="btn small">Importar</button><button id="s-wipe" class="btn small danger">Apagar progresso</button></div>
+<input type="file" id="s-importFile" accept="application/json,.json" hidden>
+</div>
+<details class="how"><summary>Como jogar</summary><p>Escolha uma peça no inventário e toque numa casa vazia. Toque num espelho para girá-lo. Leve cada cor ao alvo da mesma cor: cores que chegam juntas se misturam (vermelho + verde = amarelo). Filtros só deixam passar as cores da letra deles. Portas abrem quando o alvo da cor delas acende.</p><p>Atalhos: setas e Enter no tabuleiro, 1–9 para escolher peças, Ctrl+Z desfazer, Ctrl+Y refazer, H dica, R reiniciar.</p></details>
 <div class="row"><button id="s-reset" class="btn small">Restaurar padrões</button><button id="s-close" class="btn primary">Fechar</button></div>
 </div></div>
 <script type="module" src="/src/main.ts"></script>

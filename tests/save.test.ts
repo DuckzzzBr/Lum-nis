@@ -5,6 +5,10 @@ import {
   LEGACY_SETTINGS_KEY,
   SAVE_KEY,
   SAVE_VERSION,
+  ImportError,
+  clearSave,
+  exportSave,
+  importSave,
   loadSave,
   migrate,
   writeSave,
@@ -44,7 +48,11 @@ describe('save', () => {
 
   it('prefers the v1 save over the legacy keys', () => {
     const store = memoryStore({
-      [SAVE_KEY]: JSON.stringify({ version: 1, settings: { music: false }, progress: { unlocked: 2, done: [true, true] } }),
+      [SAVE_KEY]: JSON.stringify({
+        version: 1,
+        settings: { music: false },
+        progress: { unlocked: 2, done: [true, true] },
+      }),
       [LEGACY_PROGRESS_KEY]: JSON.stringify({ unlocked: 9 }),
     });
     expect(loadSave(store, 30).progress.unlocked).toBe(2);
@@ -52,7 +60,14 @@ describe('save', () => {
 
   it('survives corrupt data', () => {
     expect(loadSave(memoryStore({ [SAVE_KEY]: '{not json' }), 30).progress.unlocked).toBe(0);
-    const s = migrate({ version: 1, settings: { musicVol: 'loud', bright: 999, music: 'yes' }, progress: { unlocked: -3, done: 'x', cur: 50 } }, 30);
+    const s = migrate(
+      {
+        version: 1,
+        settings: { musicVol: 'loud', bright: 999, music: 'yes' },
+        progress: { unlocked: -3, done: 'x', cur: 50 },
+      },
+      30,
+    );
     expect(s.settings.musicVol).toBe(DEFAULT_SETTINGS.musicVol);
     expect(s.settings.bright).toBe(130);
     expect(s.settings.music).toBe(true);
@@ -92,5 +107,24 @@ describe('save', () => {
     };
     const s = loadSave(broken, 30);
     expect(() => writeSave(broken, s)).not.toThrow();
+  });
+
+  it('exports and imports a save (round trip), rejecting foreign or newer files', () => {
+    const save = migrate(
+      { version: 1, settings: { cb: true }, progress: { unlocked: 5, done: [true, true], stars: [3, 2] } },
+      30,
+    );
+    const text = exportSave(save, new Date('2026-01-01T00:00:00Z'));
+    expect(JSON.parse(text).app).toBe('luminis');
+    expect(importSave(text, 30)).toEqual(save);
+    expect(() => importSave('{"version":1}', 30)).toThrow(ImportError);
+    expect(() => importSave('nope', 30)).toThrow(ImportError);
+    expect(() => importSave(JSON.stringify({ app: 'luminis', version: 99 }), 30)).toThrow(/mais nova/);
+  });
+
+  it('clears every save key', () => {
+    const store = memoryStore({ [SAVE_KEY]: '{}', [LEGACY_PROGRESS_KEY]: '{}', other: 'x' });
+    clearSave(store);
+    expect([...store.data.keys()]).toEqual(['other']);
   });
 });

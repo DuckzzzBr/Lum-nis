@@ -5,7 +5,13 @@ import { levels } from '../src/data/index.ts';
 
 describe('par and stars', () => {
   it('par counts the clicks of the known solution', () => {
-    const lv = { grid: ['>....', '.....'], solution: [[1, 0, '/'], [2, 0, 'x']] as [number, number, string][] };
+    const lv = {
+      grid: ['>....', '.....'],
+      solution: [
+        [1, 0, '/'],
+        [2, 0, 'x'],
+      ] as [number, number, string][],
+    };
     expect(parOf(lv)).toBe(3);
     expect(parOf({ ...lv, par: 7 })).toBe(7);
   });
@@ -49,7 +55,12 @@ describe('hints', () => {
 });
 
 describe('undo / redo', () => {
-  const level = { name: 't', info: 't', grid: ['..........', '..x.......', '..........', '>.........', '..........', '..........', '..........'], inv: { m: 1 } };
+  const level = {
+    name: 't',
+    info: 't',
+    grid: ['..........', '..x.......', '..........', '>.........', '..........', '..........', '..........'],
+    inv: { m: 1 },
+  };
   it('undoes and redoes placements, rotations and removals, restoring inventory', () => {
     const s = new PuzzleSession(level);
     s.pick('m');

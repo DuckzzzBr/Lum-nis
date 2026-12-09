@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="42%" r="70%">
+      <stop offset="0" stop-color="#1c2550"/>
+      <stop offset="1" stop-color="#0b1026"/>
+    </radialGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e9f3ff" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#9fc4ff" stop-opacity=".18"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <g stroke-linecap="round" fill="none">
+    <g filter="url(#glow)" opacity=".9">
+      <path d="M40 286 L214 262" stroke="#fff" stroke-width="16"/>
+      <path d="M300 252 L480 178" stroke="#ff5a5a" stroke-width="14"/>
+      <path d="M302 268 L480 268" stroke="#5aff8c" stroke-width="14"/>
+      <path d="M300 284 L480 358" stroke="#5a8cff" stroke-width="14"/>
+    </g>
+    <path d="M40 286 L214 262" stroke="#fff" stroke-width="7"/>
+    <path d="M300 252 L480 178" stroke="#ffb0b0" stroke-width="6"/>
+    <path d="M302 268 L480 268" stroke="#b9ffcf" stroke-width="6"/>
+    <path d="M300 284 L480 358" stroke="#b6caff" stroke-width="6"/>
+  </g>
+  <path d="M256 128 L352 348 L160 348 Z" fill="url(#glass)" stroke="#e8f1ff" stroke-width="9" stroke-linejoin="round"/>
+</svg>

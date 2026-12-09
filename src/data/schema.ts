@@ -23,7 +23,19 @@ const TARGET_LETTERS = Object.keys(TARGET_MASK) as [string, ...string[]];
 
 export const WORLDS = ['pomar', 'lagoa', 'colina', 'observatorio'] as const;
 
-const step = z.tuple([z.number().int().min(0).max(COLS - 1), z.number().int().min(0).max(ROWS - 1), z.string().length(1)]);
+const step = z.tuple([
+  z
+    .number()
+    .int()
+    .min(0)
+    .max(COLS - 1),
+  z
+    .number()
+    .int()
+    .min(0)
+    .max(ROWS - 1),
+  z.string().length(1),
+]);
 
 export const levelSchema = z
   .object({
@@ -67,7 +79,8 @@ export const levelSchema = z
       if (onBoard && !declared) issue(`door ${d} is on the board but has no colour`, ['doors']);
       if (declared && !onBoard) issue(`door ${d} has a colour but is not on the board`, ['doors']);
       const colour = lv.doors?.[d];
-      if (colour && !flat.includes(colour)) issue(`door ${d} opens on "${colour}" but no such target exists`, ['doors', d]);
+      if (colour && !flat.includes(colour))
+        issue(`door ${d} opens on "${colour}" but no such target exists`, ['doors', d]);
     }
 
     const left: Record<string, number | undefined> = { ...lv.inv };

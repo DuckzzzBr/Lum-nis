@@ -1,0 +1,13 @@
+dist/
+node_modules/
+analysis/
+local/
+# Level files have their own canonical format (tools/format-levels.ts).
+src/data/levels/
+# Prototype renderer kept verbatim until it is rewritten.
+src/world/world.js
+tools/*.cjs
+tools/levels_11_30.json
+*.md
+index.html
+public/

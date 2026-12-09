@@ -9,3 +9,12 @@ import './styles/main.css';
 import { startApp } from './app.ts';
 
 startApp();
+
+// Offline support (production only: the dev server must never be cached).
+if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {
+      /* offline mode unavailable; the game still works online */
+    });
+  });
+}

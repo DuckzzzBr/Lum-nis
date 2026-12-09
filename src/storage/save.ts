@@ -65,7 +65,8 @@ export interface KeyValueStore {
   removeItem(key: string): void;
 }
 
-const isObj = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
+const isObj = (v: unknown): v is Record<string, unknown> =>
+  typeof v === 'object' && v !== null && !Array.isArray(v);
 
 function clampInt(v: unknown, min: number, max: number, fallback: number): number {
   return typeof v === 'number' && Number.isFinite(v) ? Math.max(min, Math.min(max, Math.round(v))) : fallback;
@@ -75,7 +76,8 @@ function clampInt(v: unknown, min: number, max: number, fallback: number): numbe
 export function sanitizeSettings(raw: unknown): Settings {
   const s = { ...DEFAULT_SETTINGS };
   if (!isObj(raw)) return s;
-  for (const k of ['music', 'sfx', 'calm', 'cb', 'vib'] as const) if (typeof raw[k] === 'boolean') s[k] = raw[k];
+  for (const k of ['music', 'sfx', 'calm', 'cb', 'vib'] as const)
+    if (typeof raw[k] === 'boolean') s[k] = raw[k];
   s.musicVol = clampInt(raw.musicVol, 0, 100, s.musicVol);
   s.sfxVol = clampInt(raw.sfxVol, 0, 100, s.sfxVol);
   s.bright = clampInt(raw.bright, 60, 130, s.bright);
@@ -136,6 +138,40 @@ export function loadSave(store: KeyValueStore, levelCount: number): SaveData {
   const save = migrate({ version: SAVE_VERSION, settings, progress }, levelCount);
   writeSave(store, save);
   return save;
+}
+
+/** Marker so an imported file is recognisably a Lumínis save. */
+const EXPORT_APP = 'luminis';
+
+/** Save as a self-describing JSON file the player can keep or move to another device. */
+export function exportSave(save: SaveData, now = new Date()): string {
+  return JSON.stringify({ app: EXPORT_APP, exportedAt: now.toISOString(), ...save }, null, 2);
+}
+
+export class ImportError extends Error {}
+
+/**
+ * Read an exported save. Throws ImportError (with a pt-BR message for the player) when the
+ * file is not a Lumínis save or comes from a newer version of the game.
+ */
+export function importSave(text: string, levelCount: number): SaveData {
+  const raw = parse(text);
+  if (!isObj(raw) || raw.app !== EXPORT_APP)
+    throw new ImportError('Este arquivo não é um progresso do Lumínis.');
+  if (typeof raw.version !== 'number' || raw.version > SAVE_VERSION)
+    throw new ImportError(
+      'Este progresso veio de uma versão mais nova do jogo. Atualize o jogo e tente de novo.',
+    );
+  return migrate(raw, levelCount);
+}
+
+export function clearSave(store: KeyValueStore): void {
+  for (const k of [SAVE_KEY, LEGACY_SETTINGS_KEY, LEGACY_PROGRESS_KEY])
+    try {
+      store.removeItem(k);
+    } catch {
+      /* storage unavailable: nothing to clear */
+    }
 }
 
 export function writeSave(store: KeyValueStore, save: SaveData): void {

@@ -79,7 +79,6 @@ export function evaluate(grid: GridView, doors: DoorMap = {}, opts: TraceOptions
 
   const trace = traceBeams(grid, doors, open, opts);
   const { lit, hitCrystals } = classify(grid, trace);
-  const won =
-    targets.length > 0 && hitCrystals.size === 0 && targets.every((t) => lit.has(key(t.x, t.y)));
+  const won = targets.length > 0 && hitCrystals.size === 0 && targets.every((t) => lit.has(key(t.x, t.y)));
   return { won, lit, hitCrystals, open, segments: trace.segments, trace, oscillating };
 }

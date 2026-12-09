@@ -85,6 +85,8 @@ export function createPuzzleScreen({ levels, settings, progress, sfx, onComplete
   let hintLevel = 0;
   let usedSolutionHint = false;
   let hover: { x: number; y: number } | null = null;
+  /** Keyboard cursor; shown only while the board has keyboard focus. */
+  let cursor: { x: number; y: number } | null = null;
   let preview: Evaluation | null = null;
   let previewKey = '';
 
@@ -177,6 +179,7 @@ export function createPuzzleScreen({ levels, settings, progress, sfx, onComplete
         ghost: g,
         previewSegments: pv?.segments ?? null,
         hint: step ? { x: step[0], y: step[1], ch: step[2] } : null,
+        cursor,
       },
       settings,
       now,
@@ -218,6 +221,32 @@ export function createPuzzleScreen({ levels, settings, progress, sfx, onComplete
     draw();
   }
 
+  /** Screen-reader description of a cell under the keyboard cursor. */
+  function describeCell(x: number, y: number): string {
+    const ch = session.grid[y]![x]!;
+    const name: Record<string, string> = {
+      '.': 'vazia',
+      '#': 'parede',
+      '/': 'espelho /',
+      x: 'espelho \\',
+      q: 'divisor /',
+      z: 'divisor \\',
+      P: 'prisma',
+      k: 'cristal',
+      D: 'porta',
+      E: 'porta',
+      '>': 'fonte',
+      '<': 'fonte',
+      '^': 'fonte',
+      v: 'fonte',
+    };
+    const mask = TARGET_MASK[ch];
+    const what = mask
+      ? `alvo ${COLOR_NAME[mask]}${state.lit.has(`${x},${y}`) ? ', aceso' : ''}`
+      : (name[ch] ?? PIECE_NAME[ch] ?? ch);
+    return `Coluna ${x + 1}, linha ${y + 1}: ${what}.`;
+  }
+
   /** First hint: which target is still missing light, from the level's own text if it has one. */
   function textHint(): string {
     const lv = level();
@@ -227,7 +256,8 @@ export function createPuzzleScreen({ levels, settings, progress, sfx, onComplete
       const want = TARGET_MASK[t.ch]!;
       if (got !== want) {
         const where = `coluna ${t.x + 1}, linha ${t.y + 1}`;
-        if (!got) return `O alvo ${COLOR_NAME[want]} (${where}) ainda não recebe luz. De onde ela poderia vir?`;
+        if (!got)
+          return `O alvo ${COLOR_NAME[want]} (${where}) ainda não recebe luz. De onde ela poderia vir?`;
         return `O alvo ${COLOR_NAME[want]} (${where}) recebe ${COLOR_NAME[got] ?? 'outra cor'}. Ele precisa de ${COLOR_NAME[want]} exato.`;
       }
     }
@@ -281,6 +311,32 @@ export function createPuzzleScreen({ levels, settings, progress, sfx, onComplete
     if (e.pointerType !== 'mouse') return; // touch has no hover: tapping places at once
     const cell = cellFromPoint(canvas, e.clientX, e.clientY);
     hover = cell ? { x: cell.x, y: cell.y } : null;
+  });
+  canvas.addEventListener('keydown', (e) => {
+    const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+    if (d) {
+      e.preventDefault();
+      const c = cursor ?? { x: 0, y: 0 };
+      cursor = {
+        x: Math.max(0, Math.min(session.grid[0]!.length - 1, c.x + d[0]!)),
+        y: Math.max(0, Math.min(session.grid.length - 1, c.y + d[1]!)),
+      };
+      hover = cursor;
+      canvas.setAttribute('aria-label', describeCell(cursor.x, cursor.y));
+    } else if ((e.key === 'Enter' || e.key === ' ') && cursor && !won) {
+      e.preventDefault();
+      const move = session.click(cursor.x, cursor.y);
+      if (move) afterMove(move.kind);
+      canvas.setAttribute('aria-label', describeCell(cursor.x, cursor.y));
+    }
+  });
+  canvas.addEventListener('focus', () => {
+    cursor ??= { x: 0, y: 0 };
+    hover = cursor;
+  });
+  canvas.addEventListener('blur', () => {
+    cursor = null;
+    hover = null;
   });
   canvas.addEventListener('pointerleave', () => {
     hover = null;

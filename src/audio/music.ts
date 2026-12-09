@@ -39,7 +39,9 @@ export function createPlaceholderMusic(): MusicPlayer {
 
   function ensure(): AudioContext | null {
     if (ctx) return ctx;
-    const AC = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+    const AC =
+      window.AudioContext ??
+      (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
     if (!AC) return null;
     ctx = new AC();
     master = ctx.createGain();

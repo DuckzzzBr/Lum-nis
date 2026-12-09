@@ -17,7 +17,9 @@ export function createSfx(settings: SfxSettings): Sfx {
 
   function context(): AudioContext | undefined {
     if (!ac) {
-      const AC = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+      const AC =
+        window.AudioContext ??
+        (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
       try {
         if (AC) ac = new AC();
       } catch {

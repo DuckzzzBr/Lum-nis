@@ -58,9 +58,9 @@ describe('schema rejects broken levels', () => {
     return r.success ? [] : r.error.issues.map((i) => i.message);
   };
   it('unknown board characters', () => {
-    expect(issues({ ...base, grid: base.grid.map((r, y) => (y === 0 ? '@' + r.slice(1) : r)) })).toContainEqual(
-      expect.stringContaining('unknown character'),
-    );
+    expect(
+      issues({ ...base, grid: base.grid.map((r, y) => (y === 0 ? '@' + r.slice(1) : r)) }),
+    ).toContainEqual(expect.stringContaining('unknown character'));
   });
   it('wrong board size', () => {
     expect(issues({ ...base, grid: base.grid.slice(1) }).length).toBeGreaterThan(0);

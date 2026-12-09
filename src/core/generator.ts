@@ -46,7 +46,15 @@ export interface Generated {
   seed: number;
 }
 
-const COLOR_CHAR: Readonly<Record<number, string>> = { 1: 'r', 2: 'g', 4: 'b', 3: 'y', 6: 'c', 5: 'm', 7: 'w' };
+const COLOR_CHAR: Readonly<Record<number, string>> = {
+  1: 'r',
+  2: 'g',
+  4: 'b',
+  3: 'y',
+  6: 'c',
+  5: 'm',
+  7: 'w',
+};
 const flipped = (ch: string) => ({ '/': 'x', x: '/', q: 'z', z: 'q' })[ch] ?? ch;
 
 /** Same PRNG as the prototype (mulberry32). */
@@ -129,7 +137,8 @@ export function makeLevel(spec: GenSpec, seed: number, opts: TraceOptions = {}):
   add(spec.is, 's', true);
   add(spec.fp, 'P', false);
   add(spec.ip, 'P', true);
-  for (let i = 0; i < (spec.fpre ?? 0); i++) pieces.push({ type: pick(['R', 'G', 'B', 'Y', 'C', 'M']), inv: false });
+  for (let i = 0; i < (spec.fpre ?? 0); i++)
+    pieces.push({ type: pick(['R', 'G', 'B', 'Y', 'C', 'M']), inv: false });
   for (const f of spec.fInv ?? []) pieces.push({ type: f, inv: true });
   shuffle(pieces);
   const branching = (p: Piece) => (p.type === 'P' || p.type === 's' ? 0 : 1);
@@ -154,7 +163,8 @@ export function makeLevel(spec: GenSpec, seed: number, opts: TraceOptions = {}):
     for (const c of r.cells) len[c.beam] = (len[c.beam] ?? 0) + 1;
     const cands: { x: number; y: number; mask: number; w: number }[] = [];
     for (const e of r.ends)
-      if (g[e.y]![e.x] === EMPTY) cands.push({ x: e.x, y: e.y, mask: e.color, w: 3 * (1 + (len[e.beam] ?? 0) / 6) });
+      if (g[e.y]![e.x] === EMPTY)
+        cands.push({ x: e.x, y: e.y, mask: e.color, w: 3 * (1 + (len[e.beam] ?? 0) / 6) });
     if (spec.mix) {
       const by: Record<string, { x: number; y: number; ids: Set<number>; mask: number }> = {};
       for (const c of r.cells) {
@@ -164,7 +174,8 @@ export function makeLevel(spec: GenSpec, seed: number, opts: TraceOptions = {}):
         b.ids.add(c.beam);
         b.mask |= c.color;
       }
-      for (const k in by) if (by[k]!.ids.size >= 2) cands.push({ x: by[k]!.x, y: by[k]!.y, mask: by[k]!.mask, w: 5 });
+      for (const k in by)
+        if (by[k]!.ids.size >= 2) cands.push({ x: by[k]!.x, y: by[k]!.y, mask: by[k]!.mask, w: 5 });
     }
     const uq = [...new Map(cands.map((c) => [`${c.x},${c.y}`, c])).values()];
     if (!uq.length) return null;
@@ -231,7 +242,14 @@ export function makeLevel(spec: GenSpec, seed: number, opts: TraceOptions = {}):
     for (let d = 0; d < 4; d++) {
       const nx = x + DX[d]!;
       const ny = y + DY[d]!;
-      if (nx >= 0 && ny >= 0 && nx < COLS && ny < ROWS && init[ny]![nx] === EMPTY && !solCells.has(`${nx},${ny}`))
+      if (
+        nx >= 0 &&
+        ny >= 0 &&
+        nx < COLS &&
+        ny < ROWS &&
+        init[ny]![nx] === EMPTY &&
+        !solCells.has(`${nx},${ny}`)
+      )
         adj.push({ x: nx, y: ny });
     }
   }
@@ -268,7 +286,11 @@ export function makeLevel(spec: GenSpec, seed: number, opts: TraceOptions = {}):
 }
 
 /** Try consecutive seeds from `seed` until a level is accepted. */
-export function generate(spec: GenSpec, seed: number, opts: TraceOptions & { maxAttempts?: number } = {}): Generated | null {
+export function generate(
+  spec: GenSpec,
+  seed: number,
+  opts: TraceOptions & { maxAttempts?: number } = {},
+): Generated | null {
   const max = opts.maxAttempts ?? 20_000;
   for (let n = 1; n <= max; n++) {
     const L = makeLevel(spec, seed + n, opts);

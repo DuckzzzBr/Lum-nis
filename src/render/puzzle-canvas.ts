@@ -29,6 +29,8 @@ export interface BoardView {
   hint?: { x: number; y: number; ch: string } | null;
   /** Selected piece shown under the pointer before placing it. */
   ghost?: { x: number; y: number; ch: string } | null;
+  /** Keyboard cursor cell. */
+  cursor?: { x: number; y: number } | null;
   /** Beams as they would be with the ghost piece placed, drawn faintly. */
   previewSegments?: readonly Segment[] | null;
 }
@@ -105,10 +107,8 @@ export function drawBoard(ctx: CanvasRenderingContext2D, v: BoardView, s: DrawSe
 
   const drawCell = (ch: string, x: number, y: number, placed: boolean) => {
     {
-
       const cx = x * S + S / 2;
       const cy = y * S + S / 2;
-
 
       if (ch === '#') {
         const g = ctx.createLinearGradient(0, y * S, 0, y * S + S);
@@ -371,6 +371,17 @@ export function drawBoard(ctx: CanvasRenderingContext2D, v: BoardView, s: DrawSe
     ctx.save();
     ctx.globalAlpha = 0.5;
     drawCell(v.ghost.ch, v.ghost.x, v.ghost.y, true);
+    ctx.restore();
+  }
+
+  // Keyboard cursor.
+  if (v.cursor) {
+    ctx.save();
+    ctx.strokeStyle = '#ffffff';
+    ctx.lineWidth = 2;
+    ctx.setLineDash([7, 5]);
+    rr(v.cursor.x * S + 5, v.cursor.y * S + 5, S - 10, S - 10, 8);
+    ctx.stroke();
     ctx.restore();
   }
 }

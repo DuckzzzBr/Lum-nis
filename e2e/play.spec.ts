@@ -8,7 +8,8 @@ interface LevelFile {
   solution: [number, number, string][];
 }
 const dataDir = new URL('../src/data/', import.meta.url);
-const campaign = (JSON.parse(readFileSync(new URL('campaign.json', dataDir), 'utf8')) as { levels: string[] }).levels;
+const campaign = (JSON.parse(readFileSync(new URL('campaign.json', dataDir), 'utf8')) as { levels: string[] })
+  .levels;
 const level = (i: number) =>
   JSON.parse(readFileSync(new URL(`levels/${campaign[i]}.json`, dataDir), 'utf8')) as LevelFile;
 
@@ -70,7 +71,10 @@ test('menu → map → level 1 → victory → back on the map with level 2 unlo
 test('every level is completed by its known solution in the real UI', async ({ page }) => {
   test.slow();
   await page.evaluate(() =>
-    localStorage.setItem('luminis-save', JSON.stringify({ version: 1, progress: { unlocked: 29, done: [], cur: 0 } })),
+    localStorage.setItem(
+      'luminis-save',
+      JSON.stringify({ version: 1, progress: { unlocked: 29, done: [], cur: 0 } }),
+    ),
   );
   await page.reload();
   await page.getByRole('button', { name: 'Jogar' }).click();
@@ -87,7 +91,11 @@ test('every level is completed by its known solution in the real UI', async ({ p
 test('falls back to the 2D map when WebGL is unavailable', async ({ page }) => {
   await page.addInitScript(() => {
     const orig = HTMLCanvasElement.prototype.getContext;
-    HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, type: string, ...rest: unknown[]) {
+    HTMLCanvasElement.prototype.getContext = function (
+      this: HTMLCanvasElement,
+      type: string,
+      ...rest: unknown[]
+    ) {
       if (type === 'webgl' || type === 'experimental-webgl' || type === 'webgl2') return null;
       return (orig as (...a: unknown[]) => unknown).call(this, type, ...rest);
     } as typeof orig;
@@ -122,7 +130,8 @@ test('undo, redo, hint and stars', async ({ page }) => {
   const box = (await board.boundingBox())!;
   const [x, y, ch] = lv.solution[0]!;
   await page.locator(`.tool[data-k="${pieceKey(ch)}"]`).click();
-  const tapFirst = () => board.click({ position: { x: ((x + 0.5) * box.width) / 10, y: ((y + 0.5) * box.height) / 7 } });
+  const tapFirst = () =>
+    board.click({ position: { x: ((x + 0.5) * box.width) / 10, y: ((y + 0.5) * box.height) / 7 } });
   const before = await page.locator('#mv').textContent();
   await tapFirst();
   await expect(page.locator('#mv')).not.toHaveText(before!);
@@ -145,4 +154,40 @@ test('undo, redo, hint and stars', async ({ page }) => {
   await expect(page.locator('#map')).toBeVisible({ timeout: 5000 });
   const save = await page.evaluate(() => JSON.parse(localStorage.getItem('luminis-save') ?? '{}'));
   expect(save.progress.stars[0]).toBe(2);
+});
+test('works offline after the first visit (PWA)', async ({ page, context }) => {
+  await page.evaluate(() => navigator.serviceWorker.ready);
+  await page.reload(); // now controlled by the service worker
+  expect(await page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true);
+  await context.setOffline(true);
+  await page.reload();
+  await expect(page.getByRole('button', { name: 'Jogar' })).toBeVisible();
+  await page.getByRole('button', { name: 'Jogar' }).click();
+  await page.locator('#mcGo').click();
+  await expect(page.locator('#lvlname')).toHaveText(level(0).name);
+  await context.setOffline(false);
+});
+
+test('the board can be played with the keyboard', async ({ page }) => {
+  await page.getByRole('button', { name: 'Jogar' }).click();
+  await page.locator('#mcGo').click();
+  const lv = level(0);
+  await page.locator('#c').focus();
+  const cur = { x: 0, y: 0 };
+  const grid = lv.grid.map((r) => r.split(''));
+  for (const [x, y, ch] of lv.solution) {
+    if (grid[y]![x] === ch) continue;
+    // Level 1 only has mirrors: key 1 selects the first tray slot (pressing it again would deselect).
+    if (grid[y]![x] === '.' && !(await page.locator('.tool.sel').count())) await page.keyboard.press('1');
+    await page.locator('#c').focus();
+    for (; cur.x < x; cur.x++) await page.keyboard.press('ArrowRight');
+    for (; cur.x > x; cur.x--) await page.keyboard.press('ArrowLeft');
+    for (; cur.y < y; cur.y++) await page.keyboard.press('ArrowDown');
+    for (; cur.y > y; cur.y--) await page.keyboard.press('ArrowUp');
+    await page.keyboard.press('Enter');
+    if (grid[y]![x] === '.' && (ch === 'x' || ch === 'z')) await page.keyboard.press('Enter');
+    grid[y]![x] = ch;
+  }
+  await expect(page.locator('#msg')).toContainText('Fase completa');
+  await expect(page.locator('#c')).toHaveAttribute('aria-label', /Coluna \d+, linha \d+/);
 });

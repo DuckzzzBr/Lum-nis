@@ -2,7 +2,12 @@ import { describe, expect, it } from 'vitest';
 import { evaluate, PuzzleSession } from '../src/core/index.ts';
 import { levels } from '../src/data/index.ts';
 
-const level = { name: 't', info: 't', grid: ['..........', '..x.......', '..........', '>.........', '..........', '..........', '..........'], inv: { m: 2, R: 1 } };
+const level = {
+  name: 't',
+  info: 't',
+  grid: ['..........', '..x.......', '..........', '>.........', '..........', '..........', '..........'],
+  inv: { m: 2, R: 1 },
+};
 
 describe('PuzzleSession', () => {
   it('places the selected piece on an empty cell and spends inventory', () => {

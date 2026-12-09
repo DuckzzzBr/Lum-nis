@@ -2,21 +2,26 @@
 import { createPlaceholderMusic } from './audio/music.ts';
 import { createSfx } from './audio/sfx.ts';
 import { levels } from './data/index.ts';
-import { browserStore, loadSave, writeSave } from './storage/save.ts';
+import { browserStore, loadSave, SAVE_KEY, writeSave } from './storage/save.ts';
 import { byId } from './ui/dom.ts';
 import { createPuzzleScreen } from './ui/puzzle-screen.ts';
+import { initProgressPanel } from './ui/progress-panel.ts';
 import { initSettingsPanel } from './ui/settings-panel.ts';
 import { createWorld, type WorldApi } from './world/world.js';
 
 export function startApp(): void {
   const store = browserStore();
+  const firstRun = store.getItem(SAVE_KEY) === null;
   const save = loadSave(store, levels.length);
   const { settings, progress } = save;
   const persist = () => writeSave(store, save);
+  // Respect the system's reduced-motion preference until the player chooses otherwise.
+  if (firstRun && matchMedia('(prefers-reduced-motion: reduce)').matches) settings.calm = true;
 
   const music = createPlaceholderMusic();
   const sfx = createSfx(settings);
   const panel = initSettingsPanel({ settings, save: persist, music, sfx });
+  initProgressPanel({ store, save, levelCount: levels.length });
 
   const screens = { menu: byId('menu'), map: byId('map'), game: byId('game') };
   const gear = byId('gear');
