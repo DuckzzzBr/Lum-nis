@@ -1,0 +1,29 @@
+{
+  "id": "engrenagem",
+  "name": "Engrenagem",
+  "info": "Espelhos fixos não saem do lugar, mas giram: toque neles.",
+  "world": "pomar",
+  "grid": [
+    "..v.......",
+    ".#........",
+    "../...x...",
+    "..........",
+    "..........",
+    "..........",
+    "....../.w#"
+  ],
+  "solution": [
+    [2,2,"x"],
+    [6,2,"x"],
+    [6,6,"x"]
+  ],
+  "origin": {
+    "tool": "generator",
+    "seed": 305,
+    "spec": {"src":1,"walls":2,"pm":3,"targets":1}
+  },
+  "hints": [
+    "Siga a luz e veja para onde cada espelho a manda.",
+    "Nem todo espelho está errado: gire só os que desviam a luz do caminho."
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "id": "guarita",
+  "name": "Guarita",
+  "info": "Porta, divisor e cristais juntos.",
+  "world": "colina",
+  "grid": [
+    "rvk.#....g",
+    "......D...",
+    ".x/...P#..",
+    ".........w",
+    "..k.......",
+    "..k.......",
+    "......^..."
+  ],
+  "inv": {"s":1,"m":3},
+  "doors": {"D":"w"},
+  "solution": [
+    [6,2,"P"],
+    [6,3,"q"],
+    [2,2,"x"],
+    [2,1,"x"],
+    [1,2,"/"],
+    [6,0,"/"],
+    [0,1,"x"]
+  ],
+  "origin": {
+    "tool": "generator",
+    "seed": 3111,
+    "spec": {"src":2,"walls":2,"doors":1,"fp":1,"is":1,"pm":2,"im":3,"crystals":3,"targets":3}
+  },
+  "hints": [
+    "A porta é branca: acenda o alvo branco.",
+    "Siga a fonte de baixo até o divisor e o prisma."
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "id": "lagoa-espelhada",
+  "name": "Lagoa Espelhada",
+  "info": "Revisão da lagoa: divisores, filtro e duas fontes.",
+  "world": "lagoa",
+  "grid": [
+    "...c..v.w.",
+    "..........",
+    ">..z......",
+    ".../......",
+    "..........",
+    "......#...",
+    "....w.#.#."
+  ],
+  "inv": {"s":1,"m":2,"C":1},
+  "solution": [
+    [4,2,"z"],
+    [3,2,"z"],
+    [8,2,"/"],
+    [6,1,"C"],
+    [3,3,"x"],
+    [6,3,"/"]
+  ],
+  "origin": {
+    "tool": "generator",
+    "seed": 1654,
+    "spec": {"src":2,"walls":3,"ps":1,"is":1,"fInv":["C"],"im":2,"pm":1,"targets":3,"mix":1}
+  },
+  "hints": [
+    "O alvo ciano precisa do filtro.",
+    "A fonte da esquerda se divide duas vezes na mesma linha."
+  ]
+}

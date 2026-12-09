@@ -1,0 +1,34 @@
+{
+  "id": "mirante",
+  "name": "Mirante",
+  "info": "Revisão da colina: prisma, duas portas e cristais.",
+  "world": "colina",
+  "grid": [
+    ".b...v....",
+    "........k.",
+    "./.......w",
+    ".....E..k.",
+    "...yDP....",
+    ">../......",
+    "...w....^."
+  ],
+  "inv": {"m":3},
+  "doors": {"D":"b","E":"w"},
+  "solution": [
+    [5,4,"P"],
+    [5,2,"x"],
+    [3,5,"x"],
+    [8,4,"x"],
+    [1,2,"x"],
+    [5,5,"/"]
+  ],
+  "origin": {
+    "tool": "generator",
+    "seed": 2459,
+    "spec": {"src":3,"doors":2,"fp":1,"im":3,"pm":2,"crystals":2,"targets":4,"mix":1}
+  },
+  "hints": [
+    "Há duas portas: uma azul e uma branca.",
+    "Comece pelo prisma no centro."
+  ]
+}

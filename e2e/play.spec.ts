@@ -125,10 +125,13 @@ test('undo, redo, hint and stars', async ({ page }) => {
   const lv = level(0);
   await expect(page.locator('#undo')).toBeDisabled();
 
-  // A placement, undone with the button and redone with the keyboard.
+  // A placement off the solution (level 1 is won by its single piece), undone with the
+  // button and redone with the keyboard.
   const board = page.locator('#c');
   const box = (await board.boundingBox())!;
-  const [x, y, ch] = lv.solution[0]!;
+  const ch = lv.solution[0]![2];
+  const [x, y] = [0, 0];
+  expect(lv.grid[y]![x]).toBe('.');
   await page.locator(`.tool[data-k="${pieceKey(ch)}"]`).click();
   const tapFirst = () =>
     board.click({ position: { x: ((x + 0.5) * box.width) / 10, y: ((y + 0.5) * box.height) / 7 } });
@@ -198,7 +201,7 @@ test.describe('in English', () => {
     await expect(page.getByRole('button', { name: 'Play' })).toBeVisible();
     await expect(page.locator('html')).toHaveAttribute('lang', 'en-US');
     await page.getByRole('button', { name: 'Play' }).click();
-    await expect(page.locator('#mcName')).toHaveText('First Mirrors');
+    await expect(page.locator('#mcName')).toHaveText('First Mirror');
     await page.locator('#mcGo').click();
     await expect(page.locator('#lvlnum')).toHaveText('Level 1 of 30');
     await expect(page.locator('#mv')).toContainText('Moves 0');

@@ -1,0 +1,31 @@
+{
+  "id": "vitral",
+  "name": "Vitral",
+  "info": "Filtros também ajudam o prisma.",
+  "world": "lagoa",
+  "grid": [
+    "......v...",
+    "..........",
+    "..........",
+    ".#........",
+    ".g....P..r",
+    "..........",
+    ".........."
+  ],
+  "inv": {"m":2,"Y":1},
+  "solution": [
+    [6,4,"P"],
+    [6,5,"/"],
+    [1,5,"x"],
+    [6,1,"Y"]
+  ],
+  "origin": {
+    "tool": "generator",
+    "seed": 23454,
+    "spec": {"src":1,"walls":1,"fp":1,"fInv":["Y"],"im":2,"targets":2,"mix":1}
+  },
+  "hints": [
+    "Sem filtro, o azul estraga o alvo verde.",
+    "O filtro amarelo tira o azul antes do prisma."
+  ]
+}

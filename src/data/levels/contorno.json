@@ -1,0 +1,24 @@
+{
+  "id": "contorno",
+  "name": "Contorno",
+  "info": "Uma parede no caminho. Use dois espelhos para contorná-la.",
+  "world": "pomar",
+  "grid": [
+    ".....w..v.",
+    "......#...",
+    "...#......",
+    "........#.",
+    "..........",
+    "..........",
+    ".........."
+  ],
+  "inv": {"m":2},
+  "solution": [
+    [8,2,"/"],
+    [5,2,"x"]
+  ],
+  "hints": [
+    "Vire a luz antes que ela bata na parede.",
+    "Leve a luz para a esquerda e depois suba até o alvo."
+  ]
+}

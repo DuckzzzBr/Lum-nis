@@ -1,0 +1,25 @@
+{
+  "id": "porta",
+  "name": "A Porta",
+  "info": "Uma porta se abre quando todos os alvos da cor dela acendem.",
+  "world": "colina",
+  "grid": [
+    "....v.....",
+    "..........",
+    "....P.....",
+    ">....D....",
+    "..........",
+    "..........",
+    ".......g.w"
+  ],
+  "inv": {"m":2},
+  "doors": {"D":"g"},
+  "solution": [
+    [4,6,"x"],
+    [9,3,"x"]
+  ],
+  "hints": [
+    "A porta é verde: acenda o alvo verde primeiro.",
+    "Desça o verde até o alvo; depois a luz branca passa pela porta."
+  ]
+}

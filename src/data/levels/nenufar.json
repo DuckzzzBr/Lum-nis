@@ -1,0 +1,31 @@
+{
+  "id": "nenufar",
+  "name": "Nenúfar",
+  "info": "Divisor e filtro magenta (vermelho com azul).",
+  "world": "lagoa",
+  "grid": [
+    "m.........",
+    "..........",
+    "..........",
+    "..........",
+    "..#.......",
+    "........#.",
+    "m^........"
+  ],
+  "inv": {"s":1,"m":2,"M":1},
+  "solution": [
+    [1,3,"z"],
+    [1,0,"x"],
+    [0,3,"/"],
+    [1,4,"M"]
+  ],
+  "origin": {
+    "tool": "generator",
+    "seed": 1405,
+    "spec": {"src":1,"walls":2,"is":1,"fInv":["M"],"im":2,"targets":2,"mix":1}
+  },
+  "hints": [
+    "Os dois alvos são magenta: filtre a luz antes de dividi-la.",
+    "O filtro fica logo acima da fonte; o divisor, mais acima."
+  ]
+}

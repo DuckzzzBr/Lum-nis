@@ -68,6 +68,8 @@ describe('schema rejects broken levels', () => {
   it('doors without colour, and solutions beyond the inventory', () => {
     const g = base.grid.map((r, y) => (y === 6 ? 'D' + r.slice(1) : r));
     expect(issues({ ...base, grid: g })).toContainEqual(expect.stringContaining('has no colour'));
-    expect(issues({ ...base, inv: { m: 1 } })).toContainEqual(expect.stringContaining('more "m"'));
+    expect(issues({ ...base, solution: [...base.solution, [0, 0, 'x']] })).toContainEqual(
+      expect.stringContaining('more "m"'),
+    );
   });
 });

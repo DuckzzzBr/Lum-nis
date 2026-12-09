@@ -1,0 +1,30 @@
+{
+  "id": "atalho",
+  "name": "Atalho",
+  "info": "Gire e coloque: combine as duas coisas.",
+  "world": "pomar",
+  "grid": [
+    ".....#....",
+    "..........",
+    "..........",
+    ">./......#",
+    "..........",
+    "..x.......",
+    ".........w"
+  ],
+  "inv": {"m":1},
+  "solution": [
+    [2,3,"x"],
+    [2,5,"x"],
+    [9,5,"x"]
+  ],
+  "origin": {
+    "tool": "generator",
+    "seed": 409,
+    "spec": {"src":1,"walls":2,"pm":2,"im":1,"targets":1}
+  },
+  "hints": [
+    "Comece girando o espelho fixo.",
+    "O espelho novo fica na coluna da direita, acima do alvo."
+  ]
+}

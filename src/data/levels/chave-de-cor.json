@@ -1,26 +1,32 @@
 {
   "id": "chave-de-cor",
-  "name": "Chave de cor",
-  "info": "O alvo ciano abre a porta da segunda fonte, que precisa de um filtro magenta. Um dos filtros é isca.",
+  "name": "Chave de Cor",
+  "info": "Uma cor abre o caminho para a outra.",
+  "world": "colina",
   "grid": [
     "..........",
-    ">.../.....",
+    ".w...P/..<",
     "..........",
-    "..../...c.",
     "..........",
-    ">.....D.m.",
-    ".........."
+    ".D.......#",
+    "..........",
+    ".^...gr..."
   ],
-  "inv": {"C":1,"M":1,"Y":1},
-  "doors": {"D":"c"},
+  "inv": {"m":2},
+  "doors": {"D":"g"},
   "solution": [
-    [1,1,"C"],
-    [4,1,"x"],
-    [4,3,"x"],
-    [1,5,"M"]
+    [5,1,"P"],
+    [5,0,"/"],
+    [6,1,"x"],
+    [6,0,"x"]
   ],
+  "origin": {
+    "tool": "generator",
+    "seed": 2004,
+    "spec": {"src":2,"walls":1,"doors":1,"fp":1,"im":2,"pm":1,"targets":3,"mix":1}
+  },
   "hints": [
-    "A porta da fonte de baixo só abre quando o alvo ciano acender. Resolva a fonte de cima primeiro.",
-    "Filtro C na fonte de cima e gire os dois espelhos para levar o ciano até o alvo; depois, filtro M na fonte de baixo. O filtro Y não é usado."
+    "Descubra de que cor é a porta.",
+    "Leve o verde ao alvo dele e a porta se abre."
   ]
 }

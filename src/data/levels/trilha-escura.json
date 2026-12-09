@@ -1,0 +1,31 @@
+{
+  "id": "trilha-escura",
+  "name": "Trilha Escura",
+  "info": "Prisma entre cristais: cada cor tem um caminho seguro.",
+  "world": "colina",
+  "grid": [
+    "...k......",
+    "...k..#...",
+    "..........",
+    "r..P....kk",
+    "..........",
+    "..........",
+    "...^..bg.."
+  ],
+  "inv": {"m":3},
+  "solution": [
+    [3,3,"P"],
+    [6,3,"x"],
+    [3,2,"/"],
+    [7,2,"x"]
+  ],
+  "origin": {
+    "tool": "generator",
+    "seed": 1807,
+    "spec": {"src":1,"walls":1,"fp":1,"im":3,"crystals":4,"targets":3,"mix":1}
+  },
+  "hints": [
+    "O vermelho já chega sozinho.",
+    "Desça o azul e o verde antes dos cristais da direita."
+  ]
+}

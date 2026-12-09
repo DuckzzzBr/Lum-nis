@@ -1,0 +1,32 @@
+{
+  "id": "colheita",
+  "name": "Colheita",
+  "info": "Revisão do pomar: prisma, espelhos fixos e espelhos novos.",
+  "world": "pomar",
+  "grid": [
+    "b...../.#.",
+    "../...P..<",
+    "..........",
+    "r.........",
+    "......g#..",
+    "..........",
+    "#........."
+  ],
+  "inv": {"m":2},
+  "solution": [
+    [6,1,"P"],
+    [2,1,"/"],
+    [2,4,"x"],
+    [6,0,"x"],
+    [6,3,"/"]
+  ],
+  "origin": {
+    "tool": "generator",
+    "seed": 813,
+    "spec": {"src":1,"walls":3,"fp":1,"pm":2,"im":2,"targets":3,"mix":1}
+  },
+  "hints": [
+    "Veja para onde cada cor sai do prisma.",
+    "Gire os espelhos fixos e use os novos para levar cada cor ao seu alvo."
+  ]
+}

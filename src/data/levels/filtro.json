@@ -1,0 +1,29 @@
+{
+  "id": "filtro",
+  "name": "Filtro",
+  "info": "Um filtro deixa passar só as cores dele. O ciano deixa passar verde e azul.",
+  "world": "lagoa",
+  "grid": [
+    "..........",
+    ".....#....",
+    "..........",
+    "..........",
+    "..........",
+    ".........c",
+    ".......^.."
+  ],
+  "inv": {"m":1,"C":1},
+  "solution": [
+    [7,5,"/"],
+    [8,5,"C"]
+  ],
+  "origin": {
+    "tool": "generator",
+    "seed": 929,
+    "spec": {"src":1,"walls":1,"fInv":["C"],"im":1,"targets":1}
+  },
+  "hints": [
+    "A luz branca tem cor demais para o alvo ciano.",
+    "Vire a luz para o alvo e ponha o filtro no caminho."
+  ]
+}

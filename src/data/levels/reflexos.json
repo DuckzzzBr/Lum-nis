@@ -1,0 +1,31 @@
+{
+  "id": "reflexos",
+  "name": "Reflexos",
+  "info": "Divisores e espelhos para três alvos.",
+  "world": "lagoa",
+  "grid": [
+    "w........w",
+    "..........",
+    "..........",
+    "........zw",
+    "..........",
+    "..........",
+    "#.....^.#."
+  ],
+  "inv": {"s":1,"m":2},
+  "solution": [
+    [6,3,"q"],
+    [8,3,"q"],
+    [6,0,"x"],
+    [8,0,"/"]
+  ],
+  "origin": {
+    "tool": "generator",
+    "seed": 1333,
+    "spec": {"src":1,"walls":2,"ps":1,"is":1,"im":2,"targets":3}
+  },
+  "hints": [
+    "Gire o divisor fixo e coloque o outro na mesma linha.",
+    "Os alvos do alto são alcançados com espelhos acima dos divisores."
+  ]
+}

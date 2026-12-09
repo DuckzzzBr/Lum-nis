@@ -1,162 +1,203 @@
 {
-  "primeiros-espelhos": {
-    "name": "First Mirrors",
-    "info": "Pick Mirror from the inventory and tap an empty cell to place it. Tap a mirror to turn it. Bring the light to the white target.",
+  "primeiro-espelho": {
+    "name": "First Mirror",
+    "info": "Place the mirror to bring the light to the target.",
     "hints": [
-      "Light travels in a straight line until it meets something. A mirror turns it by 90°.",
-      "Put a mirror right in front of the source to send the light up, and another on the target’s row to turn it right."
+      "Light travels in a straight line. Where does it cross the target's row?",
+      "Put the mirror on the target's row, right above the source."
     ]
   },
-  "divisao": {
-    "name": "Division",
-    "info": "The prism splits light: red bends left, green goes straight, blue bends right. Each colour goes to the target of the same colour.",
+  "contorno": {
+    "name": "Detour",
+    "info": "A wall is in the way. Use two mirrors to go around it.",
+    "hints": ["Turn the light before it hits the wall.", "Send the light to the left, then up to the target."]
+  },
+  "engrenagem": {
+    "name": "Gears",
+    "info": "Fixed mirrors cannot move, but they turn: tap them.",
     "hints": [
-      "Place the prism in the path of the white light, close to the source. Then follow each colour.",
-      "With the prism right in front of the source, red goes up and blue goes down: one mirror at the top and one at the bottom, in the same column, send each to its target."
+      "Follow the light and see where each mirror sends it.",
+      "Not every mirror is wrong: turn only the ones that send the light astray."
     ]
   },
-  "mistura": {
-    "name": "Mixing",
-    "info": "Two colours reaching the same target mix: red + green = yellow.",
+  "atalho": {
+    "name": "Shortcut",
+    "info": "Turn and place: combine both.",
     "hints": [
-      "The target is yellow: it needs red and green arriving together. Green already goes straight to it.",
-      "Bring the red back: right above the prism, a mirror sends it right; another, right above the target, sends it down into it. One mirror is spare."
+      "Start by turning the fixed mirror.",
+      "The new mirror goes in the right-hand column, above the target."
     ]
   },
-  "filtros": {
-    "name": "Filters",
-    "info": "A filter only lets its own colours through. Filter C keeps green and blue (cyan); filter Y keeps red and green (yellow).",
+  "prisma": {
+    "name": "The Prism",
+    "info": "Newton saw that white light is made of colours. The prism splits red, green and blue.",
     "hints": [
-      "Each filter lets only two colours of white light through. Filter C matches the cyan target; Y matches the yellow one.",
-      "Filter C in front of the top source, and turn the mirror to send the light down; filter Y goes in front of the bottom source."
+      "Each colour leaves the prism in a different direction: green goes straight.",
+      "The prism goes where all three colours can reach their targets."
     ]
   },
-  "magenta": {
-    "name": "Magenta",
-    "info": "Red + blue = magenta. Green must not reach the target: the wall takes care of that.",
+  "arco-iris": {
+    "name": "Rainbow",
+    "info": "Split the colours and bring each one to its target.",
     "hints": [
-      "Red goes up and blue goes down from the prism. Both must go around the wall and meet at the target.",
-      "Turn the two mirrors in the prism’s column so they send the colours right; in the target’s column, one mirror above and one below bring them back to the middle."
+      "First decide where the prism goes.",
+      "The prism sits in the source's path; the mirrors fix red and green."
+    ]
+  },
+  "amarelo": {
+    "name": "Yellow",
+    "info": "Red and green together make yellow. Bring both colours to the same target.",
+    "hints": [
+      "Green already reaches the target. Red is missing.",
+      "Take red over the top and bring it down to the target."
+    ]
+  },
+  "colheita": {
+    "name": "Harvest",
+    "info": "Orchard review: prism, fixed mirrors and new mirrors.",
+    "hints": [
+      "See where each colour leaves the prism.",
+      "Turn the fixed mirrors and use the new ones to bring each colour home."
+    ]
+  },
+  "filtro": {
+    "name": "Filter",
+    "info": "A filter lets only its own colours through. Cyan lets green and blue pass.",
+    "hints": [
+      "White light has too much colour for the cyan target.",
+      "Turn the light towards the target and put the filter in its path."
     ]
   },
   "duas-fontes": {
     "name": "Two Sources",
-    "info": "Each source needs to pass through a filter of a different colour. Both colours mix at the target.",
+    "info": "Two lights, two filters. Mix red and green to make yellow.",
     "hints": [
-      "Yellow = red + green. One source should come out red and the other green; the blue filter is spare.",
-      "Filter R in front of one source and G in front of the other; in the target’s column, a mirror turns each beam toward the middle."
+      "Each source needs a different filter.",
+      "One source turns green, the other red; both reach the yellow target."
     ]
   },
-  "engrenagem-ii": {
-    "name": "Gearwork II",
-    "info": "Each door has the colour of the target that opens it. Yellow (red + green) opens one source; blue opens the other.",
+  "vitral": {
+    "name": "Stained Glass",
+    "info": "Filters can help the prism too.",
     "hints": [
-      "Start with the prism: yellow and blue must light up first, because they open the doors of the other two sources.",
-      "Red and green meet at the yellow target from different sides; blue goes down and turns right. Then turn the lower mirrors to lead the right-hand sources to the white targets."
+      "Without a filter, blue spoils the green target.",
+      "The yellow filter removes blue before the prism."
     ]
   },
-  "reuniao": {
-    "name": "Reunion",
-    "info": "Red, green and blue together make white. The wall blocks the green: steer it around. You have mirrors to spare.",
+  "divisor": {
+    "name": "Splitter",
+    "info": "The splitter is a half-silvered mirror: part of the light passes, part is reflected.",
     "hints": [
-      "The white target accepts the whole white beam. Sometimes the simplest path is to keep the light away from the prism.",
-      "Turn the light upward before the prism and climb in a staircase of mirrors until you are past the wall; then come down to the target."
+      "A single beam has to reach two targets.",
+      "Put the splitter where the light can go on to one target and turn to the other."
+    ]
+  },
+  "reflexos": {
+    "name": "Reflections",
+    "info": "Splitters and mirrors for three targets.",
+    "hints": [
+      "Turn the fixed splitter and place the other on the same row.",
+      "The top targets are reached with mirrors above the splitters."
+    ]
+  },
+  "nenufar": {
+    "name": "Water Lily",
+    "info": "Splitter and a magenta filter (red with blue).",
+    "hints": [
+      "Both targets are magenta: filter the light before splitting it.",
+      "The filter goes right above the source; the splitter higher up."
+    ]
+  },
+  "correnteza": {
+    "name": "Current",
+    "info": "Two sources, two splitters. Follow each beam calmly.",
+    "hints": ["Start with the top source.", "Both splitters go in the top source's column."]
+  },
+  "lagoa-espelhada": {
+    "name": "Mirror Pond",
+    "info": "Pond review: splitters, a filter and two sources.",
+    "hints": ["The cyan target needs the filter.", "The left source splits twice on the same row."]
+  },
+  "cristais": {
+    "name": "Crystals",
+    "info": "Dark crystals must not be touched by light, or the level fails.",
+    "hints": ["Split the light before the column of crystals.", "The splitter goes right below the source."]
+  },
+  "trilha-escura": {
+    "name": "Dark Trail",
+    "info": "A prism among crystals: each colour has a safe path.",
+    "hints": [
+      "Red already gets there by itself.",
+      "Bring blue and green down before the crystals on the right."
+    ]
+  },
+  "porta": {
+    "name": "The Door",
+    "info": "A door opens when every target of its colour is lit.",
+    "hints": [
+      "The door is green: light the green target first.",
+      "Bring green down to its target; then the white light goes through the door."
     ]
   },
   "chave-de-cor": {
     "name": "Colour Key",
-    "info": "The cyan target opens the door of the second source, which needs a magenta filter. One of the filters is a decoy.",
-    "hints": [
-      "The bottom source’s door only opens when the cyan target lights up. Solve the top source first.",
-      "Filter C on the top source and turn both mirrors to lead cyan to its target; then filter M on the bottom source. The Y filter is not used."
-    ]
-  },
-  "cadeia-final": {
-    "name": "Final Chain",
-    "info": "Magenta opens the green's door; the lit green opens the door of the last source. Solve them in order.",
-    "hints": [
-      "It is a chain: magenta opens the green’s door, and the lit green opens the right-hand source’s door. Start with magenta.",
-      "Turn the top mirror to send red to the magenta target. For blue, place a mirror right below the prism and another below the target, so it climbs up to it."
-    ]
-  },
-  "cruzamento": {
-    "name": "Crossing",
-    "info": "New: the Splitter (a half-silvered mirror) lets light through and also reflects it. Tap it to turn it."
-  },
-  "dois-caminhos": {
-    "name": "Two Paths",
-    "info": "Combine everything you have learned. There is a single solution."
-  },
-  "trio": {
-    "name": "Trio",
-    "info": "Combine everything you have learned. There is a single solution."
-  },
-  "luz-dividida": {
-    "name": "Divided Light",
-    "info": "Combine everything you have learned. There is a single solution."
-  },
-  "tecelagem": {
-    "name": "Weaving",
-    "info": "Combine everything you have learned. There is a single solution."
-  },
-  "cristais": {
-    "name": "Crystals",
-    "info": "New: dark Crystals. If light touches a crystal, the level fails. Keep the beams away from them."
-  },
-  "campo-minado": {
-    "name": "Minefield",
-    "info": "Combine everything you have learned. There is a single solution."
-  },
-  "filtro-fino": {
-    "name": "Fine Filter",
-    "info": "Combine everything you have learned. There is a single solution."
-  },
-  "aurora": {
-    "name": "Aurora",
-    "info": "Combine everything you have learned. There is a single solution."
-  },
-  "espectro-cheio": {
-    "name": "Full Spectrum",
-    "info": "Hard level: several sources, doors and crystals. Plan the order."
-  },
-  "primeira-chave": {
-    "name": "First Key",
-    "info": "Hard level: several sources, doors and crystals. Plan the order."
-  },
-  "fechadura": {
-    "name": "Lock",
-    "info": "Hard level: several sources, doors and crystals. Plan the order."
+    "info": "One colour opens the way for another.",
+    "hints": ["Find out what colour the door is.", "Bring green to its target and the door opens."]
   },
   "duas-portas": {
     "name": "Two Doors",
-    "info": "Hard level: several sources, doors and crystals. Plan the order."
+    "info": "Two doors of the same colour.",
+    "hints": ["Both doors are red: one target opens both.", "Red leaves the prism upwards."]
+  },
+  "guarita": {
+    "name": "Guardhouse",
+    "info": "A door, a splitter and crystals together.",
+    "hints": [
+      "The door is white: light the white target.",
+      "Follow the bottom source up to the splitter and the prism."
+    ]
+  },
+  "mirante": {
+    "name": "Lookout",
+    "info": "Hill review: a prism, two doors and crystals.",
+    "hints": ["There are two doors: one blue and one white.", "Start with the prism in the middle."]
+  },
+  "luneta": {
+    "name": "Spyglass",
+    "info": "A prism, a splitter and crystals.",
+    "hints": ["The cyan target on the left is the hardest.", "The prism goes near the top-left corner."]
   },
   "constelacao": {
     "name": "Constellation",
-    "info": "Hard level: several sources, doors and crystals. Plan the order."
+    "info": "Three sources, a filter and a cyan door.",
+    "hints": ["The door only opens when the cyan target is lit.", "Use the cyan filter on the bottom source."]
   },
   "eclipse": {
     "name": "Eclipse",
-    "info": "Hard level: several sources, doors and crystals. Plan the order."
-  },
-  "labirinto-de-luz": {
-    "name": "Maze of Light",
-    "info": "Hard level: several sources, doors and crystals. Plan the order."
+    "info": "Two white doors and one mirror more than you need.",
+    "hints": ["Not every piece has to be used.", "The white doors open when the white target is lit."]
   },
   "relojoeiro": {
-    "name": "Clockmaker",
-    "info": "Hard level: several sources, doors and crystals. Plan the order."
+    "name": "Watchmaker",
+    "info": "Many mirrors to set, one by one.",
+    "hints": ["Start with the left source.", "First turn the mirrors near the left source."]
   },
   "grande-mecanismo": {
-    "name": "Grand Mechanism",
-    "info": "Hard level: several sources, doors and crystals. Plan the order."
+    "name": "Great Machine",
+    "info": "Everything together: prism, splitters, filter, doors and crystals.",
+    "hints": ["The magenta target opens the magenta door.", "Start with the prism on the left source's row."]
   },
-  "orbita-final": {
-    "name": "Final Orbit",
-    "info": "Hard level: several sources, doors and crystals. Plan the order."
+  "orbita": {
+    "name": "Orbit",
+    "info": "Two prisms on the same board.",
+    "hints": ["One door is cyan, the other red.", "Each prism takes a different source."]
   },
-  "o-principia": {
-    "name": "The Principia",
-    "info": "Hard level: several sources, doors and crystals. Plan the order."
+  "principia": {
+    "name": "Principia",
+    "info": "Newton's final challenge.",
+    "hints": [
+      "First light the targets that open the doors.",
+      "The two prisms go on opposite sides of the board."
+    ]
   }
 }

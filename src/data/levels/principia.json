@@ -1,0 +1,40 @@
+{
+  "id": "principia",
+  "name": "Principia",
+  "info": "O desafio final de Newton.",
+  "world": "observatorio",
+  "grid": [
+    ".k..bw.v..",
+    "../..D.qEw",
+    "P.........",
+    ".xxk......",
+    "...k.k....",
+    ">..c......",
+    ".w....^k.."
+  ],
+  "inv": {"s":2,"P":1,"m":4},
+  "doors": {"D":"c","E":"b"},
+  "solution": [
+    [6,2,"z"],
+    [7,1,"z"],
+    [4,5,"P"],
+    [0,2,"P"],
+    [5,2,"z"],
+    [0,1,"/"],
+    [2,1,"x"],
+    [6,5,"x"],
+    [7,5,"/"],
+    [2,3,"/"],
+    [1,5,"x"],
+    [1,3,"/"]
+  ],
+  "origin": {
+    "tool": "generator",
+    "seed": 5245,
+    "spec": {"src":3,"doors":2,"fp":1,"ip":1,"ps":1,"is":2,"im":4,"pm":3,"crystals":5,"targets":5,"mix":1}
+  },
+  "hints": [
+    "Acenda primeiro os alvos que abrem as portas.",
+    "Os dois prismas ficam em lados opostos do tabuleiro."
+  ]
+}

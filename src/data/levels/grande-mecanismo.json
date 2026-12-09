@@ -1,40 +1,38 @@
 {
   "id": "grande-mecanismo",
   "name": "Grande Mecanismo",
-  "info": "Fase difícil: várias fontes, portas e cristais. Planeje a ordem.",
+  "info": "Tudo junto: prisma, divisores, filtro, portas e cristais.",
+  "world": "observatorio",
   "grid": [
-    "kx......v.",
-    ">P...b#...",
-    "b.#.......",
-    "..b/./kk.k",
-    "/./Ez..Dz#",
-    ".w........",
-    "....b^b.Pk"
+    "...r.k..v.",
+    "..........",
+    ">....P.w..",
+    "....//...m",
+    "b.E.xkkzDw",
+    "......k...",
+    ".......^.."
   ],
-  "inv": {"s":2,"m":4,"M":1,"C":1},
-  "doors": {"D":"w","E":"w"},
+  "inv": {"s":1,"M":1,"m":3},
+  "doors": {"D":"m","E":"w"},
   "solution": [
-    [8,4,"q"],
-    [1,4,"q"],
-    [1,1,"P"],
-    [5,4,"z"],
-    [4,4,"q"],
-    [8,6,"P"],
-    [3,1,"/"],
-    [8,2,"M"],
-    [5,0,"/"],
-    [2,4,"x"],
-    [8,3,"C"],
-    [5,5,"x"],
-    [3,0,"/"],
-    [1,0,"/"],
-    [0,4,"x"],
-    [5,3,"x"],
-    [3,3,"x"]
+    [5,2,"P"],
+    [7,5,"q"],
+    [7,4,"q"],
+    [5,3,"/"],
+    [8,1,"M"],
+    [4,3,"/"],
+    [5,1,"x"],
+    [8,3,"x"],
+    [3,1,"x"],
+    [4,4,"/"]
   ],
   "origin": {
-    "tool": "gen.js",
-    "seed": 1469961,
-    "spec": {"src":3,"walls":3,"doors":2,"fp":2,"pm":5,"ps":2,"im":4,"is":2,"fInv":["C","M"],"crystals":5,"targets":6,"mix":1}
-  }
+    "tool": "generator",
+    "seed": 2849,
+    "spec": {"src":3,"doors":2,"fp":1,"ps":1,"is":1,"fInv":["M"],"im":3,"pm":3,"crystals":4,"targets":5,"mix":1}
+  },
+  "hints": [
+    "O alvo magenta abre a porta magenta.",
+    "Comece pelo prisma na linha da fonte da esquerda."
+  ]
 }

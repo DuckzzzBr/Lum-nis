@@ -32,8 +32,8 @@ describe('i18n', () => {
     }
   });
 
-  it('the ten tutorial levels have hand-written hints in both languages', () => {
-    for (const lv of levels.slice(0, 10)) {
+  it('every level has two hand-written hints in both languages', () => {
+    for (const lv of levels) {
       expect(lv.hints, lv.id).toHaveLength(2);
       setLocale('en-US');
       expect(levelText(lv).hints, lv.id).toHaveLength(2);
@@ -50,7 +50,7 @@ describe('i18n', () => {
       ),
     ).toEqual([]);
     setLocale('en-US');
-    expect(levelText(levels[0]!).name).toBe('First Mirrors');
+    expect(levelText(levels[0]!).name).toBe('First Mirror');
     setLocale('pt-BR');
     expect(levelText(levels[0]!).name).toBe(levels[0]!.name);
   });

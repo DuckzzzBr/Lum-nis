@@ -1,0 +1,38 @@
+{
+  "id": "orbita",
+  "name": "Órbita",
+  "info": "Dois prismas no mesmo tabuleiro.",
+  "world": "observatorio",
+  "grid": [
+    "...vk....r",
+    ".kx....k..",
+    ">..EP....P",
+    "k...c....w",
+    "w.x.....D.",
+    ".........<",
+    "...b......"
+  ],
+  "inv": {"s":2,"m":4},
+  "doors": {"D":"c","E":"r"},
+  "solution": [
+    [9,2,"P"],
+    [3,3,"z"],
+    [8,5,"z"],
+    [4,2,"P"],
+    [3,1,"x"],
+    [4,1,"x"],
+    [2,2,"x"],
+    [2,4,"/"],
+    [2,1,"/"],
+    [8,3,"/"]
+  ],
+  "origin": {
+    "tool": "generator",
+    "seed": 3158,
+    "spec": {"src":3,"doors":2,"fp":2,"is":2,"im":4,"pm":2,"crystals":4,"targets":5,"mix":1}
+  },
+  "hints": [
+    "Uma porta é ciano, a outra vermelha.",
+    "Cada prisma recebe uma fonte diferente."
+  ]
+}

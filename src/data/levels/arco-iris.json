@@ -1,0 +1,30 @@
+{
+  "id": "arco-iris",
+  "name": "Arco-Íris",
+  "info": "Separe as cores e leve cada uma ao seu alvo.",
+  "world": "pomar",
+  "grid": [
+    "..........",
+    "..........",
+    "......#...",
+    ".........g",
+    ".........b",
+    "..........",
+    "r...^....."
+  ],
+  "inv": {"P":1,"m":2},
+  "solution": [
+    [4,4,"P"],
+    [4,3,"/"],
+    [0,4,"/"]
+  ],
+  "origin": {
+    "tool": "generator",
+    "seed": 601,
+    "spec": {"src":1,"walls":1,"ip":1,"im":2,"targets":3}
+  },
+  "hints": [
+    "Primeiro decida onde fica o prisma.",
+    "O prisma fica no caminho da fonte; os espelhos corrigem o vermelho e o verde."
+  ]
+}

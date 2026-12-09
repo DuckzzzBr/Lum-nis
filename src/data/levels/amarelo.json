@@ -1,0 +1,24 @@
+{
+  "id": "amarelo",
+  "name": "Amarelo",
+  "info": "Vermelho e verde juntos formam amarelo. Reúna as duas cores no mesmo alvo.",
+  "world": "pomar",
+  "grid": [
+    "..........",
+    ".....#....",
+    ">..P...y..",
+    "..........",
+    "..........",
+    "..........",
+    ".........."
+  ],
+  "inv": {"m":2},
+  "solution": [
+    [3,0,"/"],
+    [7,0,"x"]
+  ],
+  "hints": [
+    "O verde já chega ao alvo. Falta o vermelho.",
+    "Leve o vermelho por cima e desça até o alvo."
+  ]
+}

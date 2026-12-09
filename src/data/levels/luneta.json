@@ -1,0 +1,34 @@
+{
+  "id": "luneta",
+  "name": "Luneta",
+  "info": "Prisma, divisor e cristais.",
+  "world": "observatorio",
+  "grid": [
+    ".v..rk#...",
+    "..x......w",
+    "c..k......",
+    "/.........",
+    ".#........",
+    "........#.",
+    ".....^...."
+  ],
+  "inv": {"P":1,"s":1,"m":3},
+  "solution": [
+    [1,2,"P"],
+    [1,3,"q"],
+    [2,2,"/"],
+    [5,1,"/"],
+    [2,1,"/"],
+    [4,1,"/"],
+    [0,3,"x"]
+  ],
+  "origin": {
+    "tool": "generator",
+    "seed": 2430,
+    "spec": {"src":2,"walls":3,"ip":1,"is":1,"im":3,"pm":2,"crystals":2,"targets":3,"mix":1}
+  },
+  "hints": [
+    "O alvo ciano, à esquerda, é o mais difícil.",
+    "O prisma fica perto do canto de cima, à esquerda."
+  ]
+}

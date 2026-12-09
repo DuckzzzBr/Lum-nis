@@ -1,35 +1,35 @@
 {
   "id": "eclipse",
   "name": "Eclipse",
-  "info": "Fase difícil: várias fontes, portas e cristais. Planeje a ordem.",
+  "info": "Duas portas brancas e um espelho a mais do que o necessário.",
+  "world": "observatorio",
   "grid": [
-    ".........g",
-    ".......D.b",
-    "...#/Pz..<",
-    "r/.k..E...",
-    ">P..x....g",
-    ".#.#......",
-    "kk..k/...r"
+    "...w....v.",
+    "..........",
+    "..........",
+    ">...kxD...",
+    ".../...EPr",
+    ".........k",
+    "..w..^kb.."
   ],
-  "inv": {"m":3,"Y":1,"C":1},
-  "doors": {"D":"r","E":"r"},
+  "inv": {"s":1,"m":4},
+  "doors": {"D":"w","E":"w"},
   "solution": [
-    [5,2,"P"],
-    [6,2,"q"],
-    [1,4,"P"],
-    [5,6,"x"],
-    [4,4,"/"],
-    [6,4,"x"],
-    [7,4,"Y"],
-    [5,1,"/"],
-    [4,0,"/"],
-    [4,2,"x"],
-    [1,3,"x"],
-    [8,4,"C"]
+    [8,4,"P"],
+    [8,6,"z"],
+    [5,4,"x"],
+    [5,3,"/"],
+    [3,4,"x"],
+    [7,3,"x"],
+    [2,3,"x"]
   ],
   "origin": {
-    "tool": "gen.js",
-    "seed": 1328689,
-    "spec": {"src":2,"walls":3,"doors":2,"fp":2,"pm":4,"ps":1,"im":3,"fInv":["C","Y"],"crystals":4,"targets":5,"mix":1}
-  }
+    "tool": "generator",
+    "seed": 2752,
+    "spec": {"src":3,"doors":2,"fp":1,"is":1,"im":3,"pm":2,"crystals":3,"targets":4,"mix":1,"decoy":["m"]}
+  },
+  "hints": [
+    "Nem toda peça precisa ser usada.",
+    "As portas brancas se abrem quando o alvo branco acende."
+  ]
 }

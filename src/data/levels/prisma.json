@@ -1,0 +1,28 @@
+{
+  "id": "prisma",
+  "name": "O Prisma",
+  "info": "Newton viu que a luz branca é feita de cores. O prisma separa vermelho, verde e azul.",
+  "world": "pomar",
+  "grid": [
+    ".....g....",
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    "r........b",
+    ".....^...."
+  ],
+  "inv": {"P":1},
+  "solution": [
+    [5,5,"P"]
+  ],
+  "origin": {
+    "tool": "generator",
+    "seed": 513,
+    "spec": {"src":1,"ip":1,"targets":3}
+  },
+  "hints": [
+    "Cada cor sai do prisma para um lado: o verde segue reto.",
+    "O prisma vai no ponto de onde as três cores alcançam seus alvos."
+  ]
+}

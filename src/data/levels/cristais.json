@@ -1,27 +1,30 @@
 {
   "id": "cristais",
   "name": "Cristais",
-  "info": "Novo: Cristais escuros. Se a luz tocar um cristal, a fase falha. Mantenha os feixes longe deles.",
+  "info": "Cristais escuros não podem ser tocados pela luz, ou a fase falha.",
+  "world": "colina",
   "grid": [
-    "...w......",
-    ".../.....#",
-    "..../x....",
-    "w....k....",
-    ".....k....",
+    "....v.....",
     "..........",
-    "#..#^....."
+    ".........w",
+    "....k.#...",
+    "..........",
+    "....k.....",
+    "w...k....."
   ],
-  "inv": {"s":1,"m":1},
+  "inv": {"s":1,"m":2},
   "solution": [
-    [4,3,"z"],
-    [4,2,"/"],
-    [5,2,"/"],
-    [5,1,"x"],
-    [3,1,"x"]
+    [4,1,"q"],
+    [4,2,"x"],
+    [0,1,"/"]
   ],
   "origin": {
-    "tool": "gen.js",
-    "seed": 850005,
-    "spec": {"src":1,"walls":3,"pm":3,"im":1,"is":1,"crystals":2,"targets":2}
-  }
+    "tool": "generator",
+    "seed": 1706,
+    "spec": {"src":1,"walls":1,"is":1,"im":2,"crystals":3,"targets":2}
+  },
+  "hints": [
+    "Divida a luz antes da coluna de cristais.",
+    "O divisor fica logo abaixo da fonte."
+  ]
 }

@@ -1,0 +1,32 @@
+{
+  "id": "correnteza",
+  "name": "Correnteza",
+  "info": "Duas fontes, dois divisores. Siga cada feixe com calma.",
+  "world": "lagoa",
+  "grid": [
+    "...wv...w.",
+    "..........",
+    ".x........",
+    "..........",
+    ".........#",
+    "..........",
+    ".w#.....^."
+  ],
+  "inv": {"s":2,"m":2},
+  "solution": [
+    [4,4,"q"],
+    [4,2,"q"],
+    [0,4,"x"],
+    [1,2,"/"],
+    [0,0,"/"]
+  ],
+  "origin": {
+    "tool": "generator",
+    "seed": 1527,
+    "spec": {"src":2,"walls":2,"is":2,"im":2,"pm":1,"targets":3,"mix":1}
+  },
+  "hints": [
+    "Comece pela fonte de cima.",
+    "Os dois divisores ficam na coluna da fonte de cima."
+  ]
+}

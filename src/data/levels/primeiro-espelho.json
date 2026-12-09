@@ -1,0 +1,28 @@
+{
+  "id": "primeiro-espelho",
+  "name": "Primeiro Espelho",
+  "info": "Coloque o espelho para levar a luz até o alvo.",
+  "world": "pomar",
+  "grid": [
+    "..........",
+    "..........",
+    "..........",
+    "..........",
+    ".........w",
+    "..........",
+    "......^..."
+  ],
+  "inv": {"m":1},
+  "solution": [
+    [6,4,"/"]
+  ],
+  "origin": {
+    "tool": "generator",
+    "seed": 103,
+    "spec": {"src":1,"im":1,"targets":1}
+  },
+  "hints": [
+    "A luz sobe em linha reta. Onde ela cruza a linha do alvo?",
+    "Ponha o espelho na linha do alvo, bem acima da fonte."
+  ]
+}
