@@ -18,10 +18,10 @@ Situação em 09/12/2026. ✅ = pronto e testado; 🟡 = funciona, mas há melho
 | Sem a música protegida no jogo | ✅ | A gravação do protótipo ficou fora do Git e do build; a música atual é gerada por código |
 | CI (lint, formatação, tipos, testes, build, orçamento, E2E) e deploy no GitHub Pages | ✅ | Workflows prontos em `.github/workflows/`; rodam assim que houver repositório |
 
-## Bloqueia o beta (👤 decisões suas)
+## Decisões para o beta
 1. ✅ **Logo:** refeita com contornos da Cinzel Bold (OFL), gerados por `tools/logo.ts`. A Trajan Pro 3 saiu do projeto.
 2. ✅ **Licença do projeto:** MIT (arquivo `LICENSE`). Versão marcada como `1.0.0-beta.1`.
-3. 🔴👤 **Onde publicar.** O caminho preparado é o GitHub Pages (gratuito, com deploy automático): você cria o repositório e me passa o endereço, eu faço o push, e o jogo sai em `https://<usuário>.github.io/<repo>/`. Também dá para usar itch.io ou um domínio próprio.
+3. ✅ **Publicado:** https://duckzzzbr.github.io/Lum-nis/ (GitHub Pages; cada push no `main` passa pela verificação e publica sozinho).
 
 ## Recomendado antes ou logo depois do beta
 - 🟡👤 **Trilha sonora.** A música gerada por código é aceitável para um beta. Para o lançamento, o ideal é uma trilha própria ou licenciada. Aqui você decide se mantém ou não.
