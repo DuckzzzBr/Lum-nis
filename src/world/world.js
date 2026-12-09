@@ -9,7 +9,7 @@ export function createWorld(deps){
  const levels=deps.levels,Prog=deps.progress,saveP=deps.saveProgress,Sfx=deps.sfx,ST=deps.settings,enterLevel=deps.onEnter,settingsOpen=deps.settingsOpen;
  const cv=document.getElementById('world'),ui=document.getElementById('worldUI'),u=ui.getContext('2d');
  let gl=null;try{gl=cv.getContext('webgl',{antialias:(window.devicePixelRatio||1)<2,alpha:false,powerPreference:'high-performance'})||cv.getContext('experimental-webgl')}catch(e){}
- let W=300,H=300,dpr=1,vis=false,raf=0,last=0,tm=0,bt=0,ready=false,qs=1,avg=16,slow=0;
+ let W=300,H=300,dpr=1,vis=false,raf=0,last=0,tm=0,bt=0,ready=false,qs=1,avg=16,slow=0,fast=0,cpuMs=0;
  const PATH=[[-12,12,0],[-8,12.5],[-5,11,1],[-2.5,9],[-3,5.5,2],[-6,2.5],[-7,-1,3],[-4.5,-3.5],[-1,-4,4],[2,-2.5],[5,-3,5],[8,-5.5],[8.5,-9,6],[6,-11.5],[2.5,-12,7],[-1,-14.5],[-5,-15,8],[-8,-18],[-6.5,-21.5,9]];
  for(let k=10;k<30;k++){const j=k-9,x=-6.5+9*Math.sin(j*.55)-j*.15,z=-21.5-3.15*j,px=-6.5+9*Math.sin((j-1)*.55)-(j-1)*.15,pz=-21.5-3.15*(j-1);PATH.push([(x+px)/2+(k%2?1.3:-1.3),(z+pz)/2],[x,z,k])}
 
@@ -165,16 +165,33 @@ export function createWorld(deps){
   bursts.push({x:n.x,z:n.z,t:0,big,col:kind==='done'?[.62,1,.74]:[1,.84,.42],parts});
  }
  // ---------- cena dinâmica
- function dynamic(){
-  const op=[],sh=[],ad=[];JIT=0;TF=null;mat(0);
+ // Float buffers reused every frame (no per-frame array allocation; they grow when needed).
+ function fbuf(){return {a:new Float32Array(1<<16),n:0,push(){const L=arguments.length;if(this.n+L>this.a.length){const b=new Float32Array(this.a.length*2);b.set(this.a);this.a=b}for(let i=0;i<L;i++)this.a[this.n++]=arguments[i]},reset(){this.n=0;return this}}}
+ const DOP=fbuf(),DSH=fbuf(),DAD=fbuf();
+ // Node bases, posts and signs change only with progress: rebuilt only when it changes.
+ let nodeSig='',nNOP=0,nNSH=0,hNOP=null,hNSH=null;
+ function nodeStatic(){
+  const sig=Prog.unlocked+'|'+nodes.map((_,i)=>Prog.done[i]?1:0).join('');
+  if(sig===nodeSig)return;nodeSig=sig;
+  const op=fbuf(),sh=fbuf();JIT=0;TF=null;
   nodes.forEach((n,i)=>{
-   const lock=i>Prog.unlocked,done=!!Prog.done[i],front=!lock&&!done,cur=i===nw.tgt&&!nw.moving;
-   const base=lock?[128,128,142]:done?[92,184,118]:[238,192,84],pul=.5+.5*Math.sin(tm*3+i);
-   cyl(op,n.x,0,n.z,1.35,.3,14,base);
-   mat(10,lock?0:front?.45+.35*pul:.22);cyl(op,n.x,.3,n.z,.98,.05,14,lock?[150,150,164]:done?[132,216,152]:[255,226,140]);mat(5);
+   const lock=i>Prog.unlocked,done=!!Prog.done[i];
+   const base=lock?[128,128,142]:done?[92,184,118]:[238,192,84];
+   mat(0);cyl(op,n.x,0,n.z,1.35,.3,14,base);mat(5);
    box(op,n.x+1.6,0,n.z-.2,.13,1.7,.13,[116,84,54]);mat(0);
    box(op,n.x+1.95,1.25,n.z-.2,.7,.42,.05,lock?[110,110,124]:done?[70,170,100]:[214,60,60]);
    quad(sh,[n.x+.4,.04,n.z-.3],[1,0,0],[0,0,1],1.9,1.6,[0,0,0],11,.28);
+  });
+  if(!hNOP){hNOP=gl.createBuffer();hNSH=gl.createBuffer()}
+  gl.bindBuffer(gl.ARRAY_BUFFER,hNOP);gl.bufferData(gl.ARRAY_BUFFER,op.a.subarray(0,op.n),gl.STATIC_DRAW);nNOP=op.n/11;
+  gl.bindBuffer(gl.ARRAY_BUFFER,hNSH);gl.bufferData(gl.ARRAY_BUFFER,sh.a.subarray(0,sh.n),gl.STATIC_DRAW);nNSH=sh.n/11;
+ }
+ function dynamic(){
+  const op=DOP.reset(),sh=DSH.reset(),ad=DAD.reset();JIT=0;TF=null;mat(0);
+  nodes.forEach((n,i)=>{
+   const lock=i>Prog.unlocked,done=!!Prog.done[i],front=!lock&&!done,cur=i===nw.tgt&&!nw.moving;
+   const pul=.5+.5*Math.sin(tm*3+i);
+   mat(10,lock?0:front?.45+.35*pul:.22);cyl(op,n.x,.3,n.z,.98,.05,14,lock?[150,150,164]:done?[132,216,152]:[255,226,140]);mat(0);
    if(!lock){
     const col=done?[.45,1,.6]:[1,.84,.4],k=done?.3:1;
     quad(ad,[n.x,.4,n.z],[1,0,0],[0,0,1],done?2.3:3,done?2.3:3,col,3,(.5+.2*pul)*k);
@@ -296,7 +313,7 @@ void main(){vec3 d=normalize(uFw+uRt*vQ.x*uTan.x+uUp*vQ.y*uTan.y);gl_FragColor=v
  }
  function ptr(){const s=44;gl.vertexAttribPointer(0,3,gl.FLOAT,false,s,0);gl.vertexAttribPointer(1,3,gl.FLOAT,false,s,12);gl.vertexAttribPointer(2,3,gl.FLOAT,false,s,24);gl.vertexAttribPointer(3,2,gl.FLOAT,false,s,36)}
  function drawSta(b,n){gl.bindBuffer(gl.ARRAY_BUFFER,b);ptr();gl.drawArrays(gl.TRIANGLES,0,n)}
- function drawDyn(a){if(!a.length)return;gl.bindBuffer(gl.ARRAY_BUFFER,dBuf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(a),gl.DYNAMIC_DRAW);ptr();gl.drawArrays(gl.TRIANGLES,0,a.length/11)}
+ function drawDyn(a){if(!a.n)return;gl.bindBuffer(gl.ARRAY_BUFFER,dBuf);gl.bufferData(gl.ARRAY_BUFFER,a.a.subarray(0,a.n),gl.DYNAMIC_DRAW);ptr();gl.drawArrays(gl.TRIANGLES,0,a.n/11)}
  function renderGL(){
   gl.viewport(0,0,W,H);setCam();
   gl.disable(gl.DEPTH_TEST);gl.disable(gl.BLEND);gl.depthMask(true);gl.clear(gl.DEPTH_BUFFER_BIT);
@@ -308,10 +325,10 @@ void main(){vec3 d=normalize(uFw+uRt*vQ.x*uTan.x+uUp*vQ.y*uTan.y);gl_FragColor=v
   gl.useProgram(pMain);gl.enable(gl.DEPTH_TEST);
   for(let i=0;i<4;i++)gl.enableVertexAttribArray(i);
   gl.uniformMatrix4fv(uM.uVP,false,VP);gl.uniform1f(uM.uT,tm);gl.uniform3fv(uM.uCam,C);gl.uniform3fv(uM.uSun,SUN);
-  const d=dynamic();
-  drawSta(hOP,nOP);drawDyn(d.op);
+  const t0=performance.now();nodeStatic();const d=dynamic();cpuMs+=(performance.now()-t0-cpuMs)*.05;
+  drawSta(hOP,nOP);drawSta(hNOP,nNOP);drawDyn(d.op);
   gl.enable(gl.BLEND);gl.depthMask(false);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
-  drawSta(hSH,nSH);drawDyn(d.sh);
+  drawSta(hSH,nSH);drawSta(hNSH,nNSH);drawDyn(d.sh);
   gl.blendFunc(gl.ONE,gl.ONE);drawDyn(d.ad);
   gl.depthMask(true);gl.disable(gl.BLEND);
   drawLabels();
@@ -374,7 +391,10 @@ void main(){vec3 d=normalize(uFw+uRt*vQ.x*uTan.x+uUp*vQ.y*uTan.y);gl_FragColor=v
  function frame(now){
   if(!vis){raf=0;return}
   const raw=(now-last)/1000||0,dt=Math.min(.05,raw);last=now;bt+=dt;if(!ST.calm)tm+=dt;
-  avg+=(raw*1000-avg)*.08;if(avg>34&&qs>.5){if(++slow>12){qs=Math.max(.5,qs*.8);slow=0;avg=16}}else slow=0;
+  avg+=(raw*1000-avg)*.08;
+  if(avg>34&&qs>.5){if(++slow>12){qs=Math.max(.5,qs*.8);slow=0;fast=0;avg=16}}else slow=0;
+  // Recover resolution after ~3 s of comfortable frames.
+  if(avg<20&&qs<1&&!document.hidden){if(++fast>180){qs=Math.min(1,qs*1.15);fast=0}}else fast=0;
   resize();update(dt);
   try{if(gl)renderGL();else drawFallback()}catch(e){console.error(e);if(gl){gl=null}}
   raf=requestAnimationFrame(frame);
@@ -413,5 +433,5 @@ void main(){vec3 d=normalize(uFw+uRt*vQ.x*uTan.x+uUp*vQ.y*uTan.y);gl_FragColor=v
   else if(e.key==='ArrowLeft'||e.key==='a')walkTo(Math.max(0,nw.tgt-1));
   else if((e.key==='Enter'||e.key===' ')&&!card.hidden){e.preventDefault();const i=curNode();if(i>=0)enter(i)}
  });
- return {show,hide,nodes,state:nw,cam,get gl(){return !!gl},get stats(){return [nOP,nSH,qs]}};
+ return {show,hide,nodes,state:nw,cam,get gl(){return !!gl},get stats(){return {staticVerts:nOP+nSH,nodeVerts:nNOP+nNSH,dynVerts:(DOP.n+DSH.n+DAD.n)/11,quality:qs,frameMs:avg,cpuMs}}};
 }

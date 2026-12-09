@@ -17,7 +17,8 @@ export interface WorldApi {
   hide(): void;
   readonly gl: boolean;
   /** [static opaque vertices, static shadow vertices, resolution scale] */
-  readonly stats: [number, number, number];
+  /** Renderer counters: vertices per layer, render scale (0.5-1), smoothed frame time and JS time per frame (ms). */
+  readonly stats: { staticVerts: number; nodeVerts: number; dynVerts: number; quality: number; frameMs: number; cpuMs: number };
 }
 
 export function createWorld(deps: WorldDeps): WorldApi;

@@ -51,6 +51,9 @@ export function startApp(): void {
     gear.hidden = name === 'menu';
   }
 
+  // Dev-only handle for measuring the renderer from the console (stripped from production builds).
+  if (import.meta.env.DEV) (window as unknown as { __luminis: unknown }).__luminis = { world };
+
   function showMap(o: Parameters<WorldApi['show']>[0] = {}) {
     puzzle.close();
     showOnly('map');
