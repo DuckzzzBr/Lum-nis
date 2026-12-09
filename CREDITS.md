@@ -3,7 +3,7 @@
 > ⚠️ **Pendências antes de publicar** (decisões do autor, não resolvidas aqui)
 > 1. **Trilha sonora:** o jogo usa hoje uma **música provisória** gerada por código (`src/audio/music.ts`). A gravação "Eu Navegarei" usada no protótipo **não tem licença de distribuição**. Ela ficou fora do repositório e do build (pasta `local/`, ignorada pelo Git) e não deve ser publicada. Para lançar, é preciso uma trilha própria ou licenciada.
 > 2. ~~Logo em Trajan Pro 3~~ **resolvido:** a logo foi refeita com contornos da Cinzel Bold (OFL), gerados por `tools/logo.ts`. A Trajan não é mais usada.
-> 3. **Licença do projeto:** ainda não definida (não há arquivo `LICENSE`).
+> 3. ~~Licença do projeto~~ **resolvido:** código, fases e arte próprios sob a licença MIT (arquivo `LICENSE`). As fontes continuam sob a OFL.
 
 ## Fontes
 | Fonte | Autor | Licença | Uso |
