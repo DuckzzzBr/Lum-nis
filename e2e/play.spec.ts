@@ -1,0 +1,112 @@
+import { readFileSync } from 'node:fs';
+import { expect, test, type Page } from '@playwright/test';
+
+interface LevelFile {
+  id: string;
+  name: string;
+  grid: string[];
+  solution: [number, number, string][];
+}
+const dataDir = new URL('../src/data/', import.meta.url);
+const campaign = (JSON.parse(readFileSync(new URL('campaign.json', dataDir), 'utf8')) as { levels: string[] }).levels;
+const level = (i: number) =>
+  JSON.parse(readFileSync(new URL(`levels/${campaign[i]}.json`, dataDir), 'utf8')) as LevelFile;
+
+const pieceKey = (ch: string) => (ch === '/' || ch === 'x' ? 'm' : ch === 'q' || ch === 'z' ? 's' : ch);
+
+/** Play a level's known solution through the real UI (tray + board taps). */
+async function playSolution(page: Page, lv: LevelFile) {
+  const board = page.locator('#c');
+  const box = (await board.boundingBox())!;
+  const tap = (x: number, y: number) =>
+    board.click({ position: { x: ((x + 0.5) * box.width) / 10, y: ((y + 0.5) * box.height) / 7 } });
+  const grid = lv.grid.map((r) => r.split(''));
+  for (const [x, y, ch] of lv.solution) {
+    const cur = grid[y]![x]!;
+    if (cur === ch) continue;
+    if (cur === '.') {
+      const key = pieceKey(ch);
+      const sel = page.locator('.tool.sel');
+      const selected = (await sel.count()) ? await sel.getAttribute('data-k') : null;
+      if (selected !== key) await page.locator(`.tool[data-k="${key}"]`).click();
+      await tap(x, y);
+      if (ch === 'x' || ch === 'z') await tap(x, y);
+    } else await tap(x, y);
+    grid[y]![x] = ch;
+  }
+}
+
+test.beforeEach(async ({ page }) => {
+  await page.goto('/');
+  await page.evaluate(() => localStorage.clear());
+  await page.reload();
+});
+
+test('menu → map → level 1 → victory → back on the map with level 2 unlocked', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+
+  await expect(page.getByRole('img', { name: 'Lumínis' })).toBeVisible();
+  await page.getByRole('button', { name: 'Jogar' }).click();
+  await expect(page.locator('#map')).toBeVisible();
+  await expect(page.locator('#mapChip')).toHaveText('0 / 30');
+  await expect(page.locator('#mcName')).toHaveText(level(0).name);
+
+  await page.locator('#mcGo').click();
+  await expect(page.locator('#game')).toBeVisible();
+  await expect(page.locator('#lvlname')).toHaveText(level(0).name);
+
+  await playSolution(page, level(0));
+  await expect(page.locator('#msg')).toContainText('Fase completa');
+
+  await expect(page.locator('#map')).toBeVisible({ timeout: 5000 });
+  await expect(page.locator('#mapChip')).toHaveText('1 / 30');
+  const save = await page.evaluate(() => JSON.parse(localStorage.getItem('luminis-save') ?? '{}'));
+  expect(save.progress.unlocked).toBe(1);
+  expect(save.progress.done[0]).toBe(true);
+  expect(errors).toEqual([]);
+});
+
+test('every level is completed by its known solution in the real UI', async ({ page }) => {
+  test.slow();
+  await page.evaluate(() =>
+    localStorage.setItem('luminis-save', JSON.stringify({ version: 1, progress: { unlocked: 29, done: [], cur: 0 } })),
+  );
+  await page.reload();
+  await page.getByRole('button', { name: 'Jogar' }).click();
+  await page.locator('#mcGo').click();
+  for (let i = 0; i < campaign.length; i++) {
+    const lv = level(i);
+    await expect(page.locator('#lvlname')).toHaveText(lv.name);
+    await playSolution(page, lv);
+    await expect(page.locator('#msg'), lv.id).toContainText('completa');
+    if (i < campaign.length - 1) await page.locator('#next').click();
+  }
+});
+
+test('falls back to the 2D map when WebGL is unavailable', async ({ page }) => {
+  await page.addInitScript(() => {
+    const orig = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, type: string, ...rest: unknown[]) {
+      if (type === 'webgl' || type === 'experimental-webgl' || type === 'webgl2') return null;
+      return (orig as (...a: unknown[]) => unknown).call(this, type, ...rest);
+    } as typeof orig;
+  });
+  await page.reload();
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  await page.getByRole('button', { name: 'Jogar' }).click();
+  await expect(page.locator('#mcName')).toHaveText(level(0).name);
+  await page.locator('#mcGo').click();
+  await expect(page.locator('#game')).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test('settings persist across reloads', async ({ page }) => {
+  await page.getByRole('button', { name: 'Configurações' }).first().click();
+  await page.locator('label#row-cb').click();
+  await page.getByRole('button', { name: 'Fechar' }).click();
+  await page.reload();
+  const save = await page.evaluate(() => JSON.parse(localStorage.getItem('luminis-save') ?? '{}'));
+  expect(save.settings.cb).toBe(true);
+});

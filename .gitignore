@@ -3,6 +3,7 @@ dist/
 coverage/
 playwright-report/
 test-results/
+blob-report/
 # Local-only files. local/ holds the prototype music: a third-party recording,
 # NOT licensed for distribution. Never commit, never ship.
 local/

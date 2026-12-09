@@ -17,5 +17,5 @@
     "skipLibCheck": true,
     "allowJs": false
   },
-  "include": ["src", "tests", "tools/**/*.ts", "vite.config.ts"]
+  "include": ["src", "tests", "e2e", "tools/**/*.ts", "vite.config.ts", "playwright.config.ts"]
 }
