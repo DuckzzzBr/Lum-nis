@@ -1,5 +1,5 @@
 import {DX,DY,SOURCE_DIR as SRC,TARGET_MASK as TGM,FILTER_MASK as FM,evaluate} from '../core/index.ts';
-import levels from '../data/levels.json';
+import {levels} from '../data/index.ts';
 // Legacy prototype code, moved verbatim from Luminis.html. Being split into modules step by step.
 // @ts-nocheck
 const BGM_URL=import.meta.env.BASE_URL+'audio/bgm.mp3';

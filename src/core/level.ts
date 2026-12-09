@@ -14,6 +14,16 @@ export interface Level {
 /** One move of a known solution: put `ch` at (x, y). Covers placing and rotating. */
 export type SolutionStep = readonly [x: number, y: number, ch: string];
 
+/** A level as stored in src/data/levels/<id>.json (validated by src/data/schema.ts). */
+export interface LevelData extends Level {
+  id: string;
+  world?: string;
+  solution: readonly SolutionStep[];
+  hints?: readonly [string, string];
+  par?: number;
+  origin?: { tool: string; seed: number; spec: Record<string, unknown> };
+}
+
 export const toCells = (grid: readonly string[]): string[][] => grid.map((r) => r.split(''));
 
 export function applySolution(grid: readonly string[], steps: readonly SolutionStep[]): string[][] {

@@ -1,0 +1,21 @@
+{
+  "id": "cadeia-final",
+  "name": "Cadeia final",
+  "info": "Magenta abre a porta do verde; o verde aceso abre a porta da última fonte. Resolva na ordem.",
+  "grid": [
+    "..........",
+    "..x....m..",
+    "..........",
+    ">.P..D...g",
+    "..........",
+    "../.......",
+    "...w.E...<"
+  ],
+  "inv": {"m":2},
+  "doors": {"D":"m","E":"g"},
+  "solution": [
+    [2,1,"/"],
+    [2,4,"x"],
+    [7,4,"/"]
+  ]
+}

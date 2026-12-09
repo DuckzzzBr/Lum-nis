@@ -1,0 +1,21 @@
+{
+  "id": "magenta",
+  "name": "Magenta",
+  "info": "Vermelho + azul = magenta. O verde não pode chegar ao alvo: a parede cuida disso.",
+  "grid": [
+    "..........",
+    "..x.......",
+    "..........",
+    ">.P.#.m...",
+    "..........",
+    "../.......",
+    ".........."
+  ],
+  "inv": {"m":2},
+  "solution": [
+    [2,1,"/"],
+    [6,1,"x"],
+    [2,5,"x"],
+    [6,5,"/"]
+  ]
+}

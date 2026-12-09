@@ -1,0 +1,38 @@
+{
+  "id": "relojoeiro",
+  "name": "Relojoeiro",
+  "info": "Fase difícil: várias fontes, portas e cristais. Planeje a ordem.",
+  "grid": [
+    "gw./v.....",
+    "D.......m.",
+    ".....#.#..",
+    "/Px./...P<",
+    ".../kkk.z.",
+    "........Ew",
+    "...^k..#r."
+  ],
+  "inv": {"s":2,"m":3,"M":1,"Y":1},
+  "doors": {"D":"m","E":"m"},
+  "solution": [
+    [4,1,"q"],
+    [3,1,"z"],
+    [8,3,"P"],
+    [8,4,"z"],
+    [1,3,"P"],
+    [4,3,"x"],
+    [2,1,"/"],
+    [2,3,"/"],
+    [3,4,"x"],
+    [6,3,"M"],
+    [3,0,"x"],
+    [1,4,"/"],
+    [1,5,"x"],
+    [0,3,"x"],
+    [7,3,"Y"]
+  ],
+  "origin": {
+    "tool": "gen.js",
+    "seed": 1449142,
+    "spec": {"src":3,"walls":3,"doors":2,"fp":2,"pm":5,"ps":1,"im":3,"is":2,"fInv":["Y","M"],"crystals":4,"targets":5,"mix":1}
+  }
+}

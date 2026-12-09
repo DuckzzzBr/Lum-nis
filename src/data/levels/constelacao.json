@@ -1,0 +1,32 @@
+{
+  "id": "constelacao",
+  "name": "Constelação",
+  "info": "Fase difícil: várias fontes, portas e cristais. Planeje a ordem.",
+  "grid": [
+    "......v...",
+    "../.......",
+    "...w#./.Dw",
+    "...#../..b",
+    ">.zP...k.k",
+    "k../.....<",
+    "...#..w..."
+  ],
+  "inv": {"m":2,"M":1},
+  "doors": {"D":"b"},
+  "solution": [
+    [3,4,"P"],
+    [2,4,"q"],
+    [6,3,"/"],
+    [6,5,"/"],
+    [2,1,"/"],
+    [3,5,"x"],
+    [3,1,"x"],
+    [6,4,"M"],
+    [6,2,"x"]
+  ],
+  "origin": {
+    "tool": "gen.js",
+    "seed": 1250483,
+    "spec": {"src":3,"walls":3,"doors":1,"fp":1,"pm":4,"ps":1,"im":2,"fInv":["M"],"crystals":3,"targets":4,"mix":1}
+  }
+}

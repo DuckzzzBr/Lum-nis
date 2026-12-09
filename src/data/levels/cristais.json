@@ -1,0 +1,27 @@
+{
+  "id": "cristais",
+  "name": "Cristais",
+  "info": "Novo: Cristais escuros. Se a luz tocar um cristal, a fase falha. Mantenha os feixes longe deles.",
+  "grid": [
+    "...w......",
+    ".../.....#",
+    "..../x....",
+    "w....k....",
+    ".....k....",
+    "..........",
+    "#..#^....."
+  ],
+  "inv": {"s":1,"m":1},
+  "solution": [
+    [4,3,"z"],
+    [4,2,"/"],
+    [5,2,"/"],
+    [5,1,"x"],
+    [3,1,"x"]
+  ],
+  "origin": {
+    "tool": "gen.js",
+    "seed": 850005,
+    "spec": {"src":1,"walls":3,"pm":3,"im":1,"is":1,"crystals":2,"targets":2}
+  }
+}

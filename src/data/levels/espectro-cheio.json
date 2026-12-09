@@ -1,0 +1,32 @@
+{
+  "id": "espectro-cheio",
+  "name": "Espectro Cheio",
+  "info": "Fase difícil: várias fontes, portas e cristais. Planeje a ordem.",
+  "grid": [
+    "...x/k..v.",
+    "#......#Pr",
+    "..k.......",
+    "........./",
+    "......#..g",
+    "c...q....<",
+    "w...k...k."
+  ],
+  "inv": {"s":1,"M":1,"C":1,"m":2},
+  "solution": [
+    [8,1,"P"],
+    [4,5,"z"],
+    [8,3,"z"],
+    [4,0,"x"],
+    [8,4,"M"],
+    [4,3,"C"],
+    [9,3,"x"],
+    [3,5,"/"],
+    [3,6,"/"],
+    [3,0,"/"]
+  ],
+  "origin": {
+    "tool": "gen.js",
+    "seed": 1050001,
+    "spec": {"src":2,"walls":3,"fp":1,"pm":3,"ps":1,"im":2,"is":1,"fInv":["C","M"],"crystals":4,"targets":4,"mix":1}
+  }
+}

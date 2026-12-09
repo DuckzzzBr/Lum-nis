@@ -1,0 +1,36 @@
+{
+  "id": "labirinto-de-luz",
+  "name": "Labirinto de Luz",
+  "info": "Fase difícil: várias fontes, portas e cristais. Planeje a ordem.",
+  "grid": [
+    ".c...x/kv.",
+    ">..q.x....",
+    "cq......k.",
+    "..E#....k.",
+    "..c.....k.",
+    "..#.#.P.D/",
+    ".....r^..b"
+  ],
+  "inv": {"s":1,"m":3,"R":1,"C":1},
+  "doors": {"D":"r","E":"b"},
+  "solution": [
+    [3,1,"z"],
+    [6,2,"z"],
+    [1,2,"z"],
+    [6,5,"P"],
+    [5,1,"/"],
+    [6,0,"x"],
+    [8,1,"/"],
+    [5,2,"R"],
+    [5,0,"x"],
+    [3,2,"/"],
+    [1,1,"C"],
+    [9,5,"x"],
+    [2,0,"/"]
+  ],
+  "origin": {
+    "tool": "gen.js",
+    "seed": 1365191,
+    "spec": {"src":3,"walls":3,"doors":2,"fp":1,"pm":4,"ps":2,"im":3,"is":1,"fInv":["R","C"],"crystals":4,"targets":5,"mix":1}
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "id": "mistura",
+  "name": "Mistura",
+  "info": "Duas cores que chegam ao mesmo alvo se misturam: vermelho + verde = amarelo.",
+  "grid": [
+    "..........",
+    "..........",
+    "..........",
+    ">.P...y...",
+    "..........",
+    "..........",
+    ".........."
+  ],
+  "inv": {"m":3},
+  "solution": [
+    [2,2,"/"],
+    [6,2,"x"]
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "engrenagem-ii",
+  "name": "Engrenagem II",
+  "info": "Cada porta tem a cor do alvo que a abre. Amarelo (vermelho + verde) abre uma fonte; azul abre a outra.",
+  "grid": [
+    "..........",
+    "..x..y....",
+    "...ww.....",
+    ">.P..x....",
+    "..../..E.<",
+    "../..b....",
+    ".../..D..<"
+  ],
+  "doors": {"D":"y","E":"b"},
+  "solution": [
+    [2,1,"/"],
+    [5,3,"/"],
+    [4,4,"x"],
+    [2,5,"x"],
+    [3,6,"x"]
+  ]
+}

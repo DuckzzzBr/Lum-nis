@@ -1,0 +1,22 @@
+{
+  "id": "chave-de-cor",
+  "name": "Chave de cor",
+  "info": "O alvo ciano abre a porta da segunda fonte, que precisa de um filtro magenta. Um dos filtros é isca.",
+  "grid": [
+    "..........",
+    ">.../.....",
+    "..........",
+    "..../...c.",
+    "..........",
+    ">.....D.m.",
+    ".........."
+  ],
+  "inv": {"C":1,"M":1,"Y":1},
+  "doors": {"D":"c"},
+  "solution": [
+    [1,1,"C"],
+    [4,1,"x"],
+    [4,3,"x"],
+    [1,5,"M"]
+  ]
+}

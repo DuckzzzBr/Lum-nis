@@ -1,0 +1,20 @@
+{
+  "id": "filtros",
+  "name": "Filtros",
+  "info": "Um filtro só deixa passar as cores dele. O filtro C mantém verde e azul (ciano); o Y mantém vermelho e verde (amarelo).",
+  "grid": [
+    "..........",
+    ">.../.....",
+    "..........",
+    "..........",
+    "....c.....",
+    ">.......y.",
+    ".........."
+  ],
+  "inv": {"C":1,"Y":1},
+  "solution": [
+    [1,1,"C"],
+    [4,1,"x"],
+    [1,5,"Y"]
+  ]
+}

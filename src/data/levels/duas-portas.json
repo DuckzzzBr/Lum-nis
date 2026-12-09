@@ -1,0 +1,31 @@
+{
+  "id": "duas-portas",
+  "name": "Duas Portas",
+  "info": "Fase difícil: várias fontes, portas e cristais. Planeje a ordem.",
+  "grid": [
+    ".#..wv....",
+    ".r...x...k",
+    ".D........",
+    ">P....k.xg",
+    "..#E......",
+    "........xk",
+    "..#.g....."
+  ],
+  "inv": {"s":1,"m":3},
+  "doors": {"D":"w","E":"r"},
+  "solution": [
+    [3,3,"z"],
+    [1,3,"P"],
+    [3,5,"x"],
+    [4,3,"x"],
+    [5,1,"/"],
+    [8,5,"/"],
+    [8,3,"/"],
+    [4,1,"x"]
+  ],
+  "origin": {
+    "tool": "gen.js",
+    "seed": 1200117,
+    "spec": {"src":2,"walls":3,"doors":2,"fp":1,"pm":3,"im":3,"is":1,"crystals":3,"targets":4}
+  }
+}

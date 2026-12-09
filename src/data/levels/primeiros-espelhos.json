@@ -1,0 +1,19 @@
+{
+  "id": "primeiros-espelhos",
+  "name": "Primeiros espelhos",
+  "info": "Escolha Espelho no inventário e clique numa casa vazia para colocá-lo. Clique num espelho para girá-lo. Leve a luz ao alvo branco.",
+  "grid": [
+    "..........",
+    ".......w..",
+    "..........",
+    ">.....#...",
+    "..........",
+    "..........",
+    ".........."
+  ],
+  "inv": {"m":2},
+  "solution": [
+    [1,1,"/"],
+    [1,3,"/"]
+  ]
+}

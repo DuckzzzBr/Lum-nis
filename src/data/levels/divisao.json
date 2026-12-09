@@ -1,0 +1,20 @@
+{
+  "id": "divisao",
+  "name": "Divisão",
+  "info": "O prisma separa a luz: vermelho desvia para a esquerda, verde segue reto, azul desvia para a direita. Cada cor vai ao alvo da mesma cor.",
+  "grid": [
+    "......r...",
+    "..........",
+    "..........",
+    ">........g",
+    "..........",
+    "..........",
+    "......b..."
+  ],
+  "inv": {"P":1,"m":2},
+  "solution": [
+    [1,0,"/"],
+    [1,3,"P"],
+    [1,6,"x"]
+  ]
+}

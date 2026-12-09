@@ -1,0 +1,40 @@
+{
+  "id": "grande-mecanismo",
+  "name": "Grande Mecanismo",
+  "info": "Fase difícil: várias fontes, portas e cristais. Planeje a ordem.",
+  "grid": [
+    "kx......v.",
+    ">P...b#...",
+    "b.#.......",
+    "..b/./kk.k",
+    "/./Ez..Dz#",
+    ".w........",
+    "....b^b.Pk"
+  ],
+  "inv": {"s":2,"m":4,"M":1,"C":1},
+  "doors": {"D":"w","E":"w"},
+  "solution": [
+    [8,4,"q"],
+    [1,4,"q"],
+    [1,1,"P"],
+    [5,4,"z"],
+    [4,4,"q"],
+    [8,6,"P"],
+    [3,1,"/"],
+    [8,2,"M"],
+    [5,0,"/"],
+    [2,4,"x"],
+    [8,3,"C"],
+    [5,5,"x"],
+    [3,0,"/"],
+    [1,0,"/"],
+    [0,4,"x"],
+    [5,3,"x"],
+    [3,3,"x"]
+  ],
+  "origin": {
+    "tool": "gen.js",
+    "seed": 1469961,
+    "spec": {"src":3,"walls":3,"doors":2,"fp":2,"pm":5,"ps":2,"im":4,"is":2,"fInv":["C","M"],"crystals":5,"targets":6,"mix":1}
+  }
+}

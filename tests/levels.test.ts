@@ -1,38 +1,37 @@
-﻿import { createRequire } from 'node:module';
+import { readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
 import { describe, expect, it } from 'vitest';
-import {
-  applySolution,
-  evaluate,
-  inventoryKeyOf,
-  isRotatable,
-  toCells,
-  type Level,
-  type SolutionStep,
-} from '../src/core/index.ts';
-import levelsJson from '../src/data/levels.json';
-import solutionsJson from '../src/data/solutions.json';
+import { applySolution, evaluate, toCells } from '../src/core/index.ts';
+import { levels } from '../src/data/index.ts';
+import { levelSchema } from '../src/data/schema.ts';
+import { formatLevel, levelPath, listLevelIds, readCampaign } from '../tools/level-files.ts';
 
-const levels = levelsJson as unknown as Level[];
-const solutions = solutionsJson as unknown as Record<string, SolutionStep[]>;
 // The original generator, kept as an independent reference implementation.
 const gen = createRequire(import.meta.url)('../tools/gen.cjs') as {
   solve: (g: string[][], doors: Record<string, string>) => { win: boolean };
 };
 
-describe('level data', () => {
-  it('has 30 levels and a solution for each', () => {
+describe('campaign', () => {
+  it('has 30 levels', () => {
     expect(levels).toHaveLength(30);
-    for (let n = 1; n <= 30; n++) expect(solutions[n], `level ${n}`).toBeDefined();
+  });
+  it('lists every level file exactly once', () => {
+    const campaign = readCampaign();
+    expect(new Set(campaign).size).toBe(campaign.length);
+    expect([...campaign].sort()).toEqual(listLevelIds().sort());
   });
 });
 
-describe.each(levels.map((level, i) => ({ n: i + 1, level })))('level $n: $level.name', ({ n, level }) => {
+describe.each(levels.map((level, i) => ({ n: i + 1, level })))('level $n: $level.id', ({ level }) => {
   const doors = level.doors ?? {};
-  const steps = solutions[n]!;
 
-  it('is a 10x7 board', () => {
-    expect(level.grid).toHaveLength(7);
-    for (const row of level.grid) expect(row).toHaveLength(10);
+  it('matches the schema', () => {
+    const r = levelSchema.safeParse(level);
+    expect(r.success ? [] : r.error.issues.map((i) => `${i.path.join('.')}: ${i.message}`)).toEqual([]);
+  });
+
+  it('file name matches id and the file is canonically formatted', () => {
+    expect(readFileSync(levelPath(level.id), 'utf8')).toBe(formatLevel(level));
   });
 
   it('does not start solved', () => {
@@ -40,33 +39,35 @@ describe.each(levels.map((level, i) => ({ n: i + 1, level })))('level $n: $level
   });
 
   it('is completed by its known solution', () => {
-    const e = evaluate(applySolution(level.grid, steps), doors);
+    const e = evaluate(applySolution(level.grid, level.solution), doors);
     expect(e.won).toBe(true);
     expect(e.trace.truncated).toBe(false);
     expect(e.oscillating).toBe(false);
   });
 
-  it('solution only uses legal moves and the given inventory', () => {
-    const start = toCells(level.grid);
-    const left: Record<string, number> = { ...(level.inv ?? {}) };
-    for (const [x, y, ch] of steps) {
-      const before = start[y]![x]!;
-      // Generated solutions also list pre-placed pieces already in their final state.
-      if (before === ch) continue;
-      if (before === '.') {
-        const k = inventoryKeyOf(ch);
-        left[k] = (left[k] ?? 0) - 1;
-        expect(left[k], `inventory "${k}"`).toBeGreaterThanOrEqual(0);
-      } else {
-        // Only pre-placed mirrors/splitters may change, and only by rotating.
-        expect(isRotatable(before) && isRotatable(ch) && inventoryKeyOf(before) === inventoryKeyOf(ch)).toBe(true);
-      }
-    }
-  });
-
   it('agrees with the original generator engine (gen.cjs)', () => {
-    const solved = applySolution(level.grid, steps);
-    expect(gen.solve(solved, doors).win).toBe(true);
+    expect(gen.solve(applySolution(level.grid, level.solution), doors).win).toBe(true);
     expect(gen.solve(toCells(level.grid), doors).win).toBe(false);
+  });
+});
+
+describe('schema rejects broken levels', () => {
+  const base = levels[0]!;
+  const issues = (lv: unknown) => {
+    const r = levelSchema.safeParse(lv);
+    return r.success ? [] : r.error.issues.map((i) => i.message);
+  };
+  it('unknown board characters', () => {
+    expect(issues({ ...base, grid: base.grid.map((r, y) => (y === 0 ? '@' + r.slice(1) : r)) })).toContainEqual(
+      expect.stringContaining('unknown character'),
+    );
+  });
+  it('wrong board size', () => {
+    expect(issues({ ...base, grid: base.grid.slice(1) }).length).toBeGreaterThan(0);
+  });
+  it('doors without colour, and solutions beyond the inventory', () => {
+    const g = base.grid.map((r, y) => (y === 6 ? 'D' + r.slice(1) : r));
+    expect(issues({ ...base, grid: g })).toContainEqual(expect.stringContaining('has no colour'));
+    expect(issues({ ...base, inv: { m: 1 } })).toContainEqual(expect.stringContaining('more "m"'));
   });
 });

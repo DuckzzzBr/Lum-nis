@@ -1,0 +1,35 @@
+{
+  "id": "eclipse",
+  "name": "Eclipse",
+  "info": "Fase difícil: várias fontes, portas e cristais. Planeje a ordem.",
+  "grid": [
+    ".........g",
+    ".......D.b",
+    "...#/Pz..<",
+    "r/.k..E...",
+    ">P..x....g",
+    ".#.#......",
+    "kk..k/...r"
+  ],
+  "inv": {"m":3,"Y":1,"C":1},
+  "doors": {"D":"r","E":"r"},
+  "solution": [
+    [5,2,"P"],
+    [6,2,"q"],
+    [1,4,"P"],
+    [5,6,"x"],
+    [4,4,"/"],
+    [6,4,"x"],
+    [7,4,"Y"],
+    [5,1,"/"],
+    [4,0,"/"],
+    [4,2,"x"],
+    [1,3,"x"],
+    [8,4,"C"]
+  ],
+  "origin": {
+    "tool": "gen.js",
+    "seed": 1328689,
+    "spec": {"src":2,"walls":3,"doors":2,"fp":2,"pm":4,"ps":1,"im":3,"fInv":["C","Y"],"crystals":4,"targets":5,"mix":1}
+  }
+}
