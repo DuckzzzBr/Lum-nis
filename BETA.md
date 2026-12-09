@@ -18,7 +18,7 @@ Situação em 09/12/2026. ✅ = pronto e testado; 🟡 = funciona, mas há melho
 | CI (lint, formatação, tipos, testes, build, orçamento, E2E) e deploy no GitHub Pages | ✅ | Workflows prontos em `.github/workflows/`; rodam assim que houver repositório |
 
 ## Bloqueia o beta (👤 decisões suas)
-1. 🔴👤 **Licença da fonte da logo (Trajan Pro 3).** A logo usa os contornos dessa fonte da Adobe. Você precisa confirmar se a licença pela qual a fonte foi obtida permite logotipo em produto. Se não, eu redesenho a logo com Cinzel (licença livre, OFL). Isso muda o visual da logo, então a escolha é sua.
+1. ✅ **Logo:** refeita com contornos da Cinzel Bold (OFL), gerados por `tools/logo.ts`. A Trajan Pro 3 saiu do projeto.
 2. 🔴👤 **Licença do projeto.** Ainda não há `LICENSE`. As opções comuns são: fechada ("todos os direitos reservados"), código aberto (MIT ou GPL) ou código aberto com arte e fases reservadas.
 3. 🔴👤 **Onde publicar.** O caminho preparado é o GitHub Pages (gratuito, com deploy automático): você cria o repositório e me passa o endereço, eu faço o push, e o jogo sai em `https://<usuário>.github.io/<repo>/`. Também dá para usar itch.io ou um domínio próprio.
 
