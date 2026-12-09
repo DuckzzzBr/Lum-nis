@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { applySolution, evaluate } from '../src/core/index.ts';
 import { generate, makeLevel, type GenSpec } from '../src/core/generator.ts';
@@ -6,20 +7,31 @@ import { levels } from '../src/data/index.ts';
 import { levelSchema } from '../src/data/schema.ts';
 import { toLevelData } from '../src/core/generator.ts';
 
-describe('generator', () => {
-  const generated = levels.filter((l) => l.origin?.tool === 'gen.js');
+interface OriginalLevel {
+  grid: string[];
+  inv: Record<string, number>;
+  doors: Record<string, string>;
+  sol: [number, number, string][];
+  spec: GenSpec;
+  seed: number;
+}
+// The prototype generator's own output (gen.cjs), kept as the parity reference.
+const original = Object.entries(
+  JSON.parse(readFileSync(new URL('../tools/levels_11_30.json', import.meta.url), 'utf8')) as Record<
+    string,
+    OriginalLevel
+  >,
+);
 
-  it.each(generated.map((l) => [l.id, l] as const))(
-    'reproduces %s from its seed (gen.cjs parity)',
-    (_id, level) => {
-      const L = makeLevel(level.origin!.spec as unknown as GenSpec, level.origin!.seed, { maxBeams: 150 });
-      expect(L).not.toBeNull();
-      expect(L!.grid).toEqual(level.grid);
-      expect(L!.inv).toEqual(level.inv ?? {});
-      expect(L!.doors).toEqual(level.doors ?? {});
-      expect(L!.solution).toEqual(level.solution);
-    },
-  );
+describe('generator', () => {
+  it.each(original)('reproduces prototype level %s from its seed (gen.cjs parity)', (_key, level) => {
+    const L = makeLevel(level.spec, level.seed, { maxBeams: 150 });
+    expect(L).not.toBeNull();
+    expect(L!.grid).toEqual(level.grid);
+    expect(L!.inv).toEqual(level.inv);
+    expect(L!.doors).toEqual(level.doors);
+    expect(L!.solution).toEqual(level.sol);
+  });
 
   it('produces valid, solvable, non-trivial levels with the game budget', () => {
     const spec: GenSpec = { src: 2, walls: 3, pm: 2, im: 2, is: 1, crystals: 2, targets: 3, mix: 1 };
@@ -40,10 +52,10 @@ describe('generator', () => {
 });
 
 describe('solver', () => {
-  // Levels 26-30 (8+ pieces, many rotatable parts) exceed any exhaustive budget; their stored
-  // solutions are verified in levels.test.ts instead.
-  it('solves campaign levels 1-25 on its own, including 6 (the plain DFS could not)', () => {
-    for (const lv of levels.slice(0, 25)) {
+  // The observatory levels (7+ pieces, many rotatable parts) exceed any exhaustive budget; their
+  // stored solutions are verified in levels.test.ts instead.
+  it('solves every level of the first three worlds on its own', () => {
+    for (const lv of levels.filter((l) => l.world !== 'observatorio')) {
       const r = solveLevel(lv, { maxNodes: 60_000 });
       expect(r.solutions.length, lv.id).toBeGreaterThan(0);
       expect(evaluate(applySolution(lv.grid, r.solutions[0]!), lv.doors).won).toBe(true);

@@ -12,10 +12,8 @@
  * --random N also report how many of N random boards win (lower = less guessable)
  */
 import { existsSync, readFileSync } from 'node:fs';
-import { evaluate } from '../src/core/evaluate.ts';
-import { generate, mulberry32, toLevelData, type GenSpec } from '../src/core/generator.ts';
-import { EMPTY, isRotatable, rotated, placedCharOf } from '../src/core/constants.ts';
-import type { LevelData } from '../src/core/level.ts';
+import { generate, toLevelData, type GenSpec } from '../src/core/generator.ts';
+import { guessability } from '../src/core/metrics.ts';
 import { solveLevel } from '../src/core/solver.ts';
 import { levelSchema } from '../src/data/schema.ts';
 import { formatLevel, writeLevel } from './level-files.ts';
@@ -36,28 +34,6 @@ const spec = JSON.parse(existsSync(specArg) ? readFileSync(specArg, 'utf8') : sp
 let seed = Number(arg('--seed') ?? 1);
 const count = Number(arg('--count') ?? 1);
 const randomTrials = Number(arg('--random') ?? 2000);
-
-/** Share of random boards (random rotations + random placements) that win. */
-export function guessability(level: LevelData, trials: number, seed = 7): number {
-  const R = mulberry32(seed);
-  const base = level.grid.map((r) => r.split(''));
-  const empty: [number, number][] = [];
-  base.forEach((row, y) => row.forEach((ch, x) => ch === EMPTY && empty.push([x, y])));
-  const items = Object.entries(level.inv ?? {}).flatMap(([k, n]) => Array<string>(n).fill(k));
-  let wins = 0;
-  for (let t = 0; t < trials; t++) {
-    const g = base.map((r) => r.slice());
-    g.forEach((row, y) => row.forEach((ch, x) => isRotatable(ch) && R() < 0.5 && (g[y]![x] = rotated(ch))));
-    const free = empty.slice();
-    for (const k of items) {
-      const [x, y] = free.splice(Math.floor(R() * free.length), 1)[0]!;
-      const ch = placedCharOf(k);
-      g[y]![x] = R() < 0.5 ? rotated(ch) : ch;
-    }
-    if (evaluate(g, level.doors ?? {}).won) wins++;
-  }
-  return wins / trials;
-}
 
 for (let i = 0; i < count; i++) {
   const g = generate(spec, seed);
