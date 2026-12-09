@@ -8,6 +8,7 @@ import {
   type KeyValueStore,
   type SaveData,
 } from '../storage/save.ts';
+import { t } from '../i18n/index.ts';
 import { byId } from './dom.ts';
 
 interface Deps {
@@ -38,17 +39,24 @@ export function initProgressPanel({ store, save, levelCount, reload = () => loca
     try {
       const imported = importSave(await f.text(), levelCount);
       const done = imported.progress.done.filter(Boolean).length;
-      if (!confirm(`Substituir o progresso atual por este (${done} de ${levelCount} fases concluídas)?`))
-        return;
+      if (!confirm(t('save.confirmImport', { done, total: levelCount }))) return;
       writeSave(store, imported);
       reload();
     } catch (e) {
-      alert(e instanceof ImportError ? e.message : 'Não foi possível ler este arquivo.');
+      alert(
+        t(
+          e instanceof ImportError
+            ? e.reason === 'notSave'
+              ? 'save.notSave'
+              : 'save.newer'
+            : 'save.unreadable',
+        ),
+      );
     }
   });
 
   byId('s-wipe').addEventListener('click', () => {
-    if (!confirm('Apagar todo o progresso e as configurações? Isso não pode ser desfeito.')) return;
+    if (!confirm(t('save.confirmWipe'))) return;
     clearSave(store);
     reload();
   });

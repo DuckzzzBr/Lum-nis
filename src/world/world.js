@@ -6,7 +6,7 @@
  */
 export function createWorld(deps){
  // Names kept from the prototype so the body below is unchanged.
- const levels=deps.levels,Prog=deps.progress,saveP=deps.saveProgress,Sfx=deps.sfx,ST=deps.settings,enterLevel=deps.onEnter,settingsOpen=deps.settingsOpen;
+ const levels=deps.levels,Prog=deps.progress,saveP=deps.saveProgress,Sfx=deps.sfx,ST=deps.settings,enterLevel=deps.onEnter,settingsOpen=deps.settingsOpen,t=deps.t,levelName=deps.levelName;
  const cv=document.getElementById('world'),ui=document.getElementById('worldUI'),u=ui.getContext('2d');
  let gl=null;try{gl=cv.getContext('webgl',{antialias:(window.devicePixelRatio||1)<2,alpha:false,powerPreference:'high-performance'})||cv.getContext('experimental-webgl')}catch(e){}
  let W=300,H=300,dpr=1,vis=false,raf=0,last=0,tm=0,bt=0,ready=false,qs=1,avg=16,slow=0,fast=0,cpuMs=0;
@@ -365,11 +365,11 @@ void main(){vec3 d=normalize(uFw+uRt*vQ.x*uTan.x+uUp*vQ.y*uTan.y);gl_FragColor=v
   const i=curNode();
   if(!vis||nw.moving||i<0){card.hidden=true;return}
   card.hidden=false;
-  document.getElementById('mcNum').textContent='Fase '+(i+1)+' de '+levels.length+(Prog.done[i]?' · Concluída':'');
-  document.getElementById('mcName').textContent=levels[i].name;
+  document.getElementById('mcNum').textContent=t('map.levelOf',{n:i+1,total:levels.length})+(Prog.done[i]?t('map.completed'):'');
+  document.getElementById('mcName').textContent=levelName(i);
  }
  function chip(){document.getElementById('mapChip').textContent=Prog.done.filter(Boolean).length+' / '+levels.length}
- function walkTo(i){if(i<0||i>=nodes.length)return;if(i>Prog.unlocked){say('Fase bloqueada. Conclua a anterior.');Sfx.remove();return}nw.tgt=i;nw.ts=nodes[i].s;updateCard()}
+ function walkTo(i){if(i<0||i>=nodes.length)return;if(i>Prog.unlocked){say(t('map.locked'));Sfx.remove();return}nw.tgt=i;nw.ts=nodes[i].s;updateCard()}
  function enter(i){Prog.cur=i;saveP();Sfx.place();enterLevel(i)}
  function tap(i){if(i>Prog.unlocked){walkTo(i);return}if(curNode()===i&&!nw.moving)enter(i);else walkTo(i)}
  function update(dt){

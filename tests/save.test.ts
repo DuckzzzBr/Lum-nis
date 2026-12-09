@@ -119,7 +119,7 @@ describe('save', () => {
     expect(importSave(text, 30)).toEqual(save);
     expect(() => importSave('{"version":1}', 30)).toThrow(ImportError);
     expect(() => importSave('nope', 30)).toThrow(ImportError);
-    expect(() => importSave(JSON.stringify({ app: 'luminis', version: 99 }), 30)).toThrow(/mais nova/);
+    expect(() => importSave(JSON.stringify({ app: 'luminis', version: 99 }), 30)).toThrow(/newer/);
   });
 
   it('clears every save key', () => {

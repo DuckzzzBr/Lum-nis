@@ -25,7 +25,9 @@ export function initSettingsPanel({ settings, save, music, sfx }: Deps) {
   const modal = byId('settings');
   const input = (k: string) => byId<HTMLInputElement>(`s-${k}`);
 
+  const lang = byId<HTMLSelectElement>('s-lang');
   const sync = () => {
+    lang.value = settings.lang;
     for (const k of TOGGLES) input(k).checked = settings[k];
     for (const k of RANGES) input(k).value = String(settings[k]);
   };
@@ -49,6 +51,12 @@ export function initSettingsPanel({ settings, save, music, sfx }: Deps) {
       changed();
     });
   input('sfxVol').addEventListener('change', () => sfx.place());
+  // Changing language reloads the page so every screen (including the map) is rebuilt in it.
+  lang.addEventListener('change', () => {
+    settings.lang = lang.value as Settings['lang'];
+    save();
+    location.reload();
+  });
   if (typeof navigator.vibrate !== 'function') byId('row-vib').hidden = true;
 
   const open = () => {
@@ -69,7 +77,13 @@ export function initSettingsPanel({ settings, save, music, sfx }: Deps) {
     if (e.key === 'Escape' && !modal.hidden) close();
   });
   byId('s-reset').addEventListener('click', () => {
+    const before = settings.lang;
     Object.assign(settings, DEFAULT_SETTINGS);
+    if (settings.lang !== before) {
+      save();
+      location.reload();
+      return;
+    }
     changed();
     sync();
     toggleMusic();

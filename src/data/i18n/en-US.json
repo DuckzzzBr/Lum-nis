@@ -1,0 +1,113 @@
+{
+  "primeiros-espelhos": {
+    "name": "First Mirrors",
+    "info": "Pick Mirror from the inventory and tap an empty cell to place it. Tap a mirror to turn it. Bring the light to the white target."
+  },
+  "divisao": {
+    "name": "Division",
+    "info": "The prism splits light: red bends left, green goes straight, blue bends right. Each colour goes to the target of the same colour."
+  },
+  "mistura": {
+    "name": "Mixing",
+    "info": "Two colours reaching the same target mix: red + green = yellow."
+  },
+  "filtros": {
+    "name": "Filters",
+    "info": "A filter only lets its own colours through. Filter C keeps green and blue (cyan); filter Y keeps red and green (yellow)."
+  },
+  "magenta": {
+    "name": "Magenta",
+    "info": "Red + blue = magenta. Green must not reach the target: the wall takes care of that."
+  },
+  "duas-fontes": {
+    "name": "Two Sources",
+    "info": "Each source needs to pass through a filter of a different colour. Both colours mix at the target."
+  },
+  "engrenagem-ii": {
+    "name": "Gearwork II",
+    "info": "Each door has the colour of the target that opens it. Yellow (red + green) opens one source; blue opens the other."
+  },
+  "reuniao": {
+    "name": "Reunion",
+    "info": "Red, green and blue together make white. The wall blocks the green: steer it around. You have mirrors to spare."
+  },
+  "chave-de-cor": {
+    "name": "Colour Key",
+    "info": "The cyan target opens the door of the second source, which needs a magenta filter. One of the filters is a decoy."
+  },
+  "cadeia-final": {
+    "name": "Final Chain",
+    "info": "Magenta opens the green's door; the lit green opens the door of the last source. Solve them in order."
+  },
+  "cruzamento": {
+    "name": "Crossing",
+    "info": "New: the Splitter (a half-silvered mirror) lets light through and also reflects it. Tap it to turn it."
+  },
+  "dois-caminhos": {
+    "name": "Two Paths",
+    "info": "Combine everything you have learned. There is a single solution."
+  },
+  "trio": { "name": "Trio", "info": "Combine everything you have learned. There is a single solution." },
+  "luz-dividida": {
+    "name": "Divided Light",
+    "info": "Combine everything you have learned. There is a single solution."
+  },
+  "tecelagem": {
+    "name": "Weaving",
+    "info": "Combine everything you have learned. There is a single solution."
+  },
+  "cristais": {
+    "name": "Crystals",
+    "info": "New: dark Crystals. If light touches a crystal, the level fails. Keep the beams away from them."
+  },
+  "campo-minado": {
+    "name": "Minefield",
+    "info": "Combine everything you have learned. There is a single solution."
+  },
+  "filtro-fino": {
+    "name": "Fine Filter",
+    "info": "Combine everything you have learned. There is a single solution."
+  },
+  "aurora": { "name": "Aurora", "info": "Combine everything you have learned. There is a single solution." },
+  "espectro-cheio": {
+    "name": "Full Spectrum",
+    "info": "Hard level: several sources, doors and crystals. Plan the order."
+  },
+  "primeira-chave": {
+    "name": "First Key",
+    "info": "Hard level: several sources, doors and crystals. Plan the order."
+  },
+  "fechadura": { "name": "Lock", "info": "Hard level: several sources, doors and crystals. Plan the order." },
+  "duas-portas": {
+    "name": "Two Doors",
+    "info": "Hard level: several sources, doors and crystals. Plan the order."
+  },
+  "constelacao": {
+    "name": "Constellation",
+    "info": "Hard level: several sources, doors and crystals. Plan the order."
+  },
+  "eclipse": {
+    "name": "Eclipse",
+    "info": "Hard level: several sources, doors and crystals. Plan the order."
+  },
+  "labirinto-de-luz": {
+    "name": "Maze of Light",
+    "info": "Hard level: several sources, doors and crystals. Plan the order."
+  },
+  "relojoeiro": {
+    "name": "Clockmaker",
+    "info": "Hard level: several sources, doors and crystals. Plan the order."
+  },
+  "grande-mecanismo": {
+    "name": "Grand Mechanism",
+    "info": "Hard level: several sources, doors and crystals. Plan the order."
+  },
+  "orbita-final": {
+    "name": "Final Orbit",
+    "info": "Hard level: several sources, doors and crystals. Plan the order."
+  },
+  "o-principia": {
+    "name": "The Principia",
+    "info": "Hard level: several sources, doors and crystals. Plan the order."
+  }
+}

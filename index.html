@@ -13,55 +13,66 @@
 </head>
 <body>
 <main>
-<button id="gear" class="snd" hidden aria-label="Configurações" title="Configurações"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v2.6M12 18.6v2.6M2.8 12h2.6M18.6 12h2.6M5.5 5.5l1.9 1.9M16.6 16.6l1.9 1.9M5.5 18.5l1.9-1.9M16.6 7.4l1.9-1.9"/></svg></button>
+<button id="gear" class="snd" hidden aria-label="Configurações" title="Configurações" data-i18n-attr="aria-label:menu.settings,title:menu.settings"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v2.6M12 18.6v2.6M2.8 12h2.6M18.6 12h2.6M5.5 5.5l1.9 1.9M16.6 16.6l1.9 1.9M5.5 18.5l1.9-1.9M16.6 7.4l1.9-1.9"/></svg></button>
 <section id="menu">
 <h1 class="logo"><img src="./src/assets/logo.svg" alt="Lumínis" width="1200" height="320"></h1>
 <div class="rule"></div>
-<p class="tag">Um puzzle de luz, prismas e cores</p>
-<button id="play" class="btn primary big">Jogar</button>
-<div><button id="menuSettings" class="btn" style="margin-top:16px;padding:13px 40px">Configurações</button></div>
-<div class="foot">30 fases · Óptica · Newton</div>
+<p class="tag" data-i18n="app.tagline">Um puzzle de luz, prismas e cores</p>
+<button id="play" class="btn primary big" data-i18n="menu.play">Jogar</button>
+<div><button id="menuSettings" class="btn" style="margin-top:16px;padding:13px 40px" data-i18n="menu.settings">Configurações</button></div>
+<div class="foot" data-i18n="app.footer">30 fases · Óptica · Newton</div>
 </section>
 <div id="map" hidden>
-<header class="top"><button id="mapHome" class="btn small">‹ Menu</button><div class="ttl"><span>Woolsthorpe</span><h2>Mapa</h2></div><span id="mapChip" class="chip"></span></header>
-<div class="board world"><canvas id="world"></canvas><canvas id="worldUI"></canvas><div id="mapcard" class="mapcard" hidden><div><span id="mcNum"></span><b id="mcName"></b></div><button id="mcGo" class="btn primary small">Entrar</button></div><div id="mapToast" class="toast" role="status" aria-live="polite"></div></div>
-<p class="hintline">Toque numa fase para caminhar até ela. Arraste para girar a câmera.</p>
+<header class="top"><button id="mapHome" class="btn small" data-i18n="map.back">‹ Menu</button><div class="ttl"><span data-i18n="map.place">Woolsthorpe</span><h2 data-i18n="map.title">Mapa</h2></div><span id="mapChip" class="chip"></span></header>
+<div class="board world"><canvas id="world"></canvas><canvas id="worldUI"></canvas><div id="mapcard" class="mapcard" hidden><div><span id="mcNum"></span><b id="mcName"></b></div><button id="mcGo" class="btn primary small" data-i18n="map.enter">Entrar</button></div><div id="mapToast" class="toast" role="status" aria-live="polite"></div></div>
+<p class="hintline" data-i18n="map.help">Toque numa fase para caminhar até ela. Arraste para girar a câmera.</p>
 </div>
 <div id="game" hidden>
-<header class="top"><button id="home" class="btn small">‹ Mapa</button><div class="ttl"><span id="lvlnum"></span><h2 id="lvlname"></h2></div><span id="mv" class="chip"></span></header>
+<header class="top"><button id="home" class="btn small" data-i18n="game.back">‹ Mapa</button><div class="ttl"><span id="lvlnum"></span><h2 id="lvlname"></h2></div><span id="mv" class="chip"></span></header>
 <div class="dots" id="dots"></div>
 <p class="sub" id="info"></p>
 <p class="sub hint" id="hintText" hidden aria-live="polite"></p>
-<div class="board"><canvas id="c" width="1200" height="840" tabindex="0" role="application" aria-roledescription="tabuleiro" aria-label="Tabuleiro da fase. Use as setas para mover o cursor e Enter para agir."></canvas><div id="msg" class="toast" role="status" aria-live="polite"></div></div>
+<div class="board"><canvas id="c" width="1200" height="840" tabindex="0" role="application" aria-roledescription="tabuleiro" aria-label="Tabuleiro da fase. Use as setas para mover o cursor e Enter para agir." data-i18n-attr="aria-label:game.board"></canvas><div id="msg" class="toast" role="status" aria-live="polite"></div></div>
 <div class="tray" id="tools"></div>
-<div class="row"><button id="undo" class="btn small" title="Desfazer (Ctrl+Z)">↶ Desfazer</button><button id="hint" class="btn small" title="Dica (H)">Dica</button><button id="redo" class="btn small" title="Refazer (Ctrl+Y)">Refazer ↷</button></div>
-<div class="row"><button id="prev" class="btn small">‹ Fase</button><button id="reset" class="btn">Reiniciar</button><button id="next" class="btn small">Fase ›</button></div>
+<div class="row"><button id="undo" class="btn small" title="Desfazer (Ctrl+Z)" data-i18n="game.undo" data-i18n-attr="title:game.undoTitle">↶ Desfazer</button><button id="hint" class="btn small" title="Dica (H)" data-i18n="game.hint" data-i18n-attr="title:game.hintTitle">Dica</button><button id="redo" class="btn small" title="Refazer (Ctrl+Y)" data-i18n="game.redo" data-i18n-attr="title:game.redoTitle">Refazer ↷</button></div>
+<div class="row"><button id="prev" class="btn small" data-i18n="game.prev">‹ Fase</button><button id="reset" class="btn" data-i18n="game.reset">Reiniciar</button><button id="next" class="btn small" data-i18n="game.next">Fase ›</button></div>
 </div>
+<section id="ending" hidden>
+<h2 class="end-title" data-i18n="end.title">Principia</h2>
+<div class="rule"></div>
+<p class="end-text" data-i18n="end.text"></p>
+<p class="end-stars" id="endStars"></p>
+<p class="end-note" id="endHint" data-i18n="end.starsHint"></p>
+<h3 class="end-sub" data-i18n="end.credits">Créditos</h3>
+<p class="end-credits" data-i18n="end.creditsText"></p>
+<button id="endBack" class="btn primary" data-i18n="end.back">Voltar ao mapa</button>
+</section>
 </main>
 <div id="settings" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="st-title">
 <div class="sheet">
-<h3 id="st-title">Configurações</h3>
-<div class="grp"><h4>Som</h4>
-<label class="set" id="row-music"><span>Música</span><input type="checkbox" id="s-music"><i class="sw"></i></label>
-<label class="set vol"><span>Volume da música</span><input type="range" id="s-musicVol" min="0" max="100"></label>
-<label class="set" id="row-sfx"><span>Efeitos sonoros</span><input type="checkbox" id="s-sfx"><i class="sw"></i></label>
-<label class="set vol"><span>Volume dos efeitos</span><input type="range" id="s-sfxVol" min="0" max="100"></label>
+<h3 id="st-title" data-i18n="settings.title">Configurações</h3>
+<div class="grp"><h4 data-i18n="settings.sound">Som</h4>
+<label class="set" id="row-music"><span data-i18n="settings.music">Música</span><input type="checkbox" id="s-music"><i class="sw"></i></label>
+<label class="set vol"><span data-i18n="settings.musicVol">Volume da música</span><input type="range" id="s-musicVol" min="0" max="100"></label>
+<label class="set" id="row-sfx"><span data-i18n="settings.sfx">Efeitos sonoros</span><input type="checkbox" id="s-sfx"><i class="sw"></i></label>
+<label class="set vol"><span data-i18n="settings.sfxVol">Volume dos efeitos</span><input type="range" id="s-sfxVol" min="0" max="100"></label>
 </div>
-<div class="grp"><h4>Imagem</h4>
-<label class="set vol"><span>Brilho da tela</span><input type="range" id="s-bright" min="60" max="130"></label>
-<label class="set vol"><span>Intensidade da luz</span><input type="range" id="s-glow" min="20" max="150"></label>
-<label class="set" id="row-calm"><span>Reduzir animações<small>Para o pulsar dos alvos e o brilho das estrelas</small></span><input type="checkbox" id="s-calm"><i class="sw"></i></label>
+<div class="grp"><h4 data-i18n="settings.image">Imagem</h4>
+<label class="set vol"><span data-i18n="settings.bright">Brilho da tela</span><input type="range" id="s-bright" min="60" max="130"></label>
+<label class="set vol"><span data-i18n="settings.glow">Intensidade da luz</span><input type="range" id="s-glow" min="20" max="150"></label>
+<label class="set" id="row-calm"><span data-i18n="settings.calm">Reduzir animações<small data-i18n="settings.calmHelp">Para o pulsar dos alvos e o brilho das estrelas</small></span><input type="checkbox" id="s-calm"><i class="sw"></i></label>
 </div>
-<div class="grp"><h4>Acessibilidade</h4>
-<label class="set" id="row-cb"><span>Modo daltônico<small>Mostra a letra da cor em alvos e portas</small></span><input type="checkbox" id="s-cb"><i class="sw"></i></label>
-<label class="set" id="row-vib"><span>Vibração<small>Ao girar peças e completar fases</small></span><input type="checkbox" id="s-vib"><i class="sw"></i></label>
+<div class="grp"><h4 data-i18n="settings.a11y">Acessibilidade</h4>
+<label class="set" id="row-cb"><span data-i18n="settings.cb">Modo daltônico<small data-i18n="settings.cbHelp">Mostra a letra da cor em alvos e portas</small></span><input type="checkbox" id="s-cb"><i class="sw"></i></label>
+<label class="set" id="row-vib"><span data-i18n="settings.vib">Vibração<small data-i18n="settings.vibHelp">Ao girar peças e completar fases</small></span><input type="checkbox" id="s-vib"><i class="sw"></i></label>
+<label class="set lang"><span data-i18n="settings.language">Idioma</span><select id="s-lang"><option value="auto" data-i18n="settings.langAuto">Automático</option><option value="pt-BR">Português</option><option value="en-US">English</option></select></label>
 </div>
-<div class="grp"><h4>Progresso</h4>
-<div class="row"><button id="s-export" class="btn small">Exportar</button><button id="s-import" class="btn small">Importar</button><button id="s-wipe" class="btn small danger">Apagar progresso</button></div>
+<div class="grp"><h4 data-i18n="settings.progress">Progresso</h4>
+<div class="row"><button id="s-export" class="btn small" data-i18n="settings.export">Exportar</button><button id="s-import" class="btn small" data-i18n="settings.import">Importar</button><button id="s-wipe" class="btn small danger" data-i18n="settings.wipe">Apagar progresso</button></div>
 <input type="file" id="s-importFile" accept="application/json,.json" hidden>
 </div>
-<details class="how"><summary>Como jogar</summary><p>Escolha uma peça no inventário e toque numa casa vazia. Toque num espelho para girá-lo. Leve cada cor ao alvo da mesma cor: cores que chegam juntas se misturam (vermelho + verde = amarelo). Filtros só deixam passar as cores da letra deles. Portas abrem quando o alvo da cor delas acende.</p><p>Atalhos: setas e Enter no tabuleiro, 1–9 para escolher peças, Ctrl+Z desfazer, Ctrl+Y refazer, H dica, R reiniciar.</p></details>
-<div class="row"><button id="s-reset" class="btn small">Restaurar padrões</button><button id="s-close" class="btn primary">Fechar</button></div>
+<details class="how"><summary data-i18n="settings.how">Como jogar</summary><p data-i18n="settings.howText"></p><p data-i18n="settings.keys"></p></details>
+<div class="row"><button id="s-reset" class="btn small" data-i18n="settings.reset">Restaurar padrões</button><button id="s-close" class="btn primary" data-i18n="settings.close">Fechar</button></div>
 </div></div>
 <script type="module" src="/src/main.ts"></script>
 </body>

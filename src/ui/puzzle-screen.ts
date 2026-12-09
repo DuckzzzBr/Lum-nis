@@ -16,29 +16,14 @@ import {
 import { vibrate, type Sfx } from '../audio/sfx.ts';
 import { BEAM_COLORS, cellFromPoint, drawBoard } from '../render/puzzle-canvas.ts';
 import type { Progress, Settings } from '../storage/save.ts';
+import { levelText, t, type MessageKey } from '../i18n/index.ts';
 import { byId } from './dom.ts';
 
-const PIECE_NAME: Readonly<Record<string, string>> = {
-  s: 'Divisor',
-  m: 'Espelho',
-  P: 'Prisma',
-  R: 'Filtro R',
-  G: 'Filtro G',
-  B: 'Filtro B',
-  Y: 'Filtro Y',
-  C: 'Filtro C',
-  M: 'Filtro M',
-};
+const pieceName = (k: string): string =>
+  k === 'm' || k === 's' || k === 'P' ? t(`piece.${k}`) : FILTER_MASK[k] ? t('piece.filter', { c: k }) : k;
 
-const COLOR_NAME: Readonly<Record<number, string>> = {
-  1: 'vermelho',
-  2: 'verde',
-  4: 'azul',
-  3: 'amarelo',
-  6: 'ciano',
-  5: 'magenta',
-  7: 'branco',
-};
+const colorName = (mask: number): string =>
+  [1, 2, 3, 4, 5, 6, 7].includes(mask) ? t(`color.${mask}` as MessageKey) : t('hint.otherColor');
 
 const ICON: Readonly<Record<string, string>> = {
   m: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" opacity=".45"/><path d="M6.5 17.5L17.5 6.5" stroke="#dfe8ff" stroke-width="3" stroke-linecap="round"/></svg>',
@@ -99,11 +84,11 @@ export function createPuzzleScreen({ levels, settings, progress, sfx, onComplete
     const keys = Object.keys(session.inv);
     const button = (k: string, label: string, count?: number) =>
       `<button class="tool${session.tool === k ? ' sel' : ''}" data-k="${k}" aria-pressed="${session.tool === k}"` +
-      ` aria-label="${label}${count !== undefined ? `, ${count} restante${count === 1 ? '' : 's'}` : ''}"` +
+      ` aria-label="${label}${count !== undefined ? `, ${t('game.remaining', { n: count })}` : ''}"` +
       `${count !== undefined && count < 1 ? ' disabled' : ''}>` +
       `${icon(k)}<span class="tn">${label}</span>${count !== undefined ? `<b>${count}</b>` : ''}</button>`;
-    let html = keys.map((k) => button(k, PIECE_NAME[k] ?? k, session.inv[k])).join('');
-    if (keys.length) html += button('del', 'Remover');
+    let html = keys.map((k) => button(k, pieceName(k), session.inv[k])).join('');
+    if (keys.length) html += button('del', t('game.remove'));
     tray.innerHTML = html;
   }
 
@@ -117,14 +102,15 @@ export function createPuzzleScreen({ levels, settings, progress, sfx, onComplete
     const lv = level();
     state = evaluate(session.grid, lv.doors ?? {});
     preview = null;
-    byId('lvlnum').textContent = `Fase ${index + 1} de ${levels.length}`;
-    byId('lvlname').textContent = lv.name;
+    byId('lvlnum').textContent = t('game.levelOf', { n: index + 1, total: levels.length });
+    byId('lvlname').textContent = levelText(lv).name;
     byId('dots').innerHTML = levels
       .map((_, i) => `<i class="${i === index ? 'on' : i < index ? 'done' : ''}"></i>`)
       .join('');
     const par = parOf(lv);
     const best = progress.stars[index] ?? 0;
-    byId('mv').textContent = `Ações ${session.moves} · meta ${par}${best ? ` · ${starText(best)}` : ''}`;
+    byId('mv').textContent =
+      t('game.moves', { moves: session.moves, par }) + (best ? ` · ${starText(best)}` : '');
     updateButtons();
     if (!won && state.won) {
       won = true;
@@ -134,8 +120,8 @@ export function createPuzzleScreen({ levels, settings, progress, sfx, onComplete
       vibrate(settings, [40, 60, 80]);
       const stars = starsFor(session.moves, par, usedSolutionHint);
       say(
-        `${index < levels.length - 1 ? 'Fase completa!' : 'Todas as fases completas!'} ${starText(stars)}` +
-          (stars < 3 ? (usedSolutionHint ? ' (com dica)' : ` · meta: ${par} ações`) : ''),
+        `${t(index < levels.length - 1 ? 'game.won' : 'game.allWon')} ${starText(stars)}` +
+          (stars < 3 ? (usedSolutionHint ? t('game.withHint') : t('game.parReminder', { par })) : ''),
       );
       const finished = index;
       timer = window.setTimeout(() => onComplete(finished, stars), 2200);
@@ -199,7 +185,7 @@ export function createPuzzleScreen({ levels, settings, progress, sfx, onComplete
     usedSolutionHint = false;
     hover = null;
     session = new PuzzleSession(levels[i]!);
-    byId('info').textContent = levels[i]!.info;
+    byId('info').textContent = levelText(levels[i]!).info;
     hintText.hidden = true;
     hintText.textContent = '';
     say('');
@@ -224,59 +210,54 @@ export function createPuzzleScreen({ levels, settings, progress, sfx, onComplete
   /** Screen-reader description of a cell under the keyboard cursor. */
   function describeCell(x: number, y: number): string {
     const ch = session.grid[y]![x]!;
-    const name: Record<string, string> = {
-      '.': 'vazia',
-      '#': 'parede',
-      '/': 'espelho /',
-      x: 'espelho \\',
-      q: 'divisor /',
-      z: 'divisor \\',
-      P: 'prisma',
-      k: 'cristal',
-      D: 'porta',
-      E: 'porta',
-      '>': 'fonte',
-      '<': 'fonte',
-      '^': 'fonte',
-      v: 'fonte',
+    const named: Record<string, string> = {
+      '.': t('cell.empty'),
+      '#': t('cell.wall'),
+      '/': t('cell.mirror', { dir: '/' }),
+      x: t('cell.mirror', { dir: '\\' }),
+      q: t('cell.splitter', { dir: '/' }),
+      z: t('cell.splitter', { dir: '\\' }),
+      P: t('cell.prism'),
+      k: t('cell.crystal'),
+      D: t('cell.door'),
+      E: t('cell.door'),
+      '>': t('cell.source'),
+      '<': t('cell.source'),
+      '^': t('cell.source'),
+      v: t('cell.source'),
     };
     const mask = TARGET_MASK[ch];
     const what = mask
-      ? `alvo ${COLOR_NAME[mask]}${state.lit.has(`${x},${y}`) ? ', aceso' : ''}`
-      : (name[ch] ?? PIECE_NAME[ch] ?? ch);
-    return `Coluna ${x + 1}, linha ${y + 1}: ${what}.`;
+      ? t('cell.target', { color: colorName(mask) }) + (state.lit.has(`${x},${y}`) ? t('cell.lit') : '')
+      : (named[ch] ?? pieceName(ch));
+    return t('cell.position', { x: x + 1, y: y + 1, what });
   }
 
-  /** First hint: which target is still missing light, from the level's own text if it has one. */
+  /** First hint: the level's own text if it has one, else which target is still missing light. */
   function textHint(): string {
-    const lv = level();
-    if (lv.hints) return lv.hints[0];
-    for (const t of targetsOf(session.grid)) {
-      const got = state.trace.arrivals.get(`${t.x},${t.y}`) ?? 0;
-      const want = TARGET_MASK[t.ch]!;
+    const own = levelText(level()).hints;
+    if (own) return own[0];
+    for (const tg of targetsOf(session.grid)) {
+      const got = state.trace.arrivals.get(`${tg.x},${tg.y}`) ?? 0;
+      const want = TARGET_MASK[tg.ch]!;
       if (got !== want) {
-        const where = `coluna ${t.x + 1}, linha ${t.y + 1}`;
-        if (!got)
-          return `O alvo ${COLOR_NAME[want]} (${where}) ainda não recebe luz. De onde ela poderia vir?`;
-        return `O alvo ${COLOR_NAME[want]} (${where}) recebe ${COLOR_NAME[got] ?? 'outra cor'}. Ele precisa de ${COLOR_NAME[want]} exato.`;
+        const where = { x: tg.x + 1, y: tg.y + 1, color: colorName(want) };
+        return got ? t('hint.wrongColor', { ...where, got: colorName(got) }) : t('hint.noLight', where);
       }
     }
-    if (state.hitCrystals.size) return 'Um cristal está sendo tocado pela luz: desvie o feixe dele.';
-    return 'Todos os alvos estão quase lá: confira as portas e as cores.';
+    return t(state.hitCrystals.size ? 'hint.crystal' : 'hint.almost');
   }
 
   function showHint() {
     if (won) return;
     if (hintLevel === 0) {
       hintLevel = 1;
-      hintText.textContent = `Dica: ${textHint()}`;
+      hintText.textContent = t('hint.prefix') + textHint();
     } else {
       hintLevel = 2;
       usedSolutionHint = true;
-      const lv = level();
-      hintText.textContent = lv.hints
-        ? `Dica: ${lv.hints[1]} (a casa destacada mostra a próxima peça)`
-        : 'Dica: a casa destacada mostra a próxima peça da solução. (Máximo de 2 estrelas.)';
+      const own = levelText(level()).hints;
+      hintText.textContent = t('hint.prefix') + (own ? own[1] + t('hint.boardSuffix') : t('hint.board'));
     }
     hintText.hidden = false;
     draw();
@@ -349,7 +330,7 @@ export function createPuzzleScreen({ levels, settings, progress, sfx, onComplete
   byId('prev').addEventListener('click', () => load(Math.max(0, index - 1)));
   byId('next').addEventListener('click', () => {
     if (index + 1 <= progress.unlocked) load(index + 1);
-    else say('Fase bloqueada: conclua esta primeiro.');
+    else say(t('game.locked'));
   });
 
   window.addEventListener('keydown', (e) => {

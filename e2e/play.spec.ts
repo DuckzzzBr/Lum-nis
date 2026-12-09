@@ -191,3 +191,37 @@ test('the board can be played with the keyboard', async ({ page }) => {
   await expect(page.locator('#msg')).toContainText('Fase completa');
   await expect(page.locator('#c')).toHaveAttribute('aria-label', /Coluna \d+, linha \d+/);
 });
+
+test.describe('in English', () => {
+  test.use({ locale: 'en-US' });
+  test('follows the browser language and can be switched in the settings', async ({ page }) => {
+    await expect(page.getByRole('button', { name: 'Play' })).toBeVisible();
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en-US');
+    await page.getByRole('button', { name: 'Play' }).click();
+    await expect(page.locator('#mcName')).toHaveText('First Mirrors');
+    await page.locator('#mcGo').click();
+    await expect(page.locator('#lvlnum')).toHaveText('Level 1 of 30');
+    await expect(page.locator('#mv')).toContainText('Moves 0');
+    await page.locator('#gear').click();
+    await page.locator('#s-lang').selectOption('pt-BR');
+    await expect(page.getByRole('button', { name: 'Jogar' })).toBeVisible();
+  });
+});
+
+test('finishing the last level shows the ending screen with credits', async ({ page }) => {
+  await page.evaluate(() =>
+    localStorage.setItem(
+      'luminis-save',
+      JSON.stringify({ version: 1, progress: { unlocked: 29, done: [], cur: 29, stars: Array(29).fill(3) } }),
+    ),
+  );
+  await page.reload();
+  await page.getByRole('button', { name: 'Jogar' }).click();
+  await page.locator('#mcGo').click();
+  await playSolution(page, level(29));
+  await expect(page.locator('#ending')).toBeVisible({ timeout: 5000 });
+  await expect(page.locator('#endStars')).toContainText('90 de 90');
+  await expect(page.locator('#ending')).toContainText('Cinzel');
+  await page.getByRole('button', { name: 'Voltar ao mapa' }).click();
+  await expect(page.locator('#map')).toBeVisible();
+});

@@ -16,6 +16,8 @@ export interface Settings {
   calm: boolean;
   cb: boolean;
   vib: boolean;
+  /** 'auto' follows the browser language. */
+  lang: 'auto' | 'pt-BR' | 'en-US';
 }
 
 export interface Progress {
@@ -50,6 +52,7 @@ export const DEFAULT_SETTINGS: Readonly<Settings> = {
   calm: false,
   cb: false,
   vib: true,
+  lang: 'auto',
 };
 
 export const freshSave = (): SaveData => ({
@@ -82,6 +85,7 @@ export function sanitizeSettings(raw: unknown): Settings {
   s.sfxVol = clampInt(raw.sfxVol, 0, 100, s.sfxVol);
   s.bright = clampInt(raw.bright, 60, 130, s.bright);
   s.glow = clampInt(raw.glow, 20, 150, s.glow);
+  if (raw.lang === 'pt-BR' || raw.lang === 'en-US' || raw.lang === 'auto') s.lang = raw.lang;
   return s;
 }
 
@@ -148,20 +152,21 @@ export function exportSave(save: SaveData, now = new Date()): string {
   return JSON.stringify({ app: EXPORT_APP, exportedAt: now.toISOString(), ...save }, null, 2);
 }
 
-export class ImportError extends Error {}
+/** `reason` selects the message shown to the player (translated by the UI). */
+export class ImportError extends Error {
+  constructor(readonly reason: 'notSave' | 'newer') {
+    super(reason === 'notSave' ? 'not a Lumínis save' : 'save from a newer game version');
+  }
+}
 
 /**
- * Read an exported save. Throws ImportError (with a pt-BR message for the player) when the
- * file is not a Lumínis save or comes from a newer version of the game.
+ * Read an exported save. Throws ImportError when the file is not a Lumínis save or comes
+ * from a newer version of the game.
  */
 export function importSave(text: string, levelCount: number): SaveData {
   const raw = parse(text);
-  if (!isObj(raw) || raw.app !== EXPORT_APP)
-    throw new ImportError('Este arquivo não é um progresso do Lumínis.');
-  if (typeof raw.version !== 'number' || raw.version > SAVE_VERSION)
-    throw new ImportError(
-      'Este progresso veio de uma versão mais nova do jogo. Atualize o jogo e tente de novo.',
-    );
+  if (!isObj(raw) || raw.app !== EXPORT_APP) throw new ImportError('notSave');
+  if (typeof raw.version !== 'number' || raw.version > SAVE_VERSION) throw new ImportError('newer');
   return migrate(raw, levelCount);
 }
 

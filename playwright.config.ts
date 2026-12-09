@@ -10,6 +10,8 @@ export default defineConfig({
   use: {
     baseURL: 'http://localhost:4173',
     trace: 'retain-on-failure',
+    // Tests read the Portuguese texts; the English UI has its own test.
+    locale: 'pt-BR',
   },
   projects: [
     // Locally we use the Edge that ships with Windows (no browser download);

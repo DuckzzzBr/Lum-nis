@@ -619,3 +619,63 @@ input[type='range']:focus-visible {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Ending screen (after the last level) */
+#ending {
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 7vh 16px 32px;
+}
+#ending .end-title {
+  font-family: var(--head);
+  font-size: clamp(34px, 7vw, 56px);
+  letter-spacing: 0.12em;
+  margin: 0 0 14px;
+  background: linear-gradient(90deg, #ff5a5a, #ffd84d, #5adc8c, #5aa6ff, #b45cff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+#ending .end-text {
+  font-size: 20px;
+  line-height: 1.5;
+  margin: 24px 0 18px;
+}
+#ending .end-stars {
+  font-family: var(--head);
+  color: var(--gold);
+  font-size: 20px;
+  letter-spacing: 0.08em;
+  margin: 0;
+}
+#ending .end-note,
+#ending .end-credits {
+  color: var(--mute);
+  font-style: italic;
+  font-size: 15.5px;
+  line-height: 1.45;
+}
+#ending .end-sub {
+  font-family: var(--head);
+  font-size: 13px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--mute);
+  margin: 34px 0 6px;
+}
+#ending .btn {
+  margin-top: 26px;
+}
+
+/* Language picker in the settings */
+.set.lang select {
+  font: inherit;
+  font-size: 15px;
+  color: inherit;
+  background: #1a2140;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 10px;
+  padding: 6px 10px;
+  cursor: pointer;
+}
