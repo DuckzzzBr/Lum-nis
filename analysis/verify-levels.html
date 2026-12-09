@@ -1,0 +1,142 @@
+﻿<!doctype html><meta charset=utf-8><pre id=o>rodando...</pre><script>
+const levels=[
+ {name:'Primeiros espelhos',info:'Escolha Espelho no inventário e clique numa casa vazia para colocá-lo. Clique num espelho para girá-lo. Leve a luz ao alvo branco.',
+  inv:{m:2},grid:['..........','.......w..','..........','>.....#...','..........','..........','..........']},
+ {name:'Divisão',info:'O prisma separa a luz: vermelho desvia para a esquerda, verde segue reto, azul desvia para a direita. Cada cor vai ao alvo da mesma cor.',
+  inv:{P:1,m:2},grid:['......r...','..........','..........','>........g','..........','..........','......b...']},
+ {name:'Mistura',info:'Duas cores que chegam ao mesmo alvo se misturam: vermelho + verde = amarelo.',
+  inv:{m:3},grid:['..........','..........','..........','>.P...y...','..........','..........','..........']},
+ {name:'Filtros',info:'Um filtro só deixa passar as cores dele. O filtro C mantém verde e azul (ciano); o Y mantém vermelho e verde (amarelo).',
+  inv:{C:1,Y:1},grid:['..........','>.../.....','..........','..........','....c.....','>.......y.','..........']},
+ {name:'Magenta',info:'Vermelho + azul = magenta. O verde não pode chegar ao alvo: a parede cuida disso.',
+  inv:{m:2},grid:['..........','..x.......','..........','>.P.#.m...','..........','../.......','..........']},
+ {name:'Duas fontes',info:'Cada fonte precisa passar por um filtro de uma cor diferente. As duas cores se misturam no alvo.',
+  inv:{R:1,G:1,B:1,m:2},grid:['..........','>.........','..........','.......y..','..........','>.........','..........']},
+ {name:'Engrenagem II',info:'Cada porta tem a cor do alvo que a abre. Amarelo (vermelho + verde) abre uma fonte; azul abre a outra.',
+  doors:{D:'y',E:'b'},grid:['..........','..x..y....','...ww.....','>.P..x....','..../..E.<','../..b....','.../..D..<']},
+ {name:'Reunião',info:'Vermelho, verde e azul juntos formam branco. A parede bloqueia o verde: desvie-o. Você tem espelhos de sobra.',
+  inv:{m:8},grid:['..........','..........','..........','>.P.#.w...','..........','..........','..........']},
+ {name:'Chave de cor',info:'O alvo ciano abre a porta da segunda fonte, que precisa de um filtro magenta. Um dos filtros é isca.',
+  doors:{D:'c'},inv:{C:1,M:1,Y:1},grid:['..........','>.../.....','..........','..../...c.','..........','>.....D.m.','..........']},
+ {name:'Cadeia final',info:'Magenta abre a porta do verde; o verde aceso abre a porta da última fonte. Resolva na ordem.',
+  doors:{D:'m',E:'g'},inv:{m:2},grid:['..........','..x....m..','..........','>.P..D...g','..........','../.......','...w.E...<']},
+ {name:"Cruzamento",info:"Novo: o Divisor (espelho semitransparente) deixa a luz passar e também a desvia. Toque nele para girar.",inv:{"s": 1, "m": 1},grid:["..........", "..........", ".........w", "...##.....", ">...../...", "..........", "...w......"]},
+ {name:"Dois Caminhos",info:"Combine tudo o que aprendeu. Há uma única solução.",inv:{"s": 1, "m": 1},grid:["..........", ">../......", "w.........", "......#w..", "..........", ".......#..", "...w....^."]},
+ {name:"Trio",info:"Combine tudo o que aprendeu. Há uma única solução.",inv:{"s": 1, "m": 2},grid:[".w#..#....", "..........", "..........", "..........", "w........#", ">x........", "..^/.....w"]},
+ {name:"Luz Dividida",info:"Combine tudo o que aprendeu. Há uma única solução.",inv:{"s": 1, "m": 2},grid:["........#.", "...g#.#...", "......b...", "..........", "......x...", "/.P......<", "......w..."]},
+ {name:"Tecelagem",info:"Combine tudo o que aprendeu. Há uma única solução.",inv:{"m": 2},grid:[".#b.v.....", "..q.P..#..", "..........", "....../...", ".........g", "w.....x...", "...#....^."]},
+ {name:"Cristais",info:"Novo: Cristais escuros. Se a luz tocar um cristal, a fase falha. Mantenha os feixes longe deles.",inv:{"s": 1, "m": 1},grid:["...w......", ".../.....#", "..../x....", "w....k....", ".....k....", "..........", "#..#^....."]},
+ {name:"Campo Minado",info:"Combine tudo o que aprendeu. Há uma única solução.",inv:{"s": 1, "m": 2},grid:[".k......#w", "..........", "#.....#...", ">/........", ".../.....x", ".........k", ".w.^.w...k"]},
+ {name:"Filtro Fino",info:"Combine tudo o que aprendeu. Há uma única solução.",inv:{"m": 2, "C": 1},grid:[".....kb...", ".........g", "kP...qx...", "..........", "......k...", "...../....", ".^#.#.#.b."]},
+ {name:"Aurora",info:"Combine tudo o que aprendeu. Há uma única solução.",inv:{"m": 2, "Y": 1},grid:["...#rk..y.", "...q/.....", ".....k....", "....x.....", "..#..k#...", ">..P./....", "...b^....g"]},
+ {name:"Espectro Cheio",info:"Fase difícil: várias fontes, portas e cristais. Planeje a ordem.",inv:{"s": 1, "M": 1, "C": 1, "m": 2},grid:["...x/k..v.", "#......#Pr", "..k.......", "........./", "......#..g", "c...q....<", "w...k...k."]},
+ {name:"Primeira Chave",info:"Fase difícil: várias fontes, portas e cristais. Planeje a ordem.",doors:{"D": "w"},inv:{"s": 1, "m": 2},grid:[".../..D..r", "b......#..", ">..P#.....", "..#.......", "........k.", "./.......w", ".^.k......"]},
+ {name:"Fechadura",info:"Fase difícil: várias fontes, portas e cristais. Planeje a ordem.",doors:{"D": "y"},inv:{"m": 2, "Y": 1},grid:[".k......#.", ".k........", "......#...", ">/.#......", "....../...", ".k.PD/q..y", "..r^.by..."]},
+ {name:"Duas Portas",info:"Fase difícil: várias fontes, portas e cristais. Planeje a ordem.",doors:{"D": "w", "E": "r"},inv:{"s": 1, "m": 3},grid:[".#..wv....", ".r...x...k", ".D........", ">P....k.xg", "..#E......", "........xk", "..#.g....."]},
+ {name:"Constelação",info:"Fase difícil: várias fontes, portas e cristais. Planeje a ordem.",doors:{"D": "b"},inv:{"m": 2, "M": 1},grid:["......v...", "../.......", "...w#./.Dw", "...#../..b", ">.zP...k.k", "k../.....<", "...#..w..."]},
+ {name:"Eclipse",info:"Fase difícil: várias fontes, portas e cristais. Planeje a ordem.",doors:{"D": "r", "E": "r"},inv:{"m": 3, "Y": 1, "C": 1},grid:[".........g", ".......D.b", "...#/Pz..<", "r/.k..E...", ">P..x....g", ".#.#......", "kk..k/...r"]},
+ {name:"Labirinto de Luz",info:"Fase difícil: várias fontes, portas e cristais. Planeje a ordem.",doors:{"D": "r", "E": "b"},inv:{"s": 1, "m": 3, "R": 1, "C": 1},grid:[".c...x/kv.", ">..q.x....", "cq......k.", "..E#....k.", "..c.....k.", "..#.#.P.D/", ".....r^..b"]},
+ {name:"Relojoeiro",info:"Fase difícil: várias fontes, portas e cristais. Planeje a ordem.",doors:{"D": "m", "E": "m"},inv:{"s": 2, "m": 3, "M": 1, "Y": 1},grid:["gw./v.....", "D.......m.", ".....#.#..", "/Px./...P<", ".../kkk.z.", "........Ew", "...^k..#r."]},
+ {name:"Grande Mecanismo",info:"Fase difícil: várias fontes, portas e cristais. Planeje a ordem.",doors:{"D": "w", "E": "w"},inv:{"s": 2, "m": 4, "M": 1, "C": 1},grid:["kx......v.", ">P...b#...", "b.#.......", "..b/./kk.k", "/./Ez..Dz#", ".w........", "....b^b.Pk"]},
+ {name:"Órbita Final",info:"Fase difícil: várias fontes, portas e cristais. Planeje a ordem.",doors:{"D": "g", "E": "c"},inv:{"s": 2, "P": 1, "m": 3, "C": 1, "Y": 1},grid:[".#k...gv..", "#.P..#....", ">..r.w...k", "kk.k...qDw", ".xP.x.x..<", ".c/..q....", "w..E..x..."]},
+ {name:"O Principia",info:"Fase difícil: várias fontes, portas e cristais. Planeje a ordem.",doors:{"D": "r", "E": "w"},inv:{"s": 2, "m": 4, "Y": 1, "M": 1},grid:["w.P..bv...", ".zx#b.P..k", "........xr", ">.D.E....#", "kkx../....", "..z..#k...", "/w^...ky.."]}
+];
+const SOL={"11": {"grid": ["..........", "..........", ".........w", "...##.....", ">...../...", "..........", "...w......"], "inv": {"s": 1, "m": 1}, "doors": {}, "sol": [[3, 4, "z"], [6, 4, "/"], [6, 2, "/"]], "spec": {"src": 1, "walls": 2, "pm": 1, "is": 1, "im": 1, "targets": 2}, "stats": {"pre": 1, "invN": 2, "walls": 2}, "seed": 600003}, "12": {"grid": ["..........", ">../......", "w.........", "......#w..", "..........", ".......#..", "...w....^."], "inv": {"s": 1, "m": 1}, "doors": {}, "sol": [[8, 3, "z"], [3, 1, "x"], [8, 2, "x"]], "spec": {"src": 2, "walls": 2, "pm": 1, "is": 1, "im": 1, "targets": 3}, "stats": {"pre": 1, "invN": 2, "walls": 2}, "seed": 650004}, "13": {"grid": [".w#..#....", "..........", "..........", "..........", "w........#", ">x........", "..^/.....w"], "inv": {"s": 1, "m": 2}, "doors": {}, "sol": [[2, 5, "q"], [3, 5, "x"], [1, 5, "/"], [3, 6, "x"], [2, 4, "x"]], "spec": {"src": 2, "walls": 3, "pm": 2, "is": 1, "im": 2, "targets": 3}, "stats": {"pre": 2, "invN": 3, "walls": 3}, "seed": 700011}, "14": {"grid": ["........#.", "...g#.#...", "......b...", "..........", "......x...", "/.P......<", "......w..."], "inv": {"s": 1, "m": 2}, "doors": {}, "sol": [[6, 5, "q"], [2, 5, "P"], [2, 4, "/"], [0, 5, "x"], [0, 1, "/"], [6, 4, "/"]], "spec": {"src": 1, "walls": 3, "fp": 1, "pm": 2, "is": 1, "im": 2, "targets": 3, "mix": 1}, "stats": {"pre": 3, "invN": 3, "walls": 3}, "seed": 750061}, "15": {"grid": [".#b.v.....", "..q.P..#..", "..........", "....../...", ".........g", "w.....x...", "...#....^."], "inv": {"m": 2}, "doors": {}, "sol": [[4, 1, "P"], [2, 1, "z"], [8, 3, "x"], [6, 3, "/"], [4, 4, "x"], [6, 5, "/"]], "spec": {"src": 2, "walls": 3, "fp": 1, "pm": 2, "ps": 1, "im": 2, "targets": 3, "mix": 1}, "stats": {"pre": 4, "invN": 2, "walls": 3}, "seed": 800083}, "16": {"grid": ["...w......", ".../.....#", "..../x....", "w....k....", ".....k....", "..........", "#..#^....."], "inv": {"s": 1, "m": 1}, "doors": {}, "sol": [[4, 3, "z"], [4, 2, "/"], [5, 2, "/"], [5, 1, "x"], [3, 1, "x"]], "spec": {"src": 1, "walls": 3, "pm": 3, "im": 1, "is": 1, "crystals": 2, "targets": 2}, "stats": {"pre": 3, "invN": 2, "walls": 3}, "seed": 850005}, "17": {"grid": [".k......#w", "..........", "#.....#...", ">/........", ".../.....x", ".........k", ".w.^.w...k"], "inv": {"s": 1, "m": 2}, "doors": {}, "sol": [[5, 3, "q"], [5, 2, "x"], [3, 4, "/"], [1, 2, "/"], [1, 3, "/"], [9, 4, "/"]], "spec": {"src": 2, "walls": 3, "pm": 3, "im": 2, "is": 1, "crystals": 3, "targets": 3}, "stats": {"pre": 3, "invN": 3, "walls": 3}, "seed": 900001}, "18": {"grid": [".....kb...", ".........g", "kP...qx...", "..........", "......k...", "...../....", ".^#.#.#.b."], "inv": {"m": 2, "C": 1}, "doors": {}, "sol": [[1, 2, "P"], [5, 2, "z"], [5, 5, "x"], [6, 2, "/"], [8, 5, "x"], [1, 5, "C"], [1, 1, "/"]], "spec": {"src": 1, "walls": 3, "fp": 1, "pm": 2, "ps": 1, "im": 2, "fInv": ["C"], "crystals": 3, "targets": 3, "mix": 1}, "stats": {"pre": 4, "invN": 3, "walls": 3}, "seed": 950243}, "19": {"grid": ["...#rk..y.", "...q/.....", ".....k....", "....x.....", "..#..k#...", ">..P./....", "...b^....g"], "inv": {"m": 2, "Y": 1}, "doors": {}, "sol": [[3, 5, "P"], [3, 1, "q"], [4, 3, "/"], [5, 5, "x"], [4, 1, "/"], [8, 3, "/"], [4, 5, "Y"], [5, 6, "x"]], "spec": {"src": 2, "walls": 3, "fp": 1, "pm": 3, "ps": 1, "im": 2, "fInv": ["Y"], "crystals": 3, "targets": 4, "mix": 1}, "stats": {"pre": 5, "invN": 3, "walls": 3}, "seed": 1000053}, "20": {"grid": ["...x/k..v.", "#......#Pr", "..k.......", "........./", "......#..g", "c...q....<", "w...k...k."], "inv": {"s": 1, "M": 1, "C": 1, "m": 2}, "doors": {}, "sol": [[8, 1, "P"], [4, 5, "z"], [8, 3, "z"], [4, 0, "x"], [8, 4, "M"], [4, 3, "C"], [9, 3, "x"], [3, 5, "/"], [3, 6, "/"], [3, 0, "/"]], "spec": {"src": 2, "walls": 3, "fp": 1, "pm": 3, "ps": 1, "im": 2, "is": 1, "fInv": ["C", "M"], "crystals": 4, "targets": 4, "mix": 1}, "stats": {"pre": 5, "invN": 5, "walls": 3}, "seed": 1050001}, "21": {"grid": [".../..D..r", "b......#..", ">..P#.....", "..#.......", "........k.", "./.......w", ".^.k......"], "inv": {"s": 1, "m": 2}, "doors": {"D": "w"}, "sol": [[1, 4, "z"], [3, 2, "P"], [1, 1, "x"], [3, 4, "/"], [3, 0, "/"], [1, 5, "/"]], "spec": {"src": 2, "walls": 3, "doors": 1, "fp": 1, "pm": 2, "im": 2, "is": 1, "crystals": 2, "targets": 3}, "stats": {"pre": 3, "invN": 3, "walls": 3}, "seed": 1100003}, "22": {"grid": [".k......#.", ".k........", "......#...", ">/.#......", "....../...", ".k.PD/q..y", "..r^.by..."], "inv": {"m": 2, "Y": 1}, "doors": {"D": "y"}, "sol": [[3, 5, "P"], [6, 5, "z"], [2, 5, "/"], [1, 3, "x"], [1, 4, "x"], [5, 5, "x"], [6, 4, "x"], [2, 4, "Y"]], "spec": {"src": 2, "walls": 3, "doors": 1, "fp": 1, "pm": 3, "ps": 1, "im": 2, "fInv": ["Y"], "crystals": 3, "targets": 4, "mix": 1}, "stats": {"pre": 5, "invN": 3, "walls": 3}, "seed": 1150041}, "23": {"grid": [".#..wv....", ".r...x...k", ".D........", ">P....k.xg", "..#E......", "........xk", "..#.g....."], "inv": {"s": 1, "m": 3}, "doors": {"D": "w", "E": "r"}, "sol": [[3, 3, "z"], [1, 3, "P"], [3, 5, "x"], [4, 3, "x"], [5, 1, "/"], [8, 5, "/"], [8, 3, "/"], [4, 1, "x"]], "spec": {"src": 2, "walls": 3, "doors": 2, "fp": 1, "pm": 3, "im": 3, "is": 1, "crystals": 3, "targets": 4}, "stats": {"pre": 4, "invN": 4, "walls": 3}, "seed": 1200117}, "24": {"grid": ["......v...", "../.......", "...w#./.Dw", "...#../..b", ">.zP...k.k", "k../.....<", "...#..w..."], "inv": {"m": 2, "M": 1}, "doors": {"D": "b"}, "sol": [[3, 4, "P"], [2, 4, "q"], [6, 3, "/"], [6, 5, "/"], [2, 1, "/"], [3, 5, "x"], [3, 1, "x"], [6, 4, "M"], [6, 2, "x"]], "spec": {"src": 3, "walls": 3, "doors": 1, "fp": 1, "pm": 4, "ps": 1, "im": 2, "fInv": ["M"], "crystals": 3, "targets": 4, "mix": 1}, "stats": {"pre": 6, "invN": 3, "walls": 3}, "seed": 1250483}, "25": {"grid": [".........g", ".......D.b", "...#/Pz..<", "r/.k..E...", ">P..x....g", ".#.#......", "kk..k/...r"], "inv": {"m": 3, "Y": 1, "C": 1}, "doors": {"D": "r", "E": "r"}, "sol": [[5, 2, "P"], [6, 2, "q"], [1, 4, "P"], [5, 6, "x"], [4, 4, "/"], [6, 4, "x"], [7, 4, "Y"], [5, 1, "/"], [4, 0, "/"], [4, 2, "x"], [1, 3, "x"], [8, 4, "C"]], "spec": {"src": 2, "walls": 3, "doors": 2, "fp": 2, "pm": 4, "ps": 1, "im": 3, "fInv": ["C", "Y"], "crystals": 4, "targets": 5, "mix": 1}, "stats": {"pre": 7, "invN": 5, "walls": 3}, "seed": 1328689}, "26": {"grid": [".c...x/kv.", ">..q.x....", "cq......k.", "..E#....k.", "..c.....k.", "..#.#.P.D/", ".....r^..b"], "inv": {"s": 1, "m": 3, "R": 1, "C": 1}, "doors": {"D": "r", "E": "b"}, "sol": [[3, 1, "z"], [6, 2, "z"], [1, 2, "z"], [6, 5, "P"], [5, 1, "/"], [6, 0, "x"], [8, 1, "/"], [5, 2, "R"], [5, 0, "x"], [3, 2, "/"], [1, 1, "C"], [9, 5, "x"], [2, 0, "/"]], "spec": {"src": 3, "walls": 3, "doors": 2, "fp": 1, "pm": 4, "ps": 2, "im": 3, "is": 1, "fInv": ["R", "C"], "crystals": 4, "targets": 5, "mix": 1}, "stats": {"pre": 7, "invN": 6, "walls": 3}, "seed": 1365191}, "27": {"grid": ["gw./v.....", "D.......m.", ".....#.#..", "/Px./...P<", ".../kkk.z.", "........Ew", "...^k..#r."], "inv": {"s": 2, "m": 3, "M": 1, "Y": 1}, "doors": {"D": "m", "E": "m"}, "sol": [[4, 1, "q"], [3, 1, "z"], [8, 3, "P"], [8, 4, "z"], [1, 3, "P"], [4, 3, "x"], [2, 1, "/"], [2, 3, "/"], [3, 4, "x"], [6, 3, "M"], [3, 0, "x"], [1, 4, "/"], [1, 5, "x"], [0, 3, "x"], [7, 3, "Y"]], "spec": {"src": 3, "walls": 3, "doors": 2, "fp": 2, "pm": 5, "ps": 1, "im": 3, "is": 2, "fInv": ["Y", "M"], "crystals": 4, "targets": 5, "mix": 1}, "stats": {"pre": 8, "invN": 7, "walls": 3}, "seed": 1449142}, "28": {"grid": ["kx......v.", ">P...b#...", "b.#.......", "..b/./kk.k", "/./Ez..Dz#", ".w........", "....b^b.Pk"], "inv": {"s": 2, "m": 4, "M": 1, "C": 1}, "doors": {"D": "w", "E": "w"}, "sol": [[8, 4, "q"], [1, 4, "q"], [1, 1, "P"], [5, 4, "z"], [4, 4, "q"], [8, 6, "P"], [3, 1, "/"], [8, 2, "M"], [5, 0, "/"], [2, 4, "x"], [8, 3, "C"], [5, 5, "x"], [3, 0, "/"], [1, 0, "/"], [0, 4, "x"], [5, 3, "x"], [3, 3, "x"]], "spec": {"src": 3, "walls": 3, "doors": 2, "fp": 2, "pm": 5, "ps": 2, "im": 4, "is": 2, "fInv": ["C", "M"], "crystals": 5, "targets": 6, "mix": 1}, "stats": {"pre": 9, "invN": 8, "walls": 3}, "seed": 1469961}, "29": {"grid": [".#k...gv..", "#.P..#....", ">..r.w...k", "kk.k...qDw", ".xP.x.x..<", ".c/..q....", "w..E..x..."], "inv": {"s": 2, "P": 1, "m": 3, "C": 1, "Y": 1}, "doors": {"D": "g", "E": "c"}, "sol": [[4, 2, "q"], [2, 4, "P"], [7, 3, "z"], [2, 1, "P"], [4, 1, "P"], [7, 5, "q"], [5, 5, "z"], [2, 2, "x"], [6, 5, "/"], [8, 4, "C"], [1, 4, "/"], [4, 4, "/"], [6, 4, "/"], [6, 6, "/"], [2, 5, "/"], [6, 2, "Y"], [4, 5, "x"]], "spec": {"src": 3, "walls": 3, "doors": 2, "fp": 2, "pm": 5, "ps": 2, "im": 3, "ip": 1, "is": 2, "fInv": ["Y", "C"], "crystals": 5, "targets": 6, "mix": 1}, "stats": {"pre": 9, "invN": 8, "walls": 3}, "seed": 1616160}, "30": {"grid": ["w.P..bv...", ".zx#b.P..k", "........xr", ">.D.E....#", "kkx../....", "..z..#k...", "/w^...ky.."], "inv": {"s": 2, "m": 4, "Y": 1, "M": 1}, "doors": {"D": "r", "E": "w"}, "sol": [[2, 5, "z"], [2, 0, "P"], [6, 1, "P"], [1, 3, "q"], [0, 5, "q"], [1, 1, "q"], [2, 4, "/"], [5, 3, "x"], [6, 4, "Y"], [5, 4, "x"], [8, 1, "x"], [6, 3, "M"], [2, 1, "/"], [1, 0, "x"], [8, 2, "x"], [7, 4, "x"], [0, 6, "x"]], "spec": {"src": 3, "walls": 3, "doors": 2, "fp": 2, "pm": 5, "ps": 2, "im": 4, "is": 2, "fInv": ["Y", "M"], "crystals": 5, "targets": 6, "mix": 1}, "stats": {"pre": 9, "invN": 8, "walls": 3}, "seed": 1562688}};
+
+// Verification harness: mirrors the game's trace() (guard 80) and gen.js trace (guard 150)
+const COLS=10,ROWS=7,DX=[1,0,-1,0],DY=[0,1,0,-1];
+const MAP={'/':[3,2,1,0],'x':[1,0,3,2]},SRC={'>':0,'v':1,'<':2,'^':3};
+const TGM={r:1,g:2,b:4,y:3,c:6,m:5,w:7},FM={R:1,G:2,B:4,Y:3,C:6,M:5},SPL={q:'/',z:'x'};
+function trace(grid,DOORS,isOpen,G){
+ const acc={},q=[],cells=[];let guard=0,trunc=false;
+ for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++){const ch=grid[y][x];if(ch in SRC)q.push({x,y,d:SRC[ch],c:7})}
+ while(q.length){ if(guard++>=G){trunc=true;break}
+  let {x,y,d,c}=q.shift();
+  for(let k=0;k<120;k++){
+   const nx=x+DX[d],ny=y+DY[d];
+   if(nx<0||ny<0||nx>=COLS||ny>=ROWS)break;
+   const ch=grid[ny][nx];
+   if(ch==='#'||ch in SRC||(ch in DOORS&&!isOpen[ch]))break;
+   cells.push([nx,ny]);
+   if(ch in TGM||ch==='k'){const key=nx+','+ny;acc[key]=(acc[key]|0)|c;break}
+   if(ch in SPL){q.push({x:nx,y:ny,d:MAP[SPL[ch]][d],c});x=nx;y=ny;continue}
+   if(ch in FM){c&=FM[ch];if(!c)break;x=nx;y=ny;continue}
+   if(ch in MAP){d=MAP[ch][d];x=nx;y=ny;continue}
+   if(ch==='P'){for(const bit of [1,2,4])if(c&bit)q.push({x:nx,y:ny,d:bit===1?(d+3)%4:bit===2?d:(d+1)%4,c:bit});break}
+   x=nx;y=ny;
+  }
+ }
+ const lit=new Set();let bad=false;
+ for(const key in acc){const [x,y]=key.split(',').map(Number);if(grid[y][x]==='k')bad=true;else if(acc[key]===TGM[grid[y][x]])lit.add(key)}
+ return {lit,bad,cells,trunc};
+}
+function solve(grid,doors,G){
+ const T=[];for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++)if(grid[y][x] in TGM)T.push(x+','+y+','+grid[y][x]);
+ let open={},r,osc=false;
+ for(let i=0;i<5;i++){r=trace(grid,doors,open,G);const no={};
+  for(const d in doors){const need=T.filter(t=>t.split(',')[2]===doors[d]);no[d]=need.length>0&&need.every(t=>r.lit.has(t.split(',').slice(0,2).join(',')))}
+  if(Object.keys(doors).every(d=>no[d]===!!open[d]))break;open=no;if(i===4)osc=true}
+ r=trace(grid,doors,open,G);
+ const win=T.length>0&&!r.bad&&T.every(t=>r.lit.has(t.split(',').slice(0,2).join(',')));
+ return {win,r,osc};
+}
+function mulberry(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const flip=ch=>({'/':'x','x':'/','q':'z','z':'q'})[ch];
+const asCh=(k,o)=>k==='m'?(o?'x':'/'):k==='s'?(o?'z':'q'):k;
+// exhaustive-ish DFS: preplaced rotations x placements on beam cells
+function search(L,cap){
+ const g0=L.grid.map(r=>r.split('')),doors=L.doors||{};
+ const rot=[];for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++)if('/xqz'.includes(g0[y][x]))rot.push([x,y]);
+ const items=[];for(const k in (L.inv||{}))for(let i=0;i<L.inv[k];i++)items.push(k);
+ const sols=new Set();let nodes=0,capped=false;
+ function dfs(g,rem){
+  if(++nodes>cap){capped=true;return}
+  const s=solve(g,doors,80);
+  if(s.win){sols.add(g.map(r=>r.join('')).join('|'));}
+  if(!rem.length)return;
+  // open all doors for reachability so door-gated cells are considered
+  const all={};for(const d in doors)all[d]=true;
+  const reach=[...new Set(trace(g,doors,all,80).cells.filter(([x,y])=>g[y][x]==='.').map(c=>c.join()))];
+  const kinds=[...new Set(rem)];
+  for(const cell of reach){const [x,y]=cell.split(',').map(Number);
+   for(const k of kinds){for(const o of (k==='m'||k==='s')?[0,1]:[0]){
+    g[y][x]=asCh(k,o);const i=rem.indexOf(k);const r2=rem.slice();r2.splice(i,1);dfs(g,r2);g[y][x]='.';if(capped)return}}}
+ }
+ for(let mask=0;mask<(1<<rot.length);mask++){
+  const g=g0.map(r=>r.slice());rot.forEach(([x,y],i)=>{if(mask>>i&1)g[y][x]=flip(g[y][x])});
+  dfs(g,items);if(capped)break;
+ }
+ return {sols:sols.size,nodes,capped};
+}
+function randomSearch(L,trials,seed){
+ const R=mulberry(seed),g0=L.grid.map(r=>r.split('')),doors=L.doors||{};let wins=0;
+ const empty=[];for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++)if(g0[y][x]==='.')empty.push([x,y]);
+ const items=[];for(const k in (L.inv||{}))for(let i=0;i<L.inv[k];i++)items.push(k);
+ const pre=[];for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++)if('/xqz'.includes(g0[y][x]))pre.push([x,y]);
+ for(let t=0;t<trials;t++){const g=g0.map(r=>r.slice());
+  for(const [x,y] of pre)if(R()<.5)g[y][x]=flip(g[y][x]);
+  const used=new Set();
+  for(const k of items){let c;do{c=empty[Math.floor(R()*empty.length)]}while(used.has(c.join()));used.add(c.join());g[c[1]][c[0]]=asCh(k,R()<.5)}
+  if(solve(g,doors,80).win)wins++}
+ return wins;
+}
+const out=[];
+levels.forEach((L,i)=>{
+ const n=i+1,row={n,name:L.name};
+ const g0=L.grid.map(r=>r.split(''));row.startWin=solve(g0,L.doors||{},80).win;
+ const J=SOL[n];
+ if(J){
+  row.gridMatch=JSON.stringify(J.grid)===JSON.stringify(L.grid);
+  row.invMatch=JSON.stringify(J.inv)===JSON.stringify(L.inv||{});
+  row.doorsMatch=JSON.stringify(J.doors)===JSON.stringify(L.doors||{});
+  const g=g0.map(r=>r.slice());for(const [x,y,ch] of J.sol)g[y][x]=ch;
+  const a=solve(g,L.doors||{},80),b=solve(g,L.doors||{},150);
+  row.solWinGame=a.win;row.solWinGen=b.win;row.trunc=a.r.trunc;row.osc=a.osc;
+ }
+ row.rand=randomSearch(L,5000,7);
+ const s=search(L,60000);row.dfsSols=s.sols;row.dfsNodes=s.nodes;row.capped=s.capped;
+ out.push(row);
+});
+document.getElementById('o').textContent=JSON.stringify(out,null,0).replace(/},{/g,'},\n{');
+
+</script>

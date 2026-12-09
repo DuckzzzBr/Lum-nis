@@ -1,0 +1,7 @@
+node_modules/
+dist/
+coverage/
+playwright-report/
+test-results/
+# Prototype music: third-party recording, NOT licensed for distribution. Never commit.
+public/audio/bgm.mp3
