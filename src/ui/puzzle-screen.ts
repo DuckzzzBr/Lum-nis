@@ -64,6 +64,7 @@ export function createPuzzleScreen({ levels, settings, progress, sfx, onComplete
   let session!: PuzzleSession;
   let state!: Evaluation;
   let won = false;
+  let wonAt: number | null = null;
   let timer = 0;
   let raf = 0;
   /** 0 = no hint yet, 1 = text hint shown, 2 = next piece shown on the board. */
@@ -114,6 +115,7 @@ export function createPuzzleScreen({ levels, settings, progress, sfx, onComplete
     updateButtons();
     if (!won && state.won) {
       won = true;
+      wonAt = performance.now();
       hover = null;
       updateButtons();
       sfx.win();
@@ -166,6 +168,7 @@ export function createPuzzleScreen({ levels, settings, progress, sfx, onComplete
         previewSegments: pv?.segments ?? null,
         hint: step ? { x: step[0], y: step[1], ch: step[2] } : null,
         cursor,
+        wonAt,
       },
       settings,
       now,
@@ -181,6 +184,7 @@ export function createPuzzleScreen({ levels, settings, progress, sfx, onComplete
     window.clearTimeout(timer);
     index = i;
     won = false;
+    wonAt = null;
     hintLevel = 0;
     usedSolutionHint = false;
     hover = null;

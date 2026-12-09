@@ -65,7 +65,11 @@ export function startApp(): void {
   }
 
   // Dev-only handle for measuring the renderer from the console (stripped from production builds).
-  if (import.meta.env.DEV) (window as unknown as { __luminis: unknown }).__luminis = { world };
+  if (import.meta.env.DEV)
+    (window as unknown as { __luminis: unknown }).__luminis = {
+      world,
+      enterLevel: (i: number) => enterLevel(i),
+    };
 
   function showMap(o: Parameters<WorldApi['show']>[0] = {}) {
     puzzle.close();

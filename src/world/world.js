@@ -118,9 +118,11 @@ export function createWorld(deps){
   }
   // colinas e montanhas
   JIT=.05;
-  for(let i=0;i<34;i++){const a=i/34*6.2832+R()*.12,d=105+R()*30,r=22+R()*20,h=8+R()*12,hx0=Math.cos(a)*d,hz0=Math.sin(a)*d;
+  // Hills and mountains are pushed outwards until they clear the path (the later levels reach z=-85).
+  const clear=(a,d,r,m)=>{let x=Math.cos(a)*d,z=Math.sin(a)*d;while(dPath(x,z)<r+m){d+=4;x=Math.cos(a)*d;z=Math.sin(a)*d}return [x,z]};
+  for(let i=0;i<34;i++){const a=i/34*6.2832+R()*.12,d=105+R()*30,r=22+R()*20,h=8+R()*12,[hx0,hz0]=clear(a,d,r,16);
    TF=p=>[p[0],p[1]*(h/r),p[2]];sph(o,hx0,0,hz0,r,[66+R()*18,122+R()*16,70],10,4);TF=null}
-  for(let i=0;i<30;i++){const a=i/30*6.2832+R()*.18,d=160+R()*36,r=32+R()*26,h=42+R()*46,mx0=Math.cos(a)*d,mz0=Math.sin(a)*d,mc=[92+R()*20,88+R()*16,146+R()*18];
+  for(let i=0;i<30;i++){const a=i/30*6.2832+R()*.18,d=160+R()*36,r=32+R()*26,h=42+R()*46,[mx0,mz0]=clear(a,d,r,40),mc=[92+R()*20,88+R()*16,146+R()*18];
    cone(o,mx0,0,mz0,r,h,7,mc);cone(o,mx0,h*.62,mz0,r*.4,h*.38,7,[244,242,250])}
   JIT=0;nOP=o.length/11;nSH=SHS.length/11;
  }
@@ -274,6 +276,8 @@ void main(){
   float f=step(.94,hash(floor(vP.xz*9.)));base*=1.+f*.12*(1.-g*.5);
  }
  if(m>4.5&&m<5.5){float k=vP.x*5.+vP.z*5.;float ln=smoothstep(.9,1.,abs(sin(k*1.7)));base*=1.-ln*.22;base*=.95+.1*noise(vec2(k*.4,vP.y*6.));}
+ bool onGround=m<.5&&N.y>.9&&vP.y<.2;
+ if(!onGround&&m<.5)base*=.7+.3*smoothstep(0.,.85,vP.y);
  float dif=max(dot(N,uSun),0.);
  vec3 amb=mix(vec3(.30,.27,.38),vec3(.60,.64,.80),N.y*.5+.5);
  vec3 col;
@@ -288,6 +292,7 @@ void main(){
   col=base*(amb+vec3(1.,.84,.62)*dif*.9);
   if(m>7.5&&m<8.5){vec3 Hh=normalize(uSun+V);col+=vec3(1.,.93,.8)*pow(max(dot(N,Hh),0.),26.)*.6+base*.12*pow(1.-max(dot(N,V),0.),2.);}
   if(m>9.5&&m<10.5)col+=base*vM.y*1.1;
+  if(!onGround){float rim=pow(1.-max(dot(N,V),0.),4.);col+=vec3(1.,.78,.55)*rim*(.1+.22*max(dot(-V,uSun),0.));}
  }
  vec3 fd=-V;fd.y=min(fd.y,0.)*.2;
  float f=1.-exp(-pow(max(dist-26.,0.)*.0105,1.5));
