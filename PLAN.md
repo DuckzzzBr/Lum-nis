@@ -1,6 +1,6 @@
 # Lumínis: plano em etapas
 
-**Andamento (09/12/2026):** etapa 0 ✅, A1 ✅, A2 ✅, A3 ✅, A4 ✅, A5 ✅, A6 ✅. Próxima: A7 (gerador CLI + resolvedor melhor). Pendência conhecida: o resolvedor não fecha a fase 6 dentro do limite (peça sobrando gera muitas combinações); será melhorado na A7.
+**Andamento (09/12/2026):** fase A completa (0, A1–A9 ✅); B1 ✅ (mapa sem reconstrução de geometria por quadro); C1 ✅ (desfazer/refazer, dicas, estrelas, prévia); D1 ✅ (teclado, ARIA, movimento reduzido); F1 ✅ (PWA offline, exportar/importar/apagar progresso). O que falta para o beta oficial está em [BETA.md](BETA.md).
 
 Regra fixa em todas as etapas: **as 30 soluções conhecidas rodam como teste a cada commit** (as 20 de `levels_11_30.json` mais 10 que vou registrar para as fases 1–10). Um commit por etapa, e um resumo curto ao fim de cada uma.
 Legenda: 🛑 = preciso da sua aprovação antes de começar.

@@ -20,5 +20,11 @@ Os textos completos da OFL acompanham os pacotes em `node_modules/@fontsource/*/
 | Música provisória | Gerada por código neste projeto (`src/audio/music.ts`) | Do próprio projeto |
 | Efeitos sonoros | Sintetizados por código neste projeto | Do próprio projeto |
 
+## Imagens
+| Item | Origem | Licença |
+|---|---|---|
+| Ícone do app (prisma) | Desenhado para este projeto (`public/icon.svg`; PNGs gerados por `tools/icons.ts`) | Do próprio projeto |
+| Mapa 3D, peças e tabuleiro | Desenhados por código neste projeto | Do próprio projeto |
+
 ## Código e ferramentas
-Dependências de desenvolvimento (Vite, TypeScript, Vitest, ESLint, Prettier, Zod) não fazem parte do jogo distribuído. As fontes Fontsource são as únicas dependências que vão para o build.
+Dependências de desenvolvimento (Vite, TypeScript, Vitest, Playwright, ESLint, Prettier, Zod) não fazem parte do jogo distribuído. As fontes Fontsource são as únicas dependências que vão para o build.
