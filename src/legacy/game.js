@@ -1,58 +1,10 @@
+import {DX,DY,SOURCE_DIR as SRC,TARGET_MASK as TGM,FILTER_MASK as FM,evaluate} from '../core/index.ts';
+import levels from '../data/levels.json';
 // Legacy prototype code, moved verbatim from Luminis.html. Being split into modules step by step.
 // @ts-nocheck
 const BGM_URL=import.meta.env.BASE_URL+'audio/bgm.mp3';
 const cv=document.getElementById('c'),ctx=cv.getContext('2d');
 const COLS=10,ROWS=7,S=60;
-// > v < ^ fontes de luz branca | / x espelhos | P prisma | # parede | D E portas
-// r g b y c m w alvos | R G B Y C M filtros
-const levels=[
- {name:'Primeiros espelhos',info:'Escolha Espelho no inventário e clique numa casa vazia para colocá-lo. Clique num espelho para girá-lo. Leve a luz ao alvo branco.',
-  inv:{m:2},grid:['..........','.......w..','..........','>.....#...','..........','..........','..........']},
- {name:'Divisão',info:'O prisma separa a luz: vermelho desvia para a esquerda, verde segue reto, azul desvia para a direita. Cada cor vai ao alvo da mesma cor.',
-  inv:{P:1,m:2},grid:['......r...','..........','..........','>........g','..........','..........','......b...']},
- {name:'Mistura',info:'Duas cores que chegam ao mesmo alvo se misturam: vermelho + verde = amarelo.',
-  inv:{m:3},grid:['..........','..........','..........','>.P...y...','..........','..........','..........']},
- {name:'Filtros',info:'Um filtro só deixa passar as cores dele. O filtro C mantém verde e azul (ciano); o Y mantém vermelho e verde (amarelo).',
-  inv:{C:1,Y:1},grid:['..........','>.../.....','..........','..........','....c.....','>.......y.','..........']},
- {name:'Magenta',info:'Vermelho + azul = magenta. O verde não pode chegar ao alvo: a parede cuida disso.',
-  inv:{m:2},grid:['..........','..x.......','..........','>.P.#.m...','..........','../.......','..........']},
- {name:'Duas fontes',info:'Cada fonte precisa passar por um filtro de uma cor diferente. As duas cores se misturam no alvo.',
-  inv:{R:1,G:1,B:1,m:2},grid:['..........','>.........','..........','.......y..','..........','>.........','..........']},
- {name:'Engrenagem II',info:'Cada porta tem a cor do alvo que a abre. Amarelo (vermelho + verde) abre uma fonte; azul abre a outra.',
-  doors:{D:'y',E:'b'},grid:['..........','..x..y....','...ww.....','>.P..x....','..../..E.<','../..b....','.../..D..<']},
- {name:'Reunião',info:'Vermelho, verde e azul juntos formam branco. A parede bloqueia o verde: desvie-o. Você tem espelhos de sobra.',
-  inv:{m:8},grid:['..........','..........','..........','>.P.#.w...','..........','..........','..........']},
- {name:'Chave de cor',info:'O alvo ciano abre a porta da segunda fonte, que precisa de um filtro magenta. Um dos filtros é isca.',
-  doors:{D:'c'},inv:{C:1,M:1,Y:1},grid:['..........','>.../.....','..........','..../...c.','..........','>.....D.m.','..........']},
- {name:'Cadeia final',info:'Magenta abre a porta do verde; o verde aceso abre a porta da última fonte. Resolva na ordem.',
-  doors:{D:'m',E:'g'},inv:{m:2},grid:['..........','..x....m..','..........','>.P..D...g','..........','../.......','...w.E...<']},
- {name:"Cruzamento",info:"Novo: o Divisor (espelho semitransparente) deixa a luz passar e também a desvia. Toque nele para girar.",inv:{"s": 1, "m": 1},grid:["..........", "..........", ".........w", "...##.....", ">...../...", "..........", "...w......"]},
- {name:"Dois Caminhos",info:"Combine tudo o que aprendeu. Há uma única solução.",inv:{"s": 1, "m": 1},grid:["..........", ">../......", "w.........", "......#w..", "..........", ".......#..", "...w....^."]},
- {name:"Trio",info:"Combine tudo o que aprendeu. Há uma única solução.",inv:{"s": 1, "m": 2},grid:[".w#..#....", "..........", "..........", "..........", "w........#", ">x........", "..^/.....w"]},
- {name:"Luz Dividida",info:"Combine tudo o que aprendeu. Há uma única solução.",inv:{"s": 1, "m": 2},grid:["........#.", "...g#.#...", "......b...", "..........", "......x...", "/.P......<", "......w..."]},
- {name:"Tecelagem",info:"Combine tudo o que aprendeu. Há uma única solução.",inv:{"m": 2},grid:[".#b.v.....", "..q.P..#..", "..........", "....../...", ".........g", "w.....x...", "...#....^."]},
- {name:"Cristais",info:"Novo: Cristais escuros. Se a luz tocar um cristal, a fase falha. Mantenha os feixes longe deles.",inv:{"s": 1, "m": 1},grid:["...w......", ".../.....#", "..../x....", "w....k....", ".....k....", "..........", "#..#^....."]},
- {name:"Campo Minado",info:"Combine tudo o que aprendeu. Há uma única solução.",inv:{"s": 1, "m": 2},grid:[".k......#w", "..........", "#.....#...", ">/........", ".../.....x", ".........k", ".w.^.w...k"]},
- {name:"Filtro Fino",info:"Combine tudo o que aprendeu. Há uma única solução.",inv:{"m": 2, "C": 1},grid:[".....kb...", ".........g", "kP...qx...", "..........", "......k...", "...../....", ".^#.#.#.b."]},
- {name:"Aurora",info:"Combine tudo o que aprendeu. Há uma única solução.",inv:{"m": 2, "Y": 1},grid:["...#rk..y.", "...q/.....", ".....k....", "....x.....", "..#..k#...", ">..P./....", "...b^....g"]},
- {name:"Espectro Cheio",info:"Fase difícil: várias fontes, portas e cristais. Planeje a ordem.",inv:{"s": 1, "M": 1, "C": 1, "m": 2},grid:["...x/k..v.", "#......#Pr", "..k.......", "........./", "......#..g", "c...q....<", "w...k...k."]},
- {name:"Primeira Chave",info:"Fase difícil: várias fontes, portas e cristais. Planeje a ordem.",doors:{"D": "w"},inv:{"s": 1, "m": 2},grid:[".../..D..r", "b......#..", ">..P#.....", "..#.......", "........k.", "./.......w", ".^.k......"]},
- {name:"Fechadura",info:"Fase difícil: várias fontes, portas e cristais. Planeje a ordem.",doors:{"D": "y"},inv:{"m": 2, "Y": 1},grid:[".k......#.", ".k........", "......#...", ">/.#......", "....../...", ".k.PD/q..y", "..r^.by..."]},
- {name:"Duas Portas",info:"Fase difícil: várias fontes, portas e cristais. Planeje a ordem.",doors:{"D": "w", "E": "r"},inv:{"s": 1, "m": 3},grid:[".#..wv....", ".r...x...k", ".D........", ">P....k.xg", "..#E......", "........xk", "..#.g....."]},
- {name:"Constelação",info:"Fase difícil: várias fontes, portas e cristais. Planeje a ordem.",doors:{"D": "b"},inv:{"m": 2, "M": 1},grid:["......v...", "../.......", "...w#./.Dw", "...#../..b", ">.zP...k.k", "k../.....<", "...#..w..."]},
- {name:"Eclipse",info:"Fase difícil: várias fontes, portas e cristais. Planeje a ordem.",doors:{"D": "r", "E": "r"},inv:{"m": 3, "Y": 1, "C": 1},grid:[".........g", ".......D.b", "...#/Pz..<", "r/.k..E...", ">P..x....g", ".#.#......", "kk..k/...r"]},
- {name:"Labirinto de Luz",info:"Fase difícil: várias fontes, portas e cristais. Planeje a ordem.",doors:{"D": "r", "E": "b"},inv:{"s": 1, "m": 3, "R": 1, "C": 1},grid:[".c...x/kv.", ">..q.x....", "cq......k.", "..E#....k.", "..c.....k.", "..#.#.P.D/", ".....r^..b"]},
- {name:"Relojoeiro",info:"Fase difícil: várias fontes, portas e cristais. Planeje a ordem.",doors:{"D": "m", "E": "m"},inv:{"s": 2, "m": 3, "M": 1, "Y": 1},grid:["gw./v.....", "D.......m.", ".....#.#..", "/Px./...P<", ".../kkk.z.", "........Ew", "...^k..#r."]},
- {name:"Grande Mecanismo",info:"Fase difícil: várias fontes, portas e cristais. Planeje a ordem.",doors:{"D": "w", "E": "w"},inv:{"s": 2, "m": 4, "M": 1, "C": 1},grid:["kx......v.", ">P...b#...", "b.#.......", "..b/./kk.k", "/./Ez..Dz#", ".w........", "....b^b.Pk"]},
- {name:"Órbita Final",info:"Fase difícil: várias fontes, portas e cristais. Planeje a ordem.",doors:{"D": "g", "E": "c"},inv:{"s": 2, "P": 1, "m": 3, "C": 1, "Y": 1},grid:[".#k...gv..", "#.P..#....", ">..r.w...k", "kk.k...qDw", ".xP.x.x..<", ".c/..q....", "w..E..x..."]},
- {name:"O Principia",info:"Fase difícil: várias fontes, portas e cristais. Planeje a ordem.",doors:{"D": "r", "E": "w"},inv:{"s": 2, "m": 4, "Y": 1, "M": 1},grid:["w.P..bv...", ".zx#b.P..k", "........xr", ">.D.E....#", "kkx../....", "..z..#k...", "/w^...ky.."]}
-];
-const DX=[1,0,-1,0],DY=[0,1,0,-1];
-const MAP={'/':[3,2,1,0],'x':[1,0,3,2]};
-const SRC={'>':0,'v':1,'<':2,'^':3};
-const TGM={r:1,g:2,b:4,y:3,c:6,m:5,w:7};
-const FM={R:1,G:2,B:4,Y:3,C:6,M:5};
-const SPL={q:'/',z:'x'};
 const COL={1:'#ff4d4d',2:'#4dff88',4:'#4da6ff',3:'#ffe14d',6:'#4de8ff',5:'#ff4de8',7:'#ffffff'};
 const NAME={s:'Divisor',m:'Espelho',P:'Prisma',R:'Filtro R',G:'Filtro G',B:'Filtro B',Y:'Filtro Y',C:'Filtro C',M:'Filtro M'};
 let li=0,grid,placed,inv,tool,moves,result,open,won,timer;
@@ -79,56 +31,16 @@ function buildTools(){
 }
 function pick(k){tool=tool===k?null:k;buildTools()}
 window.pick=pick; // inline onclick handlers in buildTools() need a global
-function trace(isOpen){
- const segs=[],acc={},q=[],DOORS=levels[li].doors||{};
- const ctr=(x,y)=>[x*S+S/2,y*S+S/2];
- for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++){const ch=grid[y][x];if(ch in SRC)q.push({x,y,d:SRC[ch],c:7})}
- let guard=0;
- while(q.length&&guard++<80){
-  let {x,y,d,c}=q.shift(),sp=ctr(x,y);
-  for(let k=0;k<120;k++){
-   const nx=x+DX[d],ny=y+DY[d];
-   const edge=()=>{const p=ctr(x,y);return [p[0]+DX[d]*S/2,p[1]+DY[d]*S/2]};
-   if(nx<0||ny<0||nx>=COLS||ny>=ROWS){segs.push([sp,edge(),c]);break}
-   const ch=grid[ny][nx];
-   if(ch==='#'||ch in SRC||(ch in DOORS&&!isOpen[ch])){segs.push([sp,edge(),c]);break}
-   if(ch in TGM||ch==='k'){segs.push([sp,ctr(nx,ny),c]);const key=nx+','+ny;acc[key]=(acc[key]|0)|c;break}
-   if(ch in SPL){segs.push([sp,ctr(nx,ny),c]);q.push({x:nx,y:ny,d:MAP[SPL[ch]][d],c});x=nx;y=ny;sp=ctr(x,y);continue}
-   if(ch in FM){segs.push([sp,ctr(nx,ny),c]);c&=FM[ch];if(!c)break;x=nx;y=ny;sp=ctr(x,y);continue}
-   if(ch in MAP){segs.push([sp,ctr(nx,ny),c]);d=MAP[ch][d];x=nx;y=ny;sp=ctr(x,y);continue}
-   if(ch==='P'){
-    segs.push([sp,ctr(nx,ny),c]);
-    for(const bit of [1,2,4])if(c&bit)q.push({x:nx,y:ny,d:bit===1?(d+3)%4:bit===2?d:(d+1)%4,c:bit});
-    break;
-   }
-   x=nx;y=ny;
-  }
- }
- const lit=new Set();
- const hitK=new Set();let bad=false;for(const key in acc){const [x,y]=key.split(',').map(Number);if(grid[y][x]==='k'){bad=true;hitK.add(key)}else if(acc[key]===TGM[grid[y][x]])lit.add(key)}
- return {segs,lit,bad,hitK};
-}
-function targets(){
- const t=[];
- for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++)if(grid[y][x] in TGM)t.push({x,y,ch:grid[y][x]});
- return t;
-}
 function recalc(){
- const L=levels[li],T=targets(),doors=L.doors||{};
- open={};
- for(let i=0;i<5;i++){
-  result=trace(open);
-  const no={};
-  for(const d in doors){const need=T.filter(t=>t.ch===doors[d]);no[d]=need.length>0&&need.every(t=>result.lit.has(t.x+','+t.y))}
-  if(Object.keys(doors).every(d=>no[d]===!!open[d]))break;
-  open=no;
- }
- result=trace(open);
+ const L=levels[li];
+ // Rules live in src/core; segments come back in cell units and are scaled to canvas pixels here.
+ const e=evaluate(grid,L.doors||{});open=e.open;
+ result={segs:e.segments.map(s=>[[s.x1*S,s.y1*S],[s.x2*S,s.y2*S],s.color]),lit:e.lit,bad:e.hitCrystals.size>0,hitK:e.hitCrystals};
  document.getElementById('lvlnum').textContent='Fase '+(li+1)+' de '+levels.length;
  document.getElementById('lvlname').textContent=L.name;
  document.getElementById('dots').innerHTML=levels.map((_,i)=>'<i class="'+(i===li?'on':i<li?'done':'')+'"></i>').join('');
  document.getElementById('mv').textContent='Ações '+moves;
- if(!won&&!result.bad&&T.every(t=>result.lit.has(t.x+','+t.y))){
+ if(!won&&e.won){
   won=true;Sfx.win();vib([40,60,80]);
   msg(li<levels.length-1?'Fase completa! ✨':'Todas as fases completas! ✨');
   {const L0=li;timer=setTimeout(()=>finishLevel(L0),1800)}
